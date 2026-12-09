@@ -336,120 +336,134 @@
     .mood-chip.active { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,0.14); }
     .nudge-chip { border-color: rgba(74, 222, 128, 0.28); color: #bbf7d0; background: rgba(74, 222, 128, 0.06); }
 
-.chat-box {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 10px;
-  background: rgba(5, 7, 12, 0.72);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 12px;
-  margin-bottom: 8px;
-}
+    .chat-box {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      background: rgba(5, 7, 12, 0.72);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
 
     .msg {
-      max-width: 88%;
-      padding: 9px 12px;
-      border-radius: 14px;
-      font-size: 0.85rem;
-      line-height: 1.5;
+      max-width: 80%;
+      width: fit-content;
+      padding: 6px 10px;
+      border-radius: 13px;
+      font-size: 0.82rem;
+      line-height: 1.4;
       word-wrap: break-word;
+      cursor: pointer;
     }
     .msg.mine {
       align-self: flex-end;
       background: rgba(212, 175, 55, 0.16);
       border: 1px solid rgba(212, 175, 55, 0.35);
-      border-bottom-right-radius: 4px;
+      border-bottom-right-radius: 3px;
     }
     .msg.theirs {
       align-self: flex-start;
       background: rgba(229, 142, 155, 0.12);
       border: 1px solid rgba(229, 142, 155, 0.28);
-      border-bottom-left-radius: 4px;
+      border-bottom-left-radius: 3px;
     }
     .msg-quote {
       background: rgba(0, 0, 0, 0.35);
       border-left: 2px solid var(--gold);
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.74rem;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 0.7rem;
       color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .msg-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.61rem;
-      color: var(--gold);
       margin-bottom: 4px;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
     }
-    .msg-time { color: var(--muted); }
-    .read-tick { font-weight: 600; margin-left: 3px; }
+    .msg-header-mini {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem;
+      color: var(--gold);
+      opacity: 0.85;
+      margin-bottom: 2px;
+    }
+    .msg.theirs .msg-header-mini { color: var(--rose); }
+    .msg-body-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .msg-text { flex: 1 1 auto; }
+    .msg-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem;
+      color: var(--muted);
+      margin-left: auto;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .read-tick { font-weight: 600; margin-left: 2px; }
     .read-tick.seen { color: var(--gold); }
     .edited-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.58rem;
+      font-size: 0.55rem;
       color: var(--muted);
       font-style: italic;
     }
     .vn-audio {
-      width: 100%;
-      max-width: 230px;
-      height: 34px;
-      margin-top: 4px;
+      width: 210px;
+      max-width: 100%;
+      height: 32px;
+      margin-top: 2px;
       border-radius: 8px;
     }
     .msg-reactions {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 5px;
+      gap: 3px;
+      margin-top: 4px;
     }
     .react-badge {
       background: rgba(255,255,255,0.08);
       border: 1px solid rgba(212,175,55,0.3);
       border-radius: 999px;
-      padding: 1px 6px;
-      font-size: 0.68rem;
+      padding: 0 5px;
+      font-size: 0.64rem;
     }
     .msg-actions {
-      display: flex;
+      display: none;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 6px;
-      padding-top: 5px;
+      margin-top: 5px;
+      padding-top: 4px;
       border-top: 1px solid rgba(255,255,255,0.08);
     }
+    .msg.show-actions .msg-actions { display: flex; }
     .emoji-picker-inline { display: flex; gap: 3px; }
     .emoji-mini-btn {
       background: none;
       border: none;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       cursor: pointer;
-      padding: 1px 3px;
-      opacity: 0.78;
+      padding: 1px 2px;
     }
-    .emoji-mini-btn:hover { opacity: 1; transform: scale(1.18); }
-
     .msg-act-btn {
       background: none;
       border: none;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       color: var(--muted);
       cursor: pointer;
-      padding: 1px 4px;
+      padding: 1px 3px;
     }
     .msg-act-btn.reply:hover { color: var(--emerald); }
     .msg-act-btn.edit:hover { color: var(--gold); }
     .msg-act-btn.del:hover { color: var(--danger); }
+
 
     .typing-hint {
       font-family: 'JetBrains Mono', monospace;
@@ -2290,7 +2304,7 @@
             }
           }
 
-          const div = document.createElement('div');
+                    const div = document.createElement('div');
           div.className = `msg ${isMine ? 'mine' : 'theirs'}`;
 
           const t = new Date(m.ts).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
@@ -2298,13 +2312,14 @@
           const readBadge = isMine ? `<span class="read-tick ${m.seen ? 'seen' : ''}">${m.seen ? '✓✓' : '✓'}</span>` : '';
           const quoteHtml = m.replyTo ? `<div class="msg-quote">↳ ${escapeHtml(m.replyTo)}</div>` : '';
 
-          div.innerHTML = `
-            <div class="msg-meta">
-              <span>${escapeHtml(m.sender)} • ${escapeHtml(m.mood)}</span>
-              <span class="msg-time">${t} ${readBadge}</span>
-            </div>
-            ${quoteHtml}
-          `;
+          // Header kecil hanya muncul jika mood bukan Cerita Santai biasa
+          const showMoodTag = m.mood && m.mood !== '🌙 Cerita Santai';
+          const headerHtml = showMoodTag ? `<div class="msg-header-mini">${escapeHtml(m.mood)}</div>` : '';
+
+          div.innerHTML = `${headerHtml}${quoteHtml}`;
+
+          const bodyRow = document.createElement('div');
+          bodyRow.className = 'msg-body-row';
 
           if (m.audioData) {
             const aud = document.createElement('audio');
@@ -2314,12 +2329,19 @@
             aud.onplay = () => pauseBgForVn();
             aud.onended = () => resumeBgAfterVn();
             aud.onpause = () => resumeBgAfterVn();
-            div.appendChild(aud);
+            bodyRow.appendChild(aud);
           } else {
-            const bodyDiv = document.createElement('div');
-            bodyDiv.innerHTML = `${escapeHtml(m.text)} ${editedBadge}`;
-            div.appendChild(bodyDiv);
+            const textSpan = document.createElement('span');
+            textSpan.className = 'msg-text';
+            textSpan.innerHTML = `${escapeHtml(m.text)} ${editedBadge}`;
+            bodyRow.appendChild(textSpan);
           }
+
+          const timeSpan = document.createElement('span');
+          timeSpan.className = 'msg-time';
+          timeSpan.innerHTML = `${t}${readBadge}`;
+          bodyRow.appendChild(timeSpan);
+          div.appendChild(bodyRow);
 
           if (m.reactions) {
             const reactRow = document.createElement('div');
@@ -2332,6 +2354,13 @@
             });
             div.appendChild(reactRow);
           }
+
+          // Ketuk bubble untuk memunculkan/menyembunyikan reaksi, balas, edit, hapus
+          div.addEventListener('click', e => {
+            if (e.target.closest('button') || e.target.closest('audio')) return;
+            div.classList.toggle('show-actions');
+          });
+
 
           const actWrap = document.createElement('div');
           actWrap.className = 'msg-actions';
