@@ -185,12 +185,16 @@
     body.sky-view main { display: none; }
 
     main {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 530px;
-      padding: 68px 14px 92px;
-    }
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 530px;
+  height: 100dvh;
+  padding: 68px 14px 66px;
+  display: flex;
+  flex-direction: column;
+}
+
 
     .panel {
       background: var(--bg-card);
@@ -201,6 +205,12 @@
       display: none;
     }
     .panel.active { display: block; animation: fadeUp 0.28s ease; }
+    #panelChat.active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(8px); }
@@ -326,18 +336,19 @@
     .mood-chip.active { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,0.14); }
     .nudge-chip { border-color: rgba(74, 222, 128, 0.28); color: #bbf7d0; background: rgba(74, 222, 128, 0.06); }
 
-    .chat-box {
-      height: 265px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 10px;
-      background: rgba(5, 7, 12, 0.72);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px;
-      margin-bottom: 8px;
-    }
+.chat-box {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(5, 7, 12, 0.72);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
 
     .msg {
       max-width: 88%;
