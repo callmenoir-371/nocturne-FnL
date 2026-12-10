@@ -1343,7 +1343,7 @@
           <input type="datetime-local" id="capDateInput">
           <button class="send-btn" id="saveCapsuleBtn">SEGEL</button>
         </div>
-        <div id="capsuleList"></div>
+<div id="capsuleList" style="padding-bottom:90px;"></div>
       </div>
     </section>
   </main>
@@ -3569,12 +3569,83 @@
         playSfx('win');
       };
 
+      function showCapsulePopup(item, dateStr) {
+        const oldModal = document.getElementById('capsulePopModal');
+        if (oldModal) oldModal.remove();
+
+        if (!document.getElementById('capsulePopAnimStyle')) {
+          const st = document.createElement('style');
+          st.id = 'capsulePopAnimStyle';
+          st.textContent = `
+            @keyframes capFadeIn { from { opacity: 0; } to { opacity: 1; } }
+            @keyframes capZoomIn {
+              0% { opacity: 0; transform: scale(0.84) translateY(14px); }
+              70% { opacity: 1; transform: scale(1.02) translateY(0); }
+              100% { opacity: 1; transform: scale(1) translateY(0); }
+            }
+          `;
+          document.head.appendChild(st);
+        }
+
+        const overlay = document.createElement('div');
+        overlay.id = 'capsulePopModal';
+        overlay.style.cssText = `
+          position: fixed; inset: 0; z-index: 9999;
+          background: rgba(8, 10, 18, 0.82);
+          backdrop-filter: blur(8px);
+          display: flex; align-items: center; justify-content: center;
+          padding: 20px;
+          animation: capFadeIn 0.25s ease forwards;
+        `;
+
+        const box = document.createElement('div');
+        box.style.cssText = `
+          width: 100%; max-width: 390px;
+          background: linear-gradient(160deg, rgba(24, 28, 44, 0.98), rgba(14, 16, 26, 0.99));
+          border: 1px solid rgba(212, 175, 55, 0.55);
+          border-radius: 18px;
+          padding: 20px;
+          box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(212, 175, 55, 0.14);
+          animation: capZoomIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        `;
+
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.06em;color:#f3d27a;text-transform:uppercase;">
+              ⏳ KAPSUL WAKTU • DARI ${escapeHtml(item.sender)}
+            </span>
+            <button id="closeCapPopX" class="msg-act-btn" style="font-size:0.9rem;padding:2px 6px;">✕</button>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted);margin-bottom:12px;">
+            Dibuka pada jadwal: ${dateStr}
+          </div>
+          <div style="border-left:2px solid #d4af37;padding-left:12px;margin:10px 0 18px;font-size:0.92rem;line-height:1.65;color:#f5f6fa;white-space:pre-wrap;">${escapeHtml(item.text)}</div>
+          <button id="closeCapPopBtn" class="mini-btn" style="width:100%;padding:9px;justify-content:center;border-color:rgba(212,175,55,0.45);color:#f3d27a;">
+            ✨ Tutup Kapsul
+          </button>
+        `;
+
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+
+        const closeModal = () => {
+          overlay.style.opacity = '0';
+          overlay.style.transition = 'opacity 0.2s ease';
+          setTimeout(() => overlay.remove(), 200);
+        };
+
+        overlay.onclick = e => { if (e.target === overlay) closeModal(); };
+        box.querySelector('#closeCapPopX').onclick = closeModal;
+        box.querySelector('#closeCapPopBtn').onclick = closeModal;
+      }
+
       roomRef.child('capsules').on('value', snap => {
         listEl.innerHTML = '';
         snap.forEach(c => {
           const item = c.val(), unlocked = Date.now() >= item.unlockTs;
           const dateStr = new Date(item.unlockTs).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
-          const div = document.createElement('div'); div.className = 'capsule-card';
+          const div = document.createElement('div');
+          div.className = 'capsule-card';
 
           const metaRow = document.createElement('div');
           metaRow.style.display = 'flex';
@@ -3594,7 +3665,8 @@
             delBtn.title = 'Hapus Kapsul Waktu';
             delBtn.style.fontSize = '0.78rem';
             delBtn.style.padding = '2px 6px';
-            delBtn.onclick = () => {
+            delBtn.onclick = e => {
+              e.stopPropagation();
               if (confirm('Hapus kapsul waktu ini?')) {
                 roomRef.child(`capsules/${c.key}`).remove();
                 playSfx('snake');
@@ -3604,15 +3676,27 @@
           }
 
           const bodyP = document.createElement('p');
-          bodyP.style.fontSize = '0.86rem';
-          bodyP.style.marginTop = '6px';
-          bodyP.textContent = unlocked ? item.text : '🔒 Masih tersegel hingga waktu yang ditentukan tiba...';
+          bodyP.style.fontSize = '0.84rem';
+          bodyP.style.marginTop = '8px';
+
+          if (!unlocked) {
+            bodyP.style.color = 'var(--muted)';
+            bodyP.textContent = '🔒 Masih tersegel hingga waktu yang ditentukan tiba...';
+          } else {
+            div.style.cursor = 'pointer';
+            bodyP.innerHTML = `<span style="display:inline-block;padding:6px 10px;border-radius:8px;background:rgba(212,175,55,0.12);border:1px dashed rgba(212,175,55,0.45);color:#f3d27a;font-size:0.8rem;">✨ Kapsul sudah terbuka — Ketuk untuk membaca isi surat</span>`;
+            div.onclick = () => {
+              playSfx('win');
+              showCapsulePopup(item, dateStr);
+            };
+          }
 
           div.appendChild(metaRow);
           div.appendChild(bodyP);
           listEl.appendChild(div);
         });
       });
+
     }
 
 
