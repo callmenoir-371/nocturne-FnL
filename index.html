@@ -1099,8 +1099,9 @@
           <button class="mini-btn reset" id="resetSnlBtn" style="flex:1;">Ronde Baru ↻</button>
         </div>
 
-        <div class="snl-card" id="snlCardText">Tangga Emas (🪜) naik ke atas, Ular Merah (🐍) turun ke bawah. Sampai di petak 25 untuk meraih +1 poin kemenangan!</div>
-      </div>
+    <div class="snl-card" id="snlCardText" style="margin-bottom:90px;">Tangga Emas (3→11, 7→17, 14→22) • Ular Merah (12→4, 19→9, 24→15)</div>
+</div>
+  
 
       <!-- GAME 2: ADU KARTU HATI -->
       <div id="gameCardsBox" style="display:none;">
@@ -3698,7 +3699,30 @@
       });
 
     }
+    // Auto-hide notifikasi status Ular Tangga setelah 3 detik
+    (function setupSnlAutoHide() {
+      const card = document.getElementById('snlCardText');
+      if (!card) return;
+      const defaultMsg = 'Tangga Emas (3→11, 7→17, 14→22) • Ular Merah (12→4, 19→9, 24→15)';
+      let hideTimer = null;
 
+      const scheduleReset = () => {
+        const txt = card.textContent.trim();
+        if (!txt || txt === defaultMsg) return;
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          card.style.transition = 'opacity 0.35s ease';
+          card.style.opacity = '0';
+          setTimeout(() => {
+            card.textContent = defaultMsg;
+            card.style.opacity = '1';
+          }, 350);
+        }, 3000);
+      };
+
+      scheduleReset();
+      new MutationObserver(scheduleReset).observe(card, { childList: true, characterData: true, subtree: true });
+    })();
 
     /* 8. PWA INSTALLABLE ENGINE & SERVICE WORKER */
     (function setupPWA() {
