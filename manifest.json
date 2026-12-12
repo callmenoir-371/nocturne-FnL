@@ -1,0 +1,14 @@
+{
+  "name": "NOCTURNE — Farhan ♡ Layla",
+  "short_name": "Farhan ♡ Layla",
+  "description": "Ruang observatorium malam, curhat, lentera langit, dan 20 mini-games khusus Farhan ♡ Layla.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#06080e",
+  "theme_color": "#06080e",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
