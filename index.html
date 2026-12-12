@@ -1026,6 +1026,42 @@
     nav.bottom-nav.visible { display: grid; }
     .nav-item { background: none; border: none; color: var(--muted); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.68rem; padding: 4px 2px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
     .nav-item.active { color: var(--gold); font-weight: 600; }
+    /* FIX HEADER RESPONSIVE HP (ANTI TABRAKAN) */
+header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  padding: 10px 12px !important;
+  flex-wrap: nowrap !important;
+}
+.brand-wrap {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+}
+.brand {
+  font-size: 0.85rem !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  flex-shrink: 0 !important;
+}
+.header-actions .pill-btn {
+  padding: 4px 7px !important;
+  font-size: 0.65rem !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 400px) {
+  .brand { font-size: 0.78rem !important; }
+  .header-actions .pill-btn { padding: 4px 6px !important; font-size: 0.61rem !important; }
+}
+
   </style>
 </head>
 <body>
@@ -4539,6 +4575,104 @@
         });
       });
     }
+      /* UNIVERSAL AUTO-NEXT SEMUA GAME KUIS (HANYA SAAT DIJAWAB / TIMER SELESAI) */
+      (function enableUniversalQuizAutoNext() {
+        let autoNextTimer = null;
+        let userAnsweredThisRound = false;
+        let lastQuestionText = '';
+
+        // 1. Deteksi langsung saat user mengklik salah satu tombol opsi jawaban di dalam kartu game
+        document.addEventListener('click', e => {
+          const btn = e.target.closest('button');
+          if (!btn || btn.disabled) return;
+
+          const lobiBtn = Array.from(document.querySelectorAll('button')).find(
+            b => b.offsetParent !== null && b.textContent.toLowerCase().includes('lobi')
+          );
+          if (!lobiBtn) return;
+
+          const t = btn.textContent.trim().toLowerCase();
+          // Abaikan tombol navigasi/header/tombol soal baru itu sendiri
+          if (
+            t.includes('lobi') ||
+            t.includes('panduan') ||
+            t.includes('reset') ||
+            t.includes('baru') ||
+            t.includes('mulai') ||
+            t.includes('keluar') ||
+            t.includes('langit') ||
+            t.includes('about') ||
+            t.includes('rindu') ||
+            /^[357]$/.test(t)
+          ) return;
+
+          // Pastikan tombol yang diklik berada di dalam kartu game (bukan menu bawah)
+          if (btn.closest('nav')) return;
+
+          userAnsweredThisRound = true;
+        }, true);
+
+        // 2. Pantau tiap 400ms apakah user sudah menjawab ATAU countdown timer berubah menjadi "Selesai"
+        setInterval(() => {
+          const lobiBtn = Array.from(document.querySelectorAll('button')).find(
+            b => b.offsetParent !== null && b.textContent.toLowerCase().includes('lobi')
+          );
+          if (!lobiBtn) {
+            clearTimeout(autoNextTimer);
+            autoNextTimer = null;
+            userAnsweredThisRound = false;
+            return;
+          }
+
+          const arena = lobiBtn.closest('section, div[id], .tab-content, .page') || document.body;
+
+          // Cari tombol lanjut soal (misal: "Soal Baru ↻", "Lagu Baru ↻", "Ronde Baru")
+          const nextBtn = Array.from(arena.querySelectorAll('button')).find(b => {
+            if (b.offsetParent === null || b.disabled) return false;
+            const t = b.textContent.trim().toLowerCase();
+            if (t.includes('lobi') || t.includes('panduan') || t.includes('reset')) return false;
+            return t.includes('baru') || t.includes('lanjut') || t.includes('berikutnya') || t.includes('↻');
+          });
+
+          if (!nextBtn) return;
+
+          const card = nextBtn.closest('.card, .game-card, div[style*="border"]') || arena;
+
+          // Reset status jika soal baru sudah dimuat
+          const currentQuestion = Array.from(card.querySelectorAll('div, p, h3, h4'))
+            .map(el => el.textContent.trim())
+            .filter(txt => txt.length > 12 && !txt.includes('Cepat pilih'))
+            .slice(0, 2)
+            .join('|');
+
+          if (currentQuestion && currentQuestion !== lastQuestionText) {
+            lastQuestionText = currentQuestion;
+            userAnsweredThisRound = false;
+            clearTimeout(autoNextTimer);
+            autoNextTimer = null;
+          }
+
+          // Cek apakah countdown timer benar-benar habis ("⏱ Selesai" atau "0d")
+          const isTimeUp = Array.from(card.querySelectorAll('span, div, button')).some(el => {
+            if (el.children.length > 0) return false;
+            const txt = el.textContent.trim().toLowerCase();
+            return txt === '⏱ selesai' || txt === 'selesai' || txt === '⏱ 0d' || txt === '0d';
+          });
+
+          // Jika BELUM diklik oleh pemain DAN waktu BELUM habis, diam saja
+          if (!userAnsweredThisRound && !isTimeUp) return;
+
+          if (!autoNextTimer) {
+            autoNextTimer = setTimeout(() => {
+              autoNextTimer = null;
+              userAnsweredThisRound = false;
+              if (document.body.contains(nextBtn) && !nextBtn.disabled && nextBtn.offsetParent !== null) {
+                nextBtn.click();
+              }
+            }, 2000); // Jeda 2 detik setelah jawaban dipilih / waktu habis, lalu pindah ke soal berikutnya
+          }
+        }, 400);
+      })();
 
     /* 8. PWA MANIFEST & CUSTOM SVG APP ICON GENERATOR */
     (function setupPwaAssets() {
