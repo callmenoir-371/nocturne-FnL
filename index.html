@@ -145,10 +145,31 @@
       .header-actions .pill-btn { padding: 4px 6px; font-size: 0.61rem; }
     }
 
+    /* GAME INVITE BANNER */
+    #gameInviteBanner {
+      position: fixed;
+      top: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(440px, calc(100vw - 24px));
+      z-index: 45;
+      background: linear-gradient(135deg, rgba(20, 25, 42, 0.98), rgba(12, 15, 26, 0.98));
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.88), 0 0 22px rgba(212,175,55,0.25);
+      animation: fadeUp 0.25s ease;
+    }
+    #gameInviteBanner.open { display: flex; }
+
     .drawer {
       position: fixed;
       top: 56px; right: 12px;
-      width: min(305px, calc(100vw - 24px));
+      width: min(315px, calc(100vw - 24px));
       background: rgba(11, 14, 22, 0.97);
       border: 1px solid var(--gold-soft);
       border-radius: 14px;
@@ -160,6 +181,25 @@
       box-shadow: 0 18px 40px rgba(0,0,0,0.85);
     }
     .drawer.open { display: flex; }
+    .track-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--gold-soft);
+      padding: 6px 8px;
+      border-radius: 9px;
+    }
+    .track-nav-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--gold);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
     .music-controls {
       display: flex;
       align-items: center;
@@ -975,6 +1015,15 @@
     .tod-type { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; color: var(--rose); text-transform: uppercase; margin-bottom: 6px; }
     .tod-prompt { font-family: 'Cormorant Garamond', serif; font-size: 1.32rem; line-height: 1.4; color: var(--ivory); min-height: 54px; display: flex; align-items: center; justify-content: center; }
     .tod-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+    .tod-history-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
 
     .clue-banner { background: rgba(212, 175, 55, 0.14); border: 1px dashed var(--gold); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; flex-wrap: wrap; }
     #drawCanvas { width: 100%; height: 240px; background: #070b14; border: 1px solid var(--gold-soft); border-radius: 12px; touch-action: none; display: block; margin-bottom: 10px; cursor: crosshair; }
@@ -1014,6 +1063,60 @@
     .stat-box { background: rgba(212, 175, 55, 0.08); border: 1px solid var(--gold-soft); border-radius: 12px; padding: 12px 10px; text-align: center; }
     .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; color: var(--gold); }
     .stat-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--muted); margin-top: 3px; }
+
+    /* DAILY CHECK-IN CARD */
+    .daily-checkin-card {
+      background: linear-gradient(145deg, rgba(212,175,55,0.12), rgba(229,142,155,0.09));
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 13px 12px;
+      margin: 14px 0;
+    }
+
+    /* GALERI POLAROID */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .polaroid-card {
+      background: #f5f0e6;
+      color: #1a1d26;
+      border-radius: 8px;
+      padding: 7px 7px 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.55);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.16s ease;
+    }
+    .polaroid-card:active { transform: scale(0.97); }
+    .polaroid-card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+      background: #10141f;
+    }
+    .polaroid-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 6px;
+      line-height: 1.25;
+      color: #161822;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .polaroid-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.55rem;
+      color: #5b6275;
+      margin-top: 2px;
+    }
+
     .coupon-card {
       background: linear-gradient(135deg, rgba(212,175,55,0.12), rgba(229,142,155,0.1));
       border: 1px dashed var(--gold);
@@ -1066,8 +1169,34 @@
       backdrop-filter: blur(12px);
     }
     nav.bottom-nav.visible { display: grid; }
-    .nav-item { background: none; border: none; color: var(--muted); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.68rem; padding: 4px 2px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+    .nav-item {
+      position: relative;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      padding: 4px 2px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
     .nav-item.active { color: var(--gold); font-weight: 600; }
+    .nav-badge {
+      position: absolute;
+      top: 5px;
+      right: 26%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 0 8px var(--rose);
+      display: none;
+    }
+    .nav-item.has-unread .nav-badge { display: block; }
   </style>
 </head>
 <body>
@@ -1082,17 +1211,32 @@
       <div class="presence-status" id="presenceText">Menunggu verifikasi PIN...</div>
     </div>
     <div class="header-actions">
+      <button class="pill-btn" id="installPwaBtn" style="display:none;border-color:var(--emerald);color:#bbf7d0;">📲 Install</button>
       <button class="pill-btn" id="toggleSkyBtn" style="display:none;">🌌 Langit</button>
-      <button class="pill-btn" id="toggleAudioBtn">♫ About You</button>
+      <button class="pill-btn" id="toggleAudioBtn">♫ Musik</button>
       <button class="pill-btn rindu-btn" id="sendRinduBtn" style="display:none;">✦ Rindu</button>
       <button class="pill-btn" id="logoutBtn" style="display:none;align-items:center;gap:5px;border-color:rgba(244,63,94,0.35);color:var(--rose);" title="Keluar dari Ruang"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg><span>Keluar</span></button>
     </div>
   </header>
 
+  <!-- BANNER AJAKAN MAIN REAL-TIME -->
+  <div id="gameInviteBanner">
+    <div style="min-width:0;flex:1;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--gold);">🎮 AJAKAN MAIN BERDUA</div>
+      <div id="gameInviteText" style="font-size:0.78rem;color:var(--ivory);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Pasangan mengajak bermain!</div>
+    </div>
+    <button class="mini-btn" id="acceptInviteBtn" style="padding:6px 10px;">Gabung</button>
+    <button class="msg-act-btn" id="dismissInviteBtn" style="font-size:0.85rem;padding:4px;">✕</button>
+  </div>
+
   <audio id="bgMusic" src="./aboutyou.mp3" loop preload="auto"></audio>
 
   <div class="drawer" id="audioDrawer">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--gold);">THE 1975 — ABOUT YOU</div>
+    <div class="track-switcher">
+      <button class="track-nav-btn" id="prevTrackBtn">◀</button>
+      <div id="trackTitleLabel" style="font-family:'JetBrains Mono',monospace;font-size:0.63rem;color:var(--gold);text-align:center;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">1. THE 1975 — ABOUT YOU</div>
+      <button class="track-nav-btn" id="nextTrackBtn">▶</button>
+    </div>
     <div class="music-controls">
       <button class="play-pause-btn" id="playPauseMusicBtn">❚❚</button>
       <div style="flex:1;">
@@ -1108,18 +1252,19 @@
       <input type="range" id="volRain" min="0" max="100" value="35">
     </div>
     <div>
-      <div class="slider-label"><span>Volume Lagu (About You)</span><span id="lblPiano">65%</span></div>
+      <div class="slider-label"><span>Volume Lagu Latar</span><span id="lblPiano">65%</span></div>
       <input type="range" id="volPiano" min="0" max="100" value="65">
     </div>
   </div>
 
-  <!-- POPUP BACA BINTANG LENTERA & KAPSUL WAKTU -->
+  <!-- POPUP BACA BINTANG LENTERA, KAPSUL WAKTU & POLAROID -->
   <div id="starModalOverlay">
     <div class="star-modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <span class="step-tag" id="starModalMeta" style="margin:0;">✦ BINTANG KENANGAN</span>
         <button class="msg-act-btn" id="closeStarModalBtn" style="font-size:0.95rem;color:var(--ivory);padding:4px 8px;">✕</button>
       </div>
+      <img id="starModalImg" src="" alt="" style="display:none;width:100%;max-height:280px;object-fit:contain;border-radius:10px;margin-top:12px;background:#06080e;">
       <div class="star-modal-body" id="starModalBody">...</div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <button class="mini-btn rose" id="hugStarBtn">🫂 Peluk Bintang Ini (0)</button>
@@ -1269,8 +1414,11 @@
       <div id="gamesArenaWrap" style="display:none;">
         <div class="arena-topbar">
           <button class="mini-btn" id="backToLobbyBtn">← Lobi</button>
-          <span id="activeGameTitle" style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--gold);font-weight:600;">GAME</span>
-          <button class="mini-btn rose" id="showGameGuideBtn">? Panduan</button>
+          <span id="activeGameTitle" style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--gold);font-weight:600;text-align:center;flex:1;">GAME</span>
+          <div style="display:flex;gap:4px;">
+            <button class="mini-btn" id="pingInviteGameBtn" title="Kirim ajakan ke layar pasangan">📣 Ajak</button>
+            <button class="mini-btn rose" id="showGameGuideBtn">?</button>
+          </div>
         </div>
 
         <!-- GAME 1: ULAR TANGGA -->
@@ -1405,7 +1553,7 @@
           <p id="triviaFeedbackText" style="font-size:0.82rem;color:var(--gold);line-height:1.45;"></p>
         </div>
 
-        <!-- GAME 7: TRUTH OR DARE (60 DETIK + ANIMASI SHUFFLE + LOCK KHUSUS YANG KALAH) -->
+        <!-- GAME 7: TRUTH OR DARE (60 DETIK + ANIMASI SHUFFLE + RIWAYAT 5 HUKUMAN) -->
         <div id="gameTodBox" style="display:none;">
           <div class="tod-card" id="todCardBox">
             <div class="timer-pill" id="todTimerPill">⏱ 60 detik</div>
@@ -1424,16 +1572,21 @@
           </div>
           <p id="todLatestReply" style="font-size:0.8rem;color:var(--gold);line-height:1.45;margin-bottom:12px;"></p>
 
-          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;">
+          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;margin-bottom:12px;">
             <label>Tambah Kartu Tantangan Custom Kalian</label>
             <div class="chat-input-row">
               <input type="text" id="customTodInput" placeholder="Tulis Truth/Dare buatanmu sendiri...">
               <button class="send-btn" id="addCustomTodBtn">+ TAMBAH</button>
             </div>
           </div>
+
+          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;">
+            <label>🏆 Riwayat 5 Hukuman TOD Terakhir</label>
+            <div id="todHistoryList"></div>
+          </div>
         </div>
 
-        <!-- GAME 8: LIVE TEBAK GAMBAR (40 DETIK) -->
+        <!-- GAME 8: LIVE TEBAK GAMBAR (40 DETIK + STROKE BATCHING) -->
         <div id="gameDrawBox" style="display:none;">
           <div class="clue-banner">
             <span id="drawClueDisplay">Tekan <b>Mulai</b> untuk mengundi kata rahasia!</span>
@@ -1503,7 +1656,7 @@
 
       <div class="stat-grid">
         <div class="stat-box">
-          <div class="stat-num" id="daysTogetherNum">5 Hari</div>
+          <div class="stat-num" id="daysTogetherNum">8 Hari</div>
           <div class="stat-lbl">BERSAMA SEJAK 05 DES 2026</div>
         </div>
         <div class="stat-box">
@@ -1527,6 +1680,39 @@
         </div>
         <button class="mini-btn" id="saveMeetupBtn" style="height:44px;">Simpan</button>
         <button class="mini-btn reset" id="deleteMeetupBtn" style="height:44px;padding:0 11px;" title="Hapus Tanggal">✕</button>
+      </div>
+
+      <!-- DAILY CHECK-IN HARIAN -->
+      <div class="daily-checkin-card">
+        <span class="step-tag" id="dailyCheckinDateTag" style="margin-bottom:4px;">☀️ DAILY CHECK-IN HARI INI</span>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.22rem;line-height:1.4;margin-bottom:10px;" id="dailyCheckinQuestion">...</div>
+        <div class="chat-input-row" style="margin-bottom:8px;">
+          <input type="text" id="dailyCheckinInput" placeholder="Tulis jawabanmu hari ini...">
+          <button class="send-btn" id="sendDailyCheckinBtn">KIRIM</button>
+        </div>
+        <div class="reveal-grid" style="margin-top:6px;">
+          <div class="ans-box">
+            <label>Farhan (✦)</label>
+            <p id="dailyAnsP1" style="font-size:0.8rem;">Belum menjawab...</p>
+          </div>
+          <div class="ans-box">
+            <label>Layla (☾)</label>
+            <p id="dailyAnsP2" style="font-size:0.8rem;">Belum menjawab...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GALERI POLAROID KENANGAN -->
+      <div style="margin:16px 0;border-top:1px solid rgba(255,255,255,0.08);padding-top:14px;">
+        <label>📸 Galeri Polaroid Momen Kita (Maks 20 Foto)</label>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px;">
+          <input type="file" id="polaroidFileInput" accept="image/*" style="padding:7px;font-size:0.78rem;">
+          <div class="chat-input-row">
+            <input type="text" id="polaroidCaptionInput" placeholder="Tulis caption kenangan singkat..." maxlength="60">
+            <button class="send-btn" id="uploadPolaroidBtn">SIMPAN</button>
+          </div>
+        </div>
+        <div class="polaroid-grid" id="polaroidGrid"></div>
       </div>
 
       <!-- KUPON CINTA DIGITAL -->
@@ -1574,19 +1760,20 @@
   </main>
 
   <nav class="bottom-nav" id="bottomNav">
-    <button class="nav-item active" data-target="panelChat">💬 Curhat</button>
-    <button class="nav-item" data-target="panelLantern">🏮 Lentera</button>
-    <button class="nav-item" data-target="panelGames">🎮 20 Games</button>
-    <button class="nav-item" data-target="panelCapsules">✨ Kita</button>
+    <button class="nav-item active" data-target="panelChat">💬 Curhat<span class="nav-badge"></span></button>
+    <button class="nav-item" data-target="panelLantern">🏮 Lentera<span class="nav-badge"></span></button>
+    <button class="nav-item" data-target="panelGames">🎮 20 Games<span class="nav-badge"></span></button>
+    <button class="nav-item" data-target="panelCapsules">✨ Kita<span class="nav-badge"></span></button>
   </nav>
-
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
     const REQUIRED_ROOM_CODE = "FARHAN-LAYLA";
     const REQUIRED_PIN = "051226";
     const ANNIVERSARY_DATE = new Date("2026-12-05T00:00:00+07:00");
+    const BASE_TITLE = "NOCTURNE — Farhan ♡ Layla";
+
     const firebaseConfig = {
       apiKey: "AIzaSyBoXjm0yj5VRGS73bDVJ4IvUDSVFS2d6jo",
       authDomain: "nocturne-fnlfrvr.firebaseapp.com",
@@ -1599,6 +1786,48 @@
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
+
+    /* PWA SERVICE WORKER & INSTALL PROMPT */
+    let deferredInstallPrompt = null;
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const instBtn = document.getElementById('installPwaBtn');
+      if (instBtn) instBtn.style.display = 'inline-block';
+    });
+    document.getElementById('installPwaBtn').addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        document.getElementById('installPwaBtn').style.display = 'none';
+      }
+      deferredInstallPrompt = null;
+    });
+
+    /* TAB BADGE & TITLE NOTIFICATION HELPER */
+    let unreadTabCount = 0;
+    function setTabUnread(targetPanelId, isUnread) {
+      const navBtn = document.querySelector(`.nav-item[data-target="${targetPanelId}"]`);
+      if (navBtn) navBtn.classList.toggle('has-unread', isUnread);
+    }
+    function bumpWindowTitle(noteText) {
+      if (document.visibilityState === 'hidden') {
+        unreadTabCount++;
+        document.title = `(${unreadTabCount}) ${noteText}`;
+      }
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        unreadTabCount = 0;
+        document.title = BASE_TITLE;
+      }
+    });
 
     /* GLOBAL SYNCED COUNTDOWN ENGINE */
     const activeTimers = {};
@@ -1789,11 +2018,46 @@
       handleSkyTap(e.clientX, e.clientY);
     });
 
-    /* 2. BACKGROUND MUSIC + NOTIFICATION SOUND + RAIN + SFX */
+    /* 2. MULTI-TRACK MUSIC PLAYER + NOTIFICATION SOUND + RAIN + SFX */
     let audioCtx = null, rainGain = null;
     const bgMusic = document.getElementById('bgMusic');
     bgMusic.volume = 0.65;
     let musicWasPlayingBeforeVn = false;
+
+    const MUSIC_PLAYLIST = [
+      { title: "1. THE 1975 — ABOUT YOU", src: "./aboutyou.mp3" },
+      { title: "2. LAGU MALAM KITA #2", src: "./track2.mp3" },
+      { title: "3. LAGU MALAM KITA #3", src: "./track3.mp3" }
+    ];
+    let currentTrackIdx = 0;
+
+    function switchTrack(nextIdx, autoPlay = true) {
+      currentTrackIdx = (nextIdx + MUSIC_PLAYLIST.length) % MUSIC_PLAYLIST.length;
+      const tr = MUSIC_PLAYLIST[currentTrackIdx];
+      document.getElementById('trackTitleLabel').textContent = tr.title;
+      bgMusic.src = tr.src;
+      bgMusic.load();
+      if (autoPlay && isLoggedIn) {
+        bgMusic.play().then(() => {
+          document.getElementById('playPauseMusicBtn').textContent = '❚❚';
+        }).catch(() => {});
+      }
+    }
+
+    bgMusic.addEventListener('error', () => {
+      if (currentTrackIdx !== 0) {
+        switchTrack(0, !bgMusic.paused || isLoggedIn);
+      }
+    });
+
+    document.getElementById('prevTrackBtn').addEventListener('click', () => {
+      initAudio(true);
+      switchTrack(currentTrackIdx - 1, true);
+    });
+    document.getElementById('nextTrackBtn').addEventListener('click', () => {
+      initAudio(true);
+      switchTrack(currentTrackIdx + 1, true);
+    });
 
     let isLoggedIn = false;
     let currentMainTab = 'panelChat';
@@ -1927,7 +2191,7 @@
 
     document.addEventListener('pointerdown', e => {
       if (!isLoggedIn) return;
-      const el = e.target.closest('button, .game-lobby-card, .star-archive-item, .capsule-card');
+      const el = e.target.closest('button, .game-lobby-card, .star-archive-item, .capsule-card, .polaroid-card');
       if (el && !el.disabled) playSfx('step');
     }, { passive: true });
 
@@ -1935,10 +2199,11 @@
     document.getElementById('volRain').addEventListener('input', e => { initAudio(true); document.getElementById('lblRain').textContent = e.target.value + '%'; if (rainGain) rainGain.gain.value = (e.target.value / 100) * 0.28; });
     document.getElementById('volPiano').addEventListener('input', e => { initAudio(true); document.getElementById('lblPiano').textContent = e.target.value + '%'; bgMusic.volume = e.target.value / 100; });
 
-    /* 3. GATE LOGIN, SESSION PERSISTENCE, SKY VIEW TOGGLE & LOGOUT */
+    /* 3. GATE LOGIN, SESSION PERSISTENCE, GAME INVITE & LOGOUT */
     let roomRef = null, myRole = 'p1', myName = 'Farhan ✦', selectedMood = '🌙 Cerita Santai';
     let reflexTimeout = null, chatLoadLimit = 65;
     let partnerIsViewingChat = false;
+    let pendingInviteGameId = null;
 
     document.querySelectorAll('.role-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1948,6 +2213,23 @@
         document.getElementById('displayNameInput').value = btn.dataset.default;
       });
     });
+
+    function runVoiceNoteAutoCleanup() {
+      if (!roomRef) return;
+      const tenDaysMs = 10 * 24 * 60 * 60 * 1000;
+      const cutoff = Date.now() - tenDaysMs;
+      roomRef.child('messages').orderByChild('ts').endAt(cutoff).limitToFirst(40).once('value', snap => {
+        snap.forEach(c => {
+          const val = c.val();
+          if (val && val.audioData) {
+            roomRef.child(`messages/${c.key}`).update({
+              audioData: null,
+              text: '🎙️ Voice Note (arsip audio >10 hari dibersihkan)'
+            });
+          }
+        });
+      });
+    }
 
     function enterWorkspace(role, name, isAutoRestore = false) {
       myRole = role;
@@ -2012,6 +2294,23 @@
         }
       });
 
+      /* GAME INVITE LISTENER */
+      let lastInviteTs = 0;
+      roomRef.child('gameInvite').on('value', snap => {
+        const inv = snap.val();
+        if (!inv || inv.from === myRole || inv.ts === lastInviteTs) return;
+        if (isFreshEvent(inv.ts, 12000)) {
+          lastInviteTs = inv.ts;
+          pendingInviteGameId = inv.gameId;
+          document.getElementById('gameInviteText').textContent = `${inv.sender} mengajak main ${inv.gameTitle}!`;
+          document.getElementById('gameInviteBanner').classList.add('open');
+          if (currentMainTab !== 'panelGames') setTabUnread('panelGames', true);
+          playSfx('notify');
+          bumpWindowTitle(`🎮 Ajakan Main: ${inv.gameTitle}`);
+        }
+      });
+
+      runVoiceNoteAutoCleanup();
       setupScoreboardSync();
       setupChatSync();
       setupVoiceNoteRecorder();
@@ -2039,6 +2338,20 @@
       document.getElementById('sendRinduBtn').style.display = 'inline-block';
       document.getElementById('logoutBtn').style.display = 'inline-block';
     }
+
+    document.getElementById('acceptInviteBtn').addEventListener('click', () => {
+      document.getElementById('gameInviteBanner').classList.remove('open');
+      if (!pendingInviteGameId) return;
+      document.querySelector('.nav-item[data-target="panelGames"]').click();
+      const gObj = GAMES_CATALOG.find(g => g.id === pendingInviteGameId);
+      if (gObj) openGameArena(gObj);
+      pendingInviteGameId = null;
+    });
+
+    document.getElementById('dismissInviteBtn').addEventListener('click', () => {
+      document.getElementById('gameInviteBanner').classList.remove('open');
+      pendingInviteGameId = null;
+    });
 
     document.getElementById('enterRoomBtn').addEventListener('click', () => {
       const pin = document.getElementById('roomPinInput').value.trim();
@@ -2112,6 +2425,7 @@
       toggleSkyBtn.classList.remove('active-sky');
       toggleSkyBtn.textContent = '🌌 Langit';
       document.getElementById('audioDrawer').classList.remove('open');
+      document.getElementById('gameInviteBanner').classList.remove('open');
       document.getElementById('bottomNav').classList.remove('visible');
       document.getElementById('toggleSkyBtn').style.display = 'none';
       document.getElementById('sendRinduBtn').style.display = 'none';
@@ -2138,6 +2452,7 @@
         document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentMainTab = btn.dataset.target;
+        setTabUnread(currentMainTab, false);
         if (roomRef) {
           roomRef.child(`presence/${myRole}/inChat`).set(currentMainTab === 'panelChat');
           if (currentMainTab === 'panelChat') markIncomingAsRead();
@@ -2147,7 +2462,7 @@
       });
     });
 
-    /* 4. KERTAS LENTERA -> BINTANG KENANGAN & KAPSUL WAKTU MODAL */
+    /* 4. KERTAS LENTERA -> BINTANG KENANGAN, KAPSUL WAKTU & POLAROID MODAL */
     let selectedLanternCat = '💭 Keluh Kesah';
     let modalOpenedAt = 0;
 
@@ -2164,6 +2479,9 @@
       modalOpenedAt = Date.now();
       const dtStr = new Date(starObj.ts).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
       document.getElementById('starModalMeta').textContent = `${starObj.cat} • OLEH ${starObj.author.toUpperCase()} (${dtStr})`;
+      const imgEl = document.getElementById('starModalImg');
+      imgEl.style.display = 'none';
+      imgEl.src = '';
       document.getElementById('starModalBody').textContent = starObj.text;
 
       const hugBtn = document.getElementById('hugStarBtn');
@@ -2191,10 +2509,18 @@
       playSfx('win');
     }
 
-    function openCapsuleModal(titleMeta, contentText, isUnlocked) {
+    function openCapsuleModal(titleMeta, contentText, isUnlocked, imageUrl = '') {
       selectedStarKey = null;
       modalOpenedAt = Date.now();
       document.getElementById('starModalMeta').textContent = titleMeta;
+      const imgEl = document.getElementById('starModalImg');
+      if (imageUrl) {
+        imgEl.src = imageUrl;
+        imgEl.style.display = 'block';
+      } else {
+        imgEl.style.display = 'none';
+        imgEl.src = '';
+      }
       document.getElementById('starModalBody').textContent = contentText;
       document.getElementById('hugStarBtn').style.display = 'none';
       document.getElementById('deleteStarBtn').style.display = 'none';
@@ -2266,7 +2592,9 @@
 
           if (val.role !== myRole && lastNotifiedStarKey !== c.key && isFreshEvent(val.ts, 5000)) {
             lastNotifiedStarKey = c.key;
+            if (currentMainTab !== 'panelLantern') setTabUnread('panelLantern', true);
             playSfx('notify');
+            bumpWindowTitle(`🏮 Lentera Baru dari ${val.author}`);
             if (navigator.vibrate) navigator.vibrate([100, 60, 100]);
           }
           if (selectedStarKey === c.key) {
@@ -2564,7 +2892,9 @@
 
         if (latestPartnerMsg && lastNotifiedMsgKey !== latestPartnerMsg.key && isFreshEvent(latestPartnerMsg.ts, 5000)) {
           lastNotifiedMsgKey = latestPartnerMsg.key;
+          if (currentMainTab !== 'panelChat') setTabUnread('panelChat', true);
           playSfx('notify');
+          bumpWindowTitle(`💬 Pesan dari ${latestPartnerMsg.sender}`);
           if (navigator.vibrate) navigator.vibrate([90, 50, 90]);
         }
         if (prevScrollBottom < 120 || chatLoadLimit === 65) feed.scrollTop = feed.scrollHeight;
@@ -2591,7 +2921,7 @@
       return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
-    /* 6. SCOREBOARD + AUTO-TOD DENGAN SHUFFLE + MASTER RESET + LOBI 20 GAMES */
+    /* 6. SCOREBOARD + AUTO-TOD DENGAN SHUFFLE + GAME INVITE + LOBI 20 GAMES */
     let currentWinTarget = 5;
     let lastShownMatchRound = 0;
 
@@ -2618,6 +2948,17 @@
       { id: 'lastcap',   icon: '⏳', title: 'Kapsul 4 Fase (25d)', cat: 'comp', badge: '⚔️ Adu Skor',  box: 'gameExtraBox',     guide: 'Jawab 4 pertanyaan & tantangan kilat beruntun dalam 25 detik untuk merebut kunci kapsul kemenangan (+1 Poin)!' }
     ];
 
+    function sendGameInvitePing(gameObj) {
+      if (!roomRef || !gameObj) return;
+      roomRef.child('gameInvite').set({
+        from: myRole,
+        sender: myName,
+        gameId: gameObj.id,
+        gameTitle: gameObj.title,
+        ts: Date.now()
+      });
+    }
+
     function initTwentyGamesHub() {
       const gridEl = document.getElementById('gamesLobbyGrid');
       const lobbyWrap = document.getElementById('gamesLobbyWrap');
@@ -2634,7 +2975,10 @@
             <div style="font-size:1.35rem;margin-top:2px;">${g.icon}</div>
             <div style="font-size:0.84rem;font-weight:600;color:var(--ivory);">${g.title}</div>
           `;
-          card.onclick = () => openGameArena(g);
+          card.onclick = () => {
+            openGameArena(g);
+            sendGameInvitePing(g);
+          };
           gridEl.appendChild(card);
         });
       }
@@ -2652,6 +2996,16 @@
         currentActiveGameTab = 'lobby';
         arenaWrap.style.display = 'none';
         lobbyWrap.style.display = 'block';
+      };
+
+      document.getElementById('pingInviteGameBtn').onclick = () => {
+        const g = GAMES_CATALOG.find(item => item.id === currentActiveGameTab);
+        if (g) {
+          sendGameInvitePing(g);
+          const btn = document.getElementById('pingInviteGameBtn');
+          btn.textContent = '✓ Terkirim';
+          setTimeout(() => btn.textContent = '📣 Ajak', 1500);
+        }
       };
 
       document.getElementById('showGameGuideBtn').onclick = () => {
@@ -2772,6 +3126,8 @@
             shuffling: true,
             loserRole,
             loserName,
+            champName,
+            scoreSummary: `${nextP1}-${nextP2}`,
             startTs: 0
           });
 
@@ -2788,6 +3144,8 @@
             shuffling: false,
             loserRole,
             loserName,
+            champName,
+            scoreSummary: `${nextP1}-${nextP2}`,
             startTs: Date.now()
           });
           playSfx('win');
@@ -3385,7 +3743,7 @@
       });
     }
 
-    /* GAME 7: TRUTH OR DARE (60 DETIK + SHUFFLE + LOCK KHUSUS YANG KALAH) */
+    /* GAME 7: TRUTH OR DARE (60 DETIK + SHUFFLE + LOCK KHUSUS YANG KALAH + RIWAYAT 5 HUKUMAN) */
     const DEFAULT_TOD_CARDS = [
       { type: 'TRUTH', text: 'Apa ketakutan terbesarmu dalam hubungan jarak jauh atau saat kita berjauhan?' },
       { type: 'TRUTH', text: 'Kapan terakhir kali kamu nangis atau hampir nangis gara-gara mikirin aku?' },
@@ -3408,12 +3766,34 @@
     function setupTodSync() {
       const todRef = roomRef.child('games/tod');
       const customTodRef = roomRef.child('customTods');
+      const historyRef = roomRef.child('todHistory');
       let customCards = [];
       let currentTodState = null;
 
       customTodRef.on('value', snap => {
         customCards = [];
         snap.forEach(c => customCards.push(c.val()));
+      });
+
+      historyRef.limitToLast(5).on('value', snap => {
+        const listEl = document.getElementById('todHistoryList');
+        listEl.innerHTML = '';
+        if (!snap.exists()) {
+          listEl.innerHTML = `<p style="font-size:0.74rem;color:var(--muted);">Belum ada riwayat hukuman selesai.</p>`;
+          return;
+        }
+        snap.forEach(c => {
+          const h = c.val();
+          const div = document.createElement('div');
+          div.className = 'tod-history-item';
+          const dt = new Date(h.ts || Date.now()).toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+          div.innerHTML = `
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--rose);">${escapeHtml(h.title || 'TOD')} • ${dt}</div>
+            <div style="color:var(--ivory);margin:2px 0;">${escapeHtml(h.prompt || '')}</div>
+            <div style="color:var(--gold);font-size:0.74rem;">↳ ${escapeHtml(h.reply || '')}</div>
+          `;
+          listEl.prepend(div);
+        });
       });
 
       document.getElementById('addCustomTodBtn').onclick = () => {
@@ -3478,7 +3858,14 @@
         const inp = document.getElementById('todReplyInput');
         const val = inp.value.trim();
         if (!val) return;
-        todRef.update({ reply: `${myName}: "${val}"`, startTs: 0 });
+        const replyStr = `${myName}: "${val}"`;
+        todRef.update({ reply: replyStr, startTs: 0 });
+        historyRef.push({
+          title: (currentTodState && currentTodState.type) || 'TRUTH OR DARE',
+          prompt: (currentTodState && currentTodState.text) || '',
+          reply: replyStr,
+          ts: Date.now()
+        });
         inp.value = '';
         playSfx('win');
       };
@@ -3536,7 +3923,7 @@
       });
     }
 
-    /* GAME 8: LIVE TEBAK GAMBAR (40 DETIK + MAKS 5X TEBAK) */
+    /* GAME 8: LIVE TEBAK GAMBAR (40 DETIK + MAKS 5X TEBAK + STROKE BATCHING) */
     const DRAW_WORDS = [
       'BULAN SABIT', 'KUCING', 'PAYUNG HUJAN', 'CINCIN', 'KOPIMILK', 'BINTANG JATUH',
       'PESAWAT KERTAS', 'BUNGA MAWAR', 'RUMAH KITA', 'JAM PASIR', 'LENTERA MALAM',
@@ -3550,8 +3937,15 @@
       const canvas = document.getElementById('drawCanvas'), ctx = canvas.getContext('2d');
       const drawRef = roomRef.child('games/draw'), strokesRef = drawRef.child('strokes');
       let isDrawing = false, strokeColor = '#d4af37', lastPt = null, currentWord = '', currentDrawer = 'p1', wrongAttempts = 0;
+      let strokeBatchBuffer = [], strokeFlushTimer = null;
 
       ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 3.5;
+
+      function flushStrokeBatch() {
+        if (strokeBatchBuffer.length === 0) return;
+        strokesRef.push({ pts: strokeBatchBuffer, color: strokeColor });
+        strokeBatchBuffer = [];
+      }
 
       function getPos(e) {
         const rect = canvas.getBoundingClientRect();
@@ -3562,18 +3956,50 @@
 
       canvas.addEventListener('pointerdown', e => {
         if (currentDrawer !== myRole) return;
-        isDrawing = true; lastPt = getPos(e);
+        isDrawing = true;
+        lastPt = getPos(e);
+        strokeBatchBuffer = [lastPt];
       });
       canvas.addEventListener('pointermove', e => {
         if (!isDrawing || currentDrawer !== myRole) return;
-        e.preventDefault(); const pt = getPos(e);
-        strokesRef.push({ x1: lastPt.x, y1: lastPt.y, x2: pt.x, y2: pt.y, color: strokeColor });
+        e.preventDefault();
+        const pt = getPos(e);
+        ctx.strokeStyle = strokeColor;
+        ctx.beginPath();
+        ctx.moveTo(lastPt.x, lastPt.y);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+
+        strokeBatchBuffer.push(pt);
         lastPt = pt;
+        if (!strokeFlushTimer) {
+          strokeFlushTimer = setTimeout(() => {
+            strokeFlushTimer = null;
+            flushStrokeBatch();
+            if (isDrawing && lastPt) strokeBatchBuffer = [lastPt];
+          }, 120);
+        }
       });
-      window.addEventListener('pointerup', () => { isDrawing = false; });
+      window.addEventListener('pointerup', () => {
+        if (!isDrawing) return;
+        isDrawing = false;
+        clearTimeout(strokeFlushTimer);
+        strokeFlushTimer = null;
+        flushStrokeBatch();
+      });
 
       strokesRef.on('child_added', snap => {
-        const s = snap.val(); ctx.strokeStyle = s.color; ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+        const s = snap.val();
+        if (!s) return;
+        ctx.strokeStyle = s.color || '#d4af37';
+        if (Array.isArray(s.pts) && s.pts.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(s.pts[0].x, s.pts[0].y);
+          for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i].x, s.pts[i].y);
+          ctx.stroke();
+        } else if (typeof s.x1 === 'number') {
+          ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+        }
       });
       strokesRef.on('value', snap => { if (!snap.exists()) ctx.clearRect(0, 0, canvas.width, canvas.height); });
 
@@ -4453,7 +4879,41 @@
       }
     }
 
-    /* 7. TAB "KITA" (DAYS TOGETHER, MEETUP COUNTDOWN, KUPON CINTA, BUCKET LIST, CAPSULES) */
+    /* 7. TAB "KITA" (DAYS TOGETHER, MEETUP, DAILY CHECK-IN, POLAROID, KUPON, BUCKET, CAPSULES) */
+    const DAILY_PROMPTS = [
+      "Apa satu hal kecil dari pasanganmu hari ini yang bikin hati terasa hangat?",
+      "Kalau hari ini bisa diulang satu menit saja, momen apa yang mau kamu ulang?",
+      "Lagu apa yang paling mewakili suasana hatimu ke pasanganmu hari ini?",
+      "Apa doa atau harapan singkatmu untuk kita berdua di minggu ini?",
+      "Hal sederhana apa yang paling bikin kamu kangen kalau lagi berjauhan?",
+      "Satu ucapan terima kasih yang pengen kamu sampaikan ke pasanganmu hari ini?",
+      "Kalau malam ini kita bisa jalan bareng tanpa batasan waktu, mau ke mana?"
+    ];
+
+    function compressImageToDataUrl(file, maxWidth = 560, quality = 0.62) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const w = Math.round(img.width * scale);
+            const h = Math.round(img.height * scale);
+            const cvs = document.createElement('canvas');
+            cvs.width = w;
+            cvs.height = h;
+            const c = cvs.getContext('2d');
+            c.drawImage(img, 0, 0, w, h);
+            resolve(cvs.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
     function setupOurUniverseSync() {
       function updateCounters() {
         const now = new Date();
@@ -4492,8 +4952,120 @@
         playSfx('snake');
       };
 
+      /* DAILY CHECK-IN HARIAN */
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const dayNumber = Math.floor(Date.now() / 86400000);
+      const dailyPromptText = DAILY_PROMPTS[dayNumber % DAILY_PROMPTS.length];
+      document.getElementById('dailyCheckinDateTag').textContent = `☀️ DAILY CHECK-IN • ${todayIso}`;
+      document.getElementById('dailyCheckinQuestion').textContent = `"${dailyPromptText}"`;
+
+      const dailyRef = roomRef.child(`dailyCheckins/${todayIso}`);
+      document.getElementById('sendDailyCheckinBtn').onclick = () => {
+        const inp = document.getElementById('dailyCheckinInput');
+        const txt = inp.value.trim();
+        if (!txt) return;
+        dailyRef.child(myRole).set(txt);
+        inp.value = '';
+        playSfx('win');
+      };
+
+      dailyRef.on('value', snap => {
+        const d = snap.val() || {};
+        const bothAnswered = Boolean(d.p1 && d.p2);
+        document.getElementById('dailyAnsP1').textContent = bothAnswered
+          ? d.p1
+          : (d.p1 ? (myRole === 'p1' ? d.p1 : '🔒 Terkunci (jawab dulu untuk buka)') : 'Belum menjawab...');
+        document.getElementById('dailyAnsP2').textContent = bothAnswered
+          ? d.p2
+          : (d.p2 ? (myRole === 'p2' ? d.p2 : '🔒 Terkunci (jawab dulu untuk buka)') : 'Belum menjawab...');
+      });
+
+      /* GALERI POLAROID KENANGAN */
+      const polaroidRef = roomRef.child('polaroids');
+      document.getElementById('uploadPolaroidBtn').onclick = async () => {
+        const fileInp = document.getElementById('polaroidFileInput');
+        const capInp = document.getElementById('polaroidCaptionInput');
+        const file = fileInp.files && fileInp.files[0];
+        if (!file) { alert('Pilih foto dari galeri terlebih dahulu!'); return; }
+        const btn = document.getElementById('uploadPolaroidBtn');
+        btn.disabled = true;
+        btn.textContent = '...';
+        try {
+          const compressedUrl = await compressImageToDataUrl(file, 560, 0.62);
+          const cap = capInp.value.trim() || 'Momen Kita ♡';
+          await polaroidRef.push({
+            img: compressedUrl,
+            caption: cap,
+            author: myName,
+            role: myRole,
+            ts: Date.now()
+          });
+          polaroidRef.once('value', s => {
+            if (s.numChildren() > 20) {
+              const firstKey = Object.keys(s.val())[0];
+              if (firstKey) polaroidRef.child(firstKey).remove();
+            }
+          });
+          fileInp.value = '';
+          capInp.value = '';
+          playSfx('win');
+        } catch (err) {
+          alert('Gagal memproses foto. Coba pilih foto lain ya.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'SIMPAN';
+        }
+      };
+
+      let lastNotifiedPolaroidKey = null;
+      polaroidRef.on('value', snap => {
+        const grid = document.getElementById('polaroidGrid');
+        grid.innerHTML = '';
+        if (!snap.exists()) {
+          grid.innerHTML = `<p style="grid-column:1/-1;font-size:0.76rem;color:var(--muted);text-align:center;">Belum ada foto polaroid. Unggah momen pertama kalian di atas!</p>`;
+          return;
+        }
+        snap.forEach(c => {
+          const item = c.val();
+          if (item.role !== myRole && lastNotifiedPolaroidKey !== c.key && isFreshEvent(item.ts, 6000)) {
+            lastNotifiedPolaroidKey = c.key;
+            if (currentMainTab !== 'panelCapsules') setTabUnread('panelCapsules', true);
+            playSfx('notify');
+          }
+          const card = document.createElement('div');
+          card.className = 'polaroid-card';
+          const dt = new Date(item.ts || Date.now()).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: '2-digit' });
+          card.innerHTML = `
+            <img src="${item.img}" alt="Polaroid">
+            <div class="polaroid-caption">${escapeHtml(item.caption)}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="polaroid-meta">${escapeHtml(item.author)} • ${dt}</span>
+              <button type="button" class="msg-act-btn del" style="color:#b91c1c;font-weight:700;">✕</button>
+            </div>
+          `;
+          card.querySelector('button').onclick = e => {
+            e.stopPropagation();
+            if (confirm('Hapus foto polaroid ini?')) {
+              polaroidRef.child(c.key).remove();
+              playSfx('snake');
+            }
+          };
+          card.onclick = e => {
+            if (e.target.closest('button')) return;
+            openCapsuleModal(
+              `📸 POLAROID • ${item.author.toUpperCase()} (${dt})`,
+              item.caption,
+              true,
+              item.img
+            );
+          };
+          grid.prepend(card);
+        });
+      });
+
       /* KUPON CINTA DIGITAL */
       const couponsRef = roomRef.child('loveCoupons');
+      let lastNotifiedCouponKey = null;
       document.getElementById('addCouponBtn').onclick = () => {
         const inp = document.getElementById('couponInput');
         const txt = inp.value.trim();
@@ -4509,6 +5081,11 @@
         list.innerHTML = '';
         snap.forEach(c => {
           const item = c.val();
+          if (item.fromRole !== myRole && lastNotifiedCouponKey !== c.key && isFreshEvent(item.ts, 5000)) {
+            lastNotifiedCouponKey = c.key;
+            if (currentMainTab !== 'panelCapsules') setTabUnread('panelCapsules', true);
+            playSfx('notify');
+          }
           const card = document.createElement('div');
           card.className = `coupon-card ${item.redeemed ? 'redeemed' : ''}`;
           card.innerHTML = `
@@ -4706,3 +5283,4 @@
   </script>
 </body>
 </html>
+
