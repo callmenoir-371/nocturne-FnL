@@ -760,31 +760,40 @@
       padding: 18px;
       user-select: none;
       -webkit-user-select: none;
+      overflow-y: auto;
     }
     #starModalOverlay.open { display: flex; }
     #starModalOverlay.open .star-modal-card {
-      animation: popModalIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: popModalIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .star-modal-card {
       width: 100%;
       max-width: 420px;
-      background: linear-gradient(155deg, rgba(16, 21, 35, 0.99), rgba(9, 12, 20, 0.99));
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(155deg, rgba(16, 24, 41, 0.96), rgba(9, 13, 24, 0.98));
       border: 1px solid var(--gold);
       border-radius: 18px;
       padding: 20px 18px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.92), 0 0 35px rgba(212,175,55,0.22);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.92), 0 0 28px rgba(212, 175, 55, 0.16);
+      margin: auto;
     }
     .star-modal-body {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.32rem;
-      line-height: 1.55;
+      font-size: 1.25rem;
+      line-height: 1.65;
       color: var(--ivory);
-      margin: 14px 0;
+      margin: 12px 0;
       padding: 14px;
       background: rgba(255,255,255,0.04);
       border-radius: 12px;
       border-left: 3px solid var(--gold);
       white-space: pre-wrap;
+      word-break: break-word;
+      overflow-y: auto;
+      max-height: 55vh;
+      -webkit-overflow-scrolling: touch;
     }
 
     .scoreboard-wrap {
