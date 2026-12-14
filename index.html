@@ -2483,7 +2483,22 @@
       });
     });
 
-    function openStarModal(starObj) {
+     function openStarModal(starObj) {
+      const rawText = (starObj.text || '').trim();
+      const isProtectedConfession =
+        rawText.includes("Aku lelah—bukan lelah yang sekadar hilang dengan tidur semalam") &&
+        rawText.includes("pundakku benar-benar butuh istirahat.");
+
+      if (isProtectedConfession) {
+        const enteredPin = prompt("🔒 Lentera rahasia ini dikunci. Masukkan PIN (6 digit) untuk membaca:");
+        if (enteredPin === null) return;
+        if (enteredPin.trim() !== REQUIRED_PIN) {
+          playSfx('snake');
+          alert("❌ PIN salah! Isi lentera ini tetap terkunci.");
+          return;
+        }
+      }
+
       selectedStarKey = starObj.key;
       modalOpenedAt = Date.now();
       const dtStr = new Date(starObj.ts).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
@@ -2517,6 +2532,7 @@
       document.getElementById('starModalOverlay').classList.add('open');
       playSfx('win');
     }
+
 
     function openCapsuleModal(titleMeta, contentText, isUnlocked, imageUrl = '') {
       selectedStarKey = null;
