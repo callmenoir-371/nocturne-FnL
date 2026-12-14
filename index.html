@@ -1277,6 +1277,7 @@
       <div class="star-modal-body" id="starModalBody">...</div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <button class="mini-btn rose" id="hugStarBtn">🫂 Peluk Bintang Ini (0)</button>
+        <a class="mini-btn" id="downloadPolaroidBtn" download="Nocturne_Kenangan.jpg" style="display:none;text-decoration:none;">⬇️ Unduh Foto</a>
         <button class="mini-btn" id="deleteStarBtn" style="border-color:rgba(248,113,113,0.4);color:#fecaca;display:none;">Hapus</button>
       </div>
     </div>
@@ -1544,6 +1545,12 @@
             <div class="quiz-opts" id="knowOptsContainer"></div>
           </div>
           <p id="knowFeedbackText" style="font-size:0.82rem;color:var(--gold);line-height:1.45;"></p>
+                    <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;margin-top:10px;">
+            <label>Tambah Pertanyaan Custom "Kenal Aku?"</label>
+            <input type="text" id="customKnowQInput" placeholder="Pertanyaan tentang dirimu..." style="margin-bottom:6px;">
+            <input type="text" id="customKnowOptsInput" placeholder="4 pilihan dipisah koma (misal: Kopi, Teh, Susu, Jus)" style="margin-bottom:6px;">
+            <button class="send-btn" id="addCustomKnowBtn" style="width:100%;">+ SIMPAN PERTANYAAN</button>
+          </div>
         </div>
 
         <!-- GAME 6: PENGETAHUAN UMUM (20 DETIK + PENALTI -1) -->
@@ -1644,6 +1651,13 @@
               <p id="ansP2Display" style="font-size:0.84rem;">Belum mengunci...</p>
             </div>
           </div>
+                    <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;margin-top:12px;">
+            <label>Tambah Pertanyaan Telepati Custom</label>
+            <div class="chat-input-row">
+              <input type="text" id="customTpInput" placeholder="Tulis pertanyaan telepati baru...">
+              <button class="send-btn" id="addCustomTpBtn">+ TAMBAH</button>
+            </div>
+          </div>
         </div>
 
         <!-- GAME 10: ADU RASI 6x6 -->
@@ -1681,7 +1695,9 @@
           <div class="stat-lbl">REKOR LAYLA ☾</div>
         </div>
       </div>
-
+            <div id="milestoneBanner" style="background:rgba(212,175,55,0.12);border:1px solid var(--gold-soft);border-radius:11px;padding:9px 12px;margin-bottom:12px;font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--gold);text-align:center;">
+        ✨ Perjalanan Cinta Dimulai • 05 Desember 2026
+      </div>
       <div class="field" style="display:flex;gap:8px;align-items:flex-end;">
         <div style="flex:1;">
           <label>Set Tanggal Pertemuan Berikutnya</label>
@@ -1764,6 +1780,9 @@
           <button class="send-btn" id="saveCapsuleBtn">SEGEL</button>
         </div>
         <div id="capsuleList" style="padding-bottom:90px;"></div>
+                <button type="button" class="mini-btn" id="exportMemoriesBtn" style="width:100%;margin-top:-74px;margin-bottom:84px;border-color:var(--emerald);color:#bbf7d0;">
+          📦 Ekspor &amp; Simpan Cadangan Kenangan (.TXT)
+        </button>
       </div>
     </section>
   </main>
@@ -1778,10 +1797,31 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
-    const REQUIRED_ROOM_CODE = "FARHAN-LAYLA";
-    const REQUIRED_PIN = "051226";
+       const REQUIRED_ROOM_CODE = "FARHAN-LAYLA";
+    const REQUIRED_PIN_HASH = "597e4c088cea1d995ad86152a8614db3e1784bb0c85cd9bd08cdce1f43ca8ea0";
     const ANNIVERSARY_DATE = new Date("2026-12-05T00:00:00+07:00");
     const BASE_TITLE = "NOCTURNE — Farhan ♡ Layla";
+    let activePinSession = "";
+    
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function drawNoRepeatIndex(deckKey, totalLen) {
+      if (totalLen <= 1) return 0;
+      const storageKey = `nocturne_deck_${deckKey}`;
+      let used = [];
+      try { used = JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch (e) {}
+      used = used.filter(i => typeof i === "number" && i >= 0 && i < totalLen);
+      if (used.length >= totalLen) used = [];
+      const available = [];
+      for (let i = 0; i < totalLen; i++) if (!used.includes(i)) available.push(i);
+      const picked = available[Math.floor(Math.random() * available.length)];
+      used.push(picked);
+      try { localStorage.setItem(storageKey, JSON.stringify(used)); } catch (e) {}
+      return picked;
+    }
 
     const firebaseConfig = {
       apiKey: "AIzaSyBoXjm0yj5VRGS73bDVJ4IvUDSVFS2d6jo",
@@ -2240,13 +2280,14 @@
       });
     }
 
-    function enterWorkspace(role, name, isAutoRestore = false) {
+    function enterWorkspace(role, name, pinPlain, isAutoRestore = false) {
+      activePinSession = pinPlain;
       myRole = role;
       myName = name || (myRole === 'p1' ? 'Farhan ✦' : 'Layla ☾');
       isLoggedIn = true;
 
       try {
-        sessionStorage.setItem('nocturne_session', JSON.stringify({ role: myRole, name: myName, pin: REQUIRED_PIN }));
+        sessionStorage.setItem('nocturne_session', JSON.stringify({ role: myRole, name: myName, pinHash: REQUIRED_PIN_HASH, pin: activePinSession }));
       } catch (e) {}
 
       if (!isAutoRestore) {
@@ -2255,7 +2296,7 @@
       }
 
       if (roomRef) roomRef.off();
-      roomRef = db.ref(`rooms/${REQUIRED_ROOM_CODE}_${REQUIRED_PIN}`);
+      roomRef = db.ref(`rooms/${REQUIRED_ROOM_CODE}_${activePinSession}`);
 
       const partnerRole = myRole === 'p1' ? 'p2' : 'p1';
       roomRef.child(`presence/${myRole}`).set({ name: myName, online: true, inChat: true, typing: false, activity: '✨ Santai di Rumah', ts: Date.now() });
@@ -2362,13 +2403,14 @@
       pendingInviteGameId = null;
     });
 
-    document.getElementById('enterRoomBtn').addEventListener('click', () => {
+    document.getElementById('enterRoomBtn').addEventListener('click', async () => {
       const pin = document.getElementById('roomPinInput').value.trim();
       const name = document.getElementById('displayNameInput').value.trim();
       const errEl = document.getElementById('gateError');
       const gatePanel = document.getElementById('panelGate');
 
-      if (pin !== REQUIRED_PIN) {
+      const hashed = await sha256Hex(pin);
+      if (hashed !== REQUIRED_PIN_HASH) {
         playSfx('snake');
         errEl.textContent = 'PIN salah! Masukkan 6 digit tanggal jadian kita.';
         errEl.style.display = 'block';
@@ -2379,7 +2421,7 @@
       }
 
       errEl.style.display = 'none';
-      enterWorkspace(myRole, name, false);
+      enterWorkspace(myRole, name, pin, false);
     });
 
     (function tryRestoreSession() {
@@ -2387,10 +2429,10 @@
         const raw = sessionStorage.getItem('nocturne_session');
         if (!raw) return;
         const saved = JSON.parse(raw);
-        if (saved && saved.pin === REQUIRED_PIN && saved.role) {
+        if (saved && saved.pinHash === REQUIRED_PIN_HASH && saved.pin && saved.role) {
           document.querySelectorAll('.role-btn').forEach(b => b.classList.toggle('active', b.dataset.role === saved.role));
           document.getElementById('displayNameInput').value = saved.name || '';
-          enterWorkspace(saved.role, saved.name, true);
+          enterWorkspace(saved.role, saved.name, saved.pin, true);
         }
       } catch (e) {}
     })();
@@ -2483,22 +2525,25 @@
       });
     });
 
-     function openStarModal(starObj) {
+    async function openStarModal(starObj) {
       const rawText = (starObj.text || '').trim();
       const isProtectedConfession =
-        rawText.includes("Aku lelah—bukan lelah yang sekadar hilang dengan tidur semalam") &&
-        rawText.includes("pundakku benar-benar butuh istirahat.");
+        rawText.startsWith('[LOCK]') ||
+        (rawText.includes("Aku lelah—bukan lelah yang sekadar hilang dengan tidur semalam") &&
+         rawText.includes("pundakku benar-benar butuh istirahat."));
 
       if (isProtectedConfession) {
         const enteredPin = prompt("🔒 Lentera rahasia ini dikunci. Masukkan PIN (6 digit) untuk membaca:");
         if (enteredPin === null) return;
-        if (enteredPin.trim() !== REQUIRED_PIN) {
+        const enteredHash = await sha256Hex(enteredPin.trim());
+        if (enteredHash !== REQUIRED_PIN_HASH) {
           playSfx('snake');
           alert("❌ PIN salah! Isi lentera ini tetap terkunci.");
           return;
         }
       }
-
+      document.getElementById('downloadPolaroidBtn').style.display = 'none';
+      
       selectedStarKey = starObj.key;
       modalOpenedAt = Date.now();
       const dtStr = new Date(starObj.ts).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
@@ -2506,7 +2551,7 @@
       const imgEl = document.getElementById('starModalImg');
       imgEl.style.display = 'none';
       imgEl.src = '';
-      document.getElementById('starModalBody').textContent = starObj.text;
+      document.getElementById('starModalBody').textContent = rawText.replace(/^\[LOCK\]\s*/i, '');
 
       const hugBtn = document.getElementById('hugStarBtn');
       hugBtn.style.display = 'inline-block';
@@ -2539,12 +2584,18 @@
       modalOpenedAt = Date.now();
       document.getElementById('starModalMeta').textContent = titleMeta;
       const imgEl = document.getElementById('starModalImg');
+      const dlBtn = document.getElementById('downloadPolaroidBtn');
       if (imageUrl) {
         imgEl.src = imageUrl;
         imgEl.style.display = 'block';
+        if (dlBtn) {
+          dlBtn.href = imageUrl;
+          dlBtn.style.display = 'inline-block';
+        }
       } else {
         imgEl.style.display = 'none';
         imgEl.src = '';
+        if (dlBtn) dlBtn.style.display = 'none';
       }
       document.getElementById('starModalBody').textContent = contentText;
       document.getElementById('hugStarBtn').style.display = 'none';
@@ -2552,7 +2603,6 @@
       document.getElementById('starModalOverlay').classList.add('open');
       playSfx(isUnlocked ? 'win' : 'step');
     }
-
     document.getElementById('closeStarModalBtn').addEventListener('click', () => {
       document.getElementById('starModalOverlay').classList.remove('open');
       selectedStarKey = null;
@@ -3576,12 +3626,46 @@
       { q: "Tempat duduk favorit pasanganmu kalau kita lagi makan di luar?", opts: ["Duduk bersebelahan biar dekat", "Duduk berhadapan biar bisa tatap muka", "Di pojok yang tenang & nggak ramai", "Dekat jendela / outdoor"] },
       { q: "Kalau lagi marah atau kecewa, pasanganmu tipe yang...", opts: ["Diam dulu menenangkan diri baru bicara", "Langsung cerita jujur apa yang dirasa", "Kode-kode halus minta diperhatiin", "Gampang luluh begitu dibujuk lembut"] },
       { q: "Lagu atau musik yang paling menggambarkan hubungan kita menurut pasanganmu?", opts: ["Lagu galau-romantis yang dalam maknanya", "Lagu akustik tenang pengantar tidur", "Lagu ceria yang bikin semangat", "Lagu kenangan yang sering diputar bareng"] },
-      { q: "Satu harapan terbesar pasanganmu untuk hubungan kita ke depan?", opts: ["Selalu jujur & saling terbuka dalam hal apa pun", "Tetap bertahan melewati fase bosan & sibuk", "Bisa segera mewujudkan impian bersama", "Selalu jadi rumah paling nyaman buat pulang"] }
+      { q: "Satu harapan terbesar pasanganmu untuk hubungan kita ke depan?", opts: ["Selalu jujur & saling terbuka dalam hal apa pun", "Tetap bertahan melewati fase bosan & sibuk", "Bisa segera mewujudkan impian bersama", "Selalu jadi rumah paling nyaman buat pulang"] },      { q: "Makanan penyelamat saat pasanganmu kelaparan tengah malam?", opts: ["Mie instan kuah/goreng", "Nasi goreng / nasi uduk", "Martabak / cemilan manis", "Apa saja asal cepat sampai"] },
+      { q: "Hal yang paling bikin pasanganmu langsung ilfeel di tempat umum?", opts: ["Orang yang kasar ke pelayan", "Suara berisik / pamer berlebihan", "Tidak antre / buang sampah sembarangan", "Bau rokok / asap menyengat"] },
+      { q: "Gaya liburan impian berdua yang paling diinginkan pasanganmu?", opts: ["Camping / gunung yang dingin & sepi", "Road trip keliling kota tanpa jadwal ketat", "Staycation nyaman sambil maraton film", "Kulineran & eksplor kafe estetik"] },
+      { q: "Kalau lagi sakit ringan (demam/flu), apa yang paling dibutuhkan pasanganmu?", opts: ["Ditemani & disuapi bubur hangat", "Dibiarkan tidur penuh tanpa diganggu", "Dibelikan obat & vitamin lengkap", "Dikirimi pesan perhatian terus-menerus"] },
+      { q: "Kebiasaan pasanganmu sebelum benar-benar memejamkan mata untuk tidur?", opts: ["Scroll HP / nonton video pendek dulu", "Dengar musik / podcast pelan", "Overthinking memikirkan hari esok", "Langsung pulas dalam hitungan menit"] },
+      { q: "Hal kecil yang diam-diam sering bikin pasanganmu terharu?", opts: ["Ingat detail kecil yang pernah diceritakan", "Didoakan secara spesifik", "Disiapkan hal kecil tanpa diminta", "Diberi pelukan/kata tenang saat lelah"] },
+      { q: "Minuman kopi atau non-kopi andalan pasanganmu saat butuh fokus?", opts: ["Kopi susu gula aren dingin", "Americano / kopi hitam pahit", "Matcha / cokelat dingin", "Air putih dingin atau teh tawar"] },
+      { q: "Kalau pasanganmu sedang diam seribu bahasa, apa arti sebenarnya?", opts: ["Sedang menahan kecewa agar tidak meledak", "Otaknya penuh & butuh waktu memproses", "Lelah fisik sampai malas bicara", "Menunggu dipancing cerita dengan lembut"] },
+      { q: "Aktivitas santai sore hari yang paling disukai pasanganmu?", opts: ["Jalan kaki / jogging sore", "Duduk di motor/teras lihat langit senja", "Main game bareng", "Tiduran santai sambil ngemil"] },
+      { q: "Satu janji sederhana yang paling bermakna bagi pasanganmu?", opts: ["Selalu jujur sekecil apa pun masalahnya", "Tidak pernah pergi saat lagi bertengkar", "Selalu kabari sesibuk apa pun harinya", "Tetap saling genggam di fase tersulit"] }
     ];
 
     function setupKnowGameSync() {
       const knowRef = roomRef.child('games/know');
       let kState = null;
+            let customKnowList = [];
+      const getAllKnowQ = () => [...COUPLE_KNOW_QUESTIONS, ...customKnowList];
+
+      roomRef.child('customQuestions/know').on('value', snap => {
+        const val = snap.val() || {};
+        customKnowList = Object.values(val);
+      });
+
+      const addKnowBtn = document.getElementById('addCustomKnowBtn');
+      if (addKnowBtn) {
+        addKnowBtn.onclick = () => {
+          const qIn = document.getElementById('customKnowQInput');
+          const oIn = document.getElementById('customKnowOptsInput');
+          const qText = (qIn.value || '').trim();
+          const opts = (oIn.value || '').split(',').map(s => s.trim()).filter(Boolean);
+          if (!qText || opts.length < 2) {
+            alert('Isi pertanyaan dan minimal 2 opsi jawaban (pisahkan dengan koma).');
+            return;
+          }
+          roomRef.child('customQuestions/know').push({ q: qText, opts: opts.slice(0, 4), by: myName });
+          qIn.value = '';
+          oIn.value = '';
+          playSfx('win');
+        };
+      }
 
       document.getElementById('resetKnowBtn').onclick = () => {
         startSyncedCountdown('know', document.getElementById('knowTimerPill'), 0, 25, '⏱ ');
@@ -3592,7 +3676,8 @@
       };
 
       document.getElementById('nextKnowBtn').onclick = () => {
-        const idx = Math.floor(Math.random() * COUPLE_KNOW_QUESTIONS.length);
+        const pool = getAllKnowQ();
+        const idx = drawNoRepeatIndex('know', pool.length);
         const subjectRole = myRole === 'p1' ? 'p2' : 'p1';
         knowRef.set({ qIdx: idx, subject: subjectRole, subjectAns: -1, guesserAns: -1, startTs: Date.now(), timedOut: false });
       };
@@ -3606,7 +3691,8 @@
         const timerPill = document.getElementById('knowTimerPill');
         if (!kState) return;
 
-        const qObj = COUPLE_KNOW_QUESTIONS[kState.qIdx];
+        const pool = getAllKnowQ();
+        const qObj = pool[kState.qIdx % pool.length];
         const amISubject = kState.subject === myRole;
         const subjectName = kState.subject === 'p1' ? 'Farhan ✦' : 'Layla ☾';
         const guesserName = kState.subject === 'p1' ? 'Layla ☾' : 'Farhan ✦';
@@ -4138,6 +4224,25 @@
 
     function setupTelepathySync() {
       const tpRef = roomRef.child('games/telepathy');
+            let customTpList = [];
+      const getAllTpQ = () => [...TELEPATHY_QUESTIONS, ...customTpList];
+
+      roomRef.child('customQuestions/telepathy').on('value', snap => {
+        const val = snap.val() || {};
+        customTpList = Object.values(val).map(item => typeof item === 'string' ? item : item.q).filter(Boolean);
+      });
+
+      const addTpBtn = document.getElementById('addCustomTpBtn');
+      if (addTpBtn) {
+        addTpBtn.onclick = () => {
+          const qIn = document.getElementById('customTpInput');
+          const qText = (qIn.value || '').trim();
+          if (!qText) return;
+          roomRef.child('customQuestions/telepathy').push({ q: qText, by: myName });
+          qIn.value = '';
+          playSfx('win');
+        };
+      }
 
       document.getElementById('resetTelepathyBtn').onclick = () => {
         startSyncedCountdown('telepathy', document.getElementById('telepathyTimerPill'), 0, 10, '⏱ ');
@@ -4147,7 +4252,8 @@
       };
 
       document.getElementById('nextQuestionBtn').onclick = () => {
-        const q = TELEPATHY_QUESTIONS[Math.floor(Math.random() * TELEPATHY_QUESTIONS.length)];
+        const pool = getAllTpQ();
+        const q = pool[drawNoRepeatIndex('telepathy', pool.length)];
         tpRef.set({ q, p1: '', p2: '', startTs: Date.now() });
       };
 
@@ -5305,6 +5411,122 @@
         });
       });
     }
+        // === MILESTONE OTOMATIS (MENSIVERSARY & ANNIVERSARY) ===
+    (function initMilestoneBanner() {
+      const bannerEl = document.getElementById('milestoneBanner');
+      if (!bannerEl || typeof ANNIVERSARY_DATE === 'undefined') return;
+      const now = new Date();
+      const start = ANNIVERSARY_DATE;
+      if (now < start) return;
+
+      const monthsDiff = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+      const isAnniversaryDay = now.getDate() === start.getDate() && monthsDiff > 0;
+      const daysTotal = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+
+      if (isAnniversaryDay) {
+        const isYearly = monthsDiff % 12 === 0;
+        const label = isYearly
+          ? `🎉 Happy ${monthsDiff / 12} Year Anniversary, Farhan ♡ Layla! (${daysTotal} hari bersama)`
+          : `✨ Happy ${monthsDiff}th Mensiversary, Farhan ♡ Layla! (${daysTotal} hari bersama)`;
+        bannerEl.textContent = label;
+        bannerEl.style.display = 'block';
+      } else if (daysTotal > 0 && daysTotal % 100 === 0) {
+        bannerEl.textContent = `💫 Selamat ${daysTotal} Hari Bersama, Farhan ♡ Layla!`;
+        bannerEl.style.display = 'block';
+      }
+    })();
+
+    // === EKSPOR CADANGAN KENANGAN (.TXT) ===
+    (function initMemoryExporter() {
+      const exportBtn = document.getElementById('exportMemoriesBtn');
+      if (!exportBtn) return;
+
+      exportBtn.addEventListener('click', async () => {
+        if (!roomRef) {
+          alert('Masuk ke ruangan terlebih dahulu sebelum mengekspor kenangan.');
+          return;
+        }
+        const origText = exportBtn.textContent;
+        exportBtn.textContent = '⏳ Mengumpulkan arsip kenangan...';
+        exportBtn.disabled = true;
+
+        try {
+          const snap = await roomRef.once('value');
+          const data = snap.val() || {};
+          const lines = [];
+          const nowStr = new Date().toLocaleString('id-ID');
+
+          lines.push('====================================================');
+          lines.push('   NOCTURNE — ARSIP KENANGAN FARHAN ♡ LAYLA');
+          lines.push(`   Diekspor pada: ${nowStr}`);
+          lines.push('====================================================\n');
+
+          // 1. Pesan Chat
+          const msgs = Object.values(data.messages || {});
+          lines.push(`--- 💬 OBROLAN & CATATAN (${msgs.length}) ---`);
+          msgs.forEach(m => {
+            const t = m.ts ? new Date(m.ts).toLocaleString('id-ID') : '-';
+            lines.push(`[${t}] ${m.sender || 'Anonim'}: ${m.text || (m.img ? '[Foto Polaroid]' : '')}`);
+          });
+          lines.push('');
+
+          // 2. Lentera Langit
+          const stars = Object.values(data.lanternStars || {});
+          lines.push(`--- 🏮 LENTERA LANGIT (${stars.length}) ---`);
+          stars.forEach(s => {
+            const raw = (s.text || '').trim();
+            const isLocked = raw.startsWith('[LOCK]') ||
+              (raw.includes('Aku lelah—bukan lelah yang sekadar hilang dengan tidur semalam') &&
+               raw.includes('pundakku benar-benar butuh istirahat.'));
+            lines.push(`• (${s.author || 'Anonim'}): ${isLocked ? '[TERKUNCI PIN]' : raw}`);
+          });
+          lines.push('');
+
+          // 3. Kapsul Waktu
+          const caps = Object.values(data.capsules || {});
+          lines.push(`--- ✨ KAPSUL WAKTU (${caps.length}) ---`);
+          caps.forEach(c => {
+            const unlockTs = normalizeCapsuleTimestamp(c.unlockAt);
+            const openDate = unlockTs ? new Date(unlockTs).toLocaleString('id-ID') : '-';
+            const isOpen = !unlockTs || Date.now() >= unlockTs;
+            lines.push(`• Dari ${c.author || 'Anonim'} (Buka: ${openDate}): ${isOpen ? (c.text || c.msg || '') : '[MASIH TERSEGEL]'}`);
+          });
+          lines.push('');
+
+          // 4. Kupon Cinta & Bucket List
+          const coupons = Object.values(data.loveCoupons || data.coupons || {});
+          lines.push(`--- 🎟️ KUPON CINTA (${coupons.length}) ---`);
+          coupons.forEach(cp => {
+            const isUsed = Boolean(cp.redeemed || cp.used);
+            lines.push(`• [${isUsed ? 'SUDAH DIPAKAI' : 'AKTIF'}] ${cp.text || cp.title || ''}`);
+          });
+          lines.push('');
+
+          const buckets = Object.values(data.bucketList || {});
+          lines.push(`--- 📝 BUCKET LIST BERDUA (${buckets.length}) ---`);
+          buckets.forEach(bk => {
+            lines.push(`• [${bk.done ? '✓' : ' '}] ${bk.text || ''}`);
+          });
+
+          const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const stamp = new Date().toISOString().slice(0, 10);
+          a.href = url;
+          a.download = `Nocturne_Kenangan_${stamp}.txt`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          playSfx('win');
+        } catch (err) {
+          alert('Gagal mengekspor arsip: ' + (err.message || err));
+        } finally {
+          exportBtn.textContent = origText;
+          exportBtn.disabled = false;
+        }
+      });
+    })();
   </script>
 </body>
 </html>
