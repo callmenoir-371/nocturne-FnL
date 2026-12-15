@@ -5707,63 +5707,87 @@
         });
       };
 
-      document.getElementById('saveCapsuleBtn').onclick = () => {
-        const txt = document.getElementById('capTextInput').value.trim();
-        const dtVal = document.getElementById('capDateInput').value;
-        if (!txt || !dtVal) { alert('Isi pesan kapsul dan tanggal terbukanya dulu ya!'); return; }
-        cRef.push({ sender: myName, role: myRole, text: txt, unlockAt: new Date(dtVal).getTime(), ts: Date.now() });
-        document.getElementById('capTextInput').value = '';
-        playSfx('win');
-      };
+function parseValidUnlockMs(rawUnlockAt) {
+  if (typeof rawUnlockAt === 'number' && Number.isFinite(rawUnlockAt)) {
+    return rawUnlockAt;
+  }
+  if (typeof rawUnlockAt === 'string' && rawUnlockAt.trim() !== '') {
+    const numVal = Number(rawUnlockAt);
+    if (Number.isFinite(numVal)) return numVal;
+    const parsedMs = Date.parse(rawUnlockAt);
+    if (!Number.isNaN(parsedMs)) return parsedMs;
+  }
+  return null;
+}
 
-      cRef.on('value', snap => {
-        const list = document.getElementById('capsuleList');
-        list.innerHTML = '';
-        snap.forEach(c => {
-          const key = c.key, v = c.val();
-          const unlocked = Date.now() >= v.unlockAt;
-          const dateStr = new Date(v.unlockAt).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
-          const card = document.createElement('div');
-          card.className = 'capsule-card';
+document.getElementById('saveCapsuleBtn').onclick = () => {
+  const txt = document.getElementById('capTextInput').value.trim();
+  const dtVal = document.getElementById('capDateInput').value;
+  const unlockMs = parseValidUnlockMs(dtVal);
+  if (!txt || unlockMs === null) {
+    alert('Isi pesan kapsul dan tanggal terbukanya dulu ya!');
+    return;
+  }
+  cRef.push({ sender: myName, role: myRole, text: txt, unlockAt: unlockMs, ts: Date.now() });
+  document.getElementById('capTextInput').value = '';
+  playSfx('win');
+};
 
-          const infoDiv = document.createElement('div');
-          infoDiv.style.flex = '1';
-          infoDiv.innerHTML = `
-            <div style="font-family:'JetBrains Mono',monospace;font-size:0.64rem;color:${unlocked ? 'var(--gold)' : 'var(--rose)'};">
-              ${unlocked ? '🔓 TERBUKA' : '🔒 TERKUNCI'} • ${dateStr} (${escapeHtml(v.sender)})
-            </div>
-            <div style="margin-top:4px;font-size:0.84rem;font-style:${unlocked ? 'normal' : 'italic'};color:${unlocked ? 'var(--ivory)' : 'var(--muted)'};">
-              ${unlocked ? 'Ketuk untuk membaca surat kapsul waktu ini' : 'Surat rahasia terkunci — ketuk untuk melihat hitung mundur'}
-            </div>
-          `;
-          infoDiv.onclick = () => {
-            if (unlocked) {
-              openCapsuleModal(`💌 KAPSUL WAKTU • DARI ${v.sender.toUpperCase()}`, v.text, true);
-            } else {
-              const remMs = v.unlockAt - Date.now();
-              const remDays = Math.floor(remMs / 86400000);
-              const remHrs = Math.floor((remMs % 86400000) / 3600000);
-              openCapsuleModal(
-                `🔒 KAPSUL MASIH TERKUNCI • ${dateStr}`,
-                `Pesan rahasia dari ${v.sender} baru akan terbuka pada ${dateStr}.\n\nSisa waktu: ${remDays} hari ${remHrs} jam lagi.`,
-                false
-              );
-            }
-          };
+cRef.on('value', snap => {
+  const list = document.getElementById('capsuleList');
+  list.innerHTML = '';
+  snap.forEach(c => {
+    const key = c.key, v = c.val() || {};
+    const unlockMs = parseValidUnlockMs(v.unlockAt);
+    const hasValidDate = unlockMs !== null;
+    const unlocked = hasValidDate ? Date.now() >= unlockMs : true;
+    const dateStr = hasValidDate
+      ? new Date(unlockMs).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+      : 'Tanggal belum diatur';
 
-          const delBtn = document.createElement('button');
-          delBtn.className = 'msg-act-btn del';
-          delBtn.textContent = '✕';
-          delBtn.onclick = e => {
-            e.stopPropagation();
-            if (confirm('Hapus kapsul waktu ini?')) cRef.child(key).remove();
-          };
+    const card = document.createElement('div');
+    card.className = 'capsule-card';
 
-          card.appendChild(infoDiv);
-          card.appendChild(delBtn);
-          list.appendChild(card);
-        });
-      });
+    const infoDiv = document.createElement('div');
+    infoDiv.style.flex = '1';
+    infoDiv.innerHTML = `
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.64rem;color:${unlocked ? 'var(--gold)' : 'var(--rose)'};">
+        ${unlocked ? '🔓 TERBUKA' : '🔒 TERKUNCI'} • ${escapeHtml(dateStr)} (${escapeHtml(v.sender || 'Pasangan')})
+      </div>
+      <div style="margin-top:4px;font-size:0.84rem;font-style:${unlocked ? 'normal' : 'italic'};color:${unlocked ? 'var(--ivory)' : 'var(--muted)'};">
+        ${unlocked ? 'Ketuk untuk membaca surat kapsul waktu ini' : 'Surat rahasia terkunci — ketuk untuk melihat hitung mundur'}
+      </div>
+    `;
+    infoDiv.onclick = () => {
+      const senderLabel = v.sender || 'Pasangan';
+      if (unlocked) {
+        openCapsuleModal(`💌 KAPSUL WAKTU • DARI ${senderLabel.toUpperCase()}`, v.text || '', true);
+      } else {
+        const remMs = unlockMs - Date.now();
+        const remDays = Math.max(0, Math.floor(remMs / 86400000));
+        const remHrs = Math.max(0, Math.floor((remMs % 86400000) / 3600000));
+        openCapsuleModal(
+          `🔒 KAPSUL MASIH TERKUNCI • ${dateStr}`,
+          `Pesan rahasia dari ${senderLabel} baru akan terbuka pada ${dateStr}.\n\nSisa waktu: ${remDays} hari ${remHrs} jam lagi.`,
+          false
+        );
+      }
+    };
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'msg-act-btn del';
+    delBtn.textContent = '✕';
+    delBtn.onclick = e => {
+      e.stopPropagation();
+      if (confirm('Hapus kapsul waktu ini?')) cRef.child(key).remove();
+    };
+
+    card.appendChild(infoDiv);
+    card.appendChild(delBtn);
+    list.appendChild(card);
+  });
+});
+
 
       /* EKSPOR CADANGAN KENANGAN (.TXT) */
       document.getElementById('exportMemoriesBtn').onclick = async () => {
