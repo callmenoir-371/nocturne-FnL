@@ -5940,9 +5940,18 @@
       });
 
       entries.forEach(({ key, val }) => {
-        const unlockMs = parseValidUnlockMs(val.unlockAt);
-        const hasValidDate = unlockMs !== null;
-        const unlocked = hasValidDate ? nowMs >= unlockMs : true;
+const rawUnlock =
+  val.unlockAt ??
+  val.unlockTs ??
+  val.unlockDate ??
+  val.date ??
+  val.targetDate ??
+  val.ts;
+
+const unlockMs = parseValidUnlockMs(rawUnlock);
+const hasValidDate = unlockMs !== null;
+const unlocked = hasValidDate ? nowMs >= unlockMs : false;
+
 
         const dateStr = hasValidDate
           ? new Date(unlockMs).toLocaleString('id-ID', {
