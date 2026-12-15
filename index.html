@@ -5679,180 +5679,352 @@
         });
       });
       
-      /* KAPSUL WAKTU */
-const cRef = roomRef.child('capsules');
-const ARCHIVED_CAPSULE_BACKUPS = [
-  {
-    sender: "Farhan ✦",
-    role: "p1",
-    text: "Kalau kapsul ini terbuka, semoga kita masih saling menggenggam dengan rasa hangat yang sama seperti hari pertama kita mulai. Terima kasih sudah hadir dan jadi rumah cerita malamku.",
-    unlockAt: ANNIVERSARY_DATE.getTime(),
-    ts: ANNIVERSARY_DATE.getTime()
-  }
-];
-
-document.getElementById('recoverCapsulesBtn').onclick = () => {
-  cRef.once('value', snap => {
-    const existing = [];
-    snap.forEach(c => {
-      const val = c.val() || {};
-      existing.push(String(val.text || '').trim());
-    });
-    let addedCount = 0;
-    ARCHIVED_CAPSULE_BACKUPS.forEach(bk => {
-      if (!existing.includes(bk.text.trim())) {
-        cRef.push(bk);
-        addedCount++;
-      }
-    });
-    if (typeof playSfx === 'function') playSfx('win');
-    alert(
-      addedCount > 0
-        ? `✅ ${addedCount} kapsul waktu lama berhasil dipulihkan!`
-        : 'Semua kapsul waktu cadangan sudah ada di daftar.'
-    );
-  });
-};
-
-function parseValidUnlockMs(rawUnlockAt) {
-  if (typeof rawUnlockAt === 'number' && Number.isFinite(rawUnlockAt)) {
-    return rawUnlockAt;
-  }
-  if (typeof rawUnlockAt === 'string') {
-    const trimmed = rawUnlockAt.trim();
-    if (!trimmed) return null;
-
-    // Parsing khusus nilai <input type="datetime-local">: "YYYY-MM-DDTHH:mm" atau "YYYY-MM-DDTHH:mm:ss"
-    const match = trimmed.match(
-      /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/
-    );
-    if (match) {
-      const year = Number(match[1]);
-      const month = Number(match[2]) - 1;
-      const day = Number(match[3]);
-      const hour = Number(match[4]);
-      const minute = Number(match[5]);
-      const second = Number(match[6] || 0);
-      const localMs = new Date(year, month, day, hour, minute, second).getTime();
-      if (Number.isFinite(localMs)) return localMs;
-    }
-
-    // Jika angka timestamp dalam bentuk string
-    if (/^-?\d+$/.test(trimmed)) {
-      const num = Number(trimmed);
-      if (Number.isFinite(num)) return num;
-    }
-
-    // Fallback parsing tanggal umum
-    const parsed = Date.parse(trimmed);
-    if (Number.isFinite(parsed)) return parsed;
-  }
-  return null;
-}
-
-document.getElementById('saveCapsuleBtn').onclick = () => {
-  const textEl = document.getElementById('capTextInput');
-  const dateEl = document.getElementById('capDateInput');
-  const txt = (textEl ? textEl.value : '').trim();
-  const dtVal = dateEl ? dateEl.value : '';
-  const unlockMs = parseValidUnlockMs(dtVal);
-
-  if (!txt) {
-    alert('Tulis dulu isi pesan kapsul waktunya ya!');
-    return;
-  }
-  if (!dtVal || unlockMs === null) {
-    alert('Pilih tanggal dan jam buka kapsulnya dulu ya!');
+      /* KAPSUL WAKTU (ANTI BUG & ERROR) */
+(function initTimeCapsuleFeature() {
+  if (typeof roomRef === 'undefined' || !roomRef) {
+    console.warn('Kapsul Waktu: roomRef belum tersedia.');
     return;
   }
 
-  const activeSender =
-    (typeof myName !== 'undefined' && myName) ||
-    (typeof currentUser !== 'undefined' && currentUser) ||
-    'Farhan ✦';
-  const activeRole =
-    (typeof myRole !== 'undefined' && myRole) || 'p1';
+  const cRef = roomRef.child('capsules');
 
-  cRef.push({
-    sender: activeSender,
-    role: activeRole,
-    text: txt,
-    unlockAt: unlockMs,
-    ts: Date.now()
-  })
-    .then(() => {
-      if (textEl) textEl.value = '';
-      if (typeof playSfx === 'function') playSfx('win');
-    })
-    .catch(err => {
-      alert('Gagal menyimpan kapsul ke Firebase: ' + (err && err.message ? err.message : err));
-    });
-};
+  const fallbackAnniversaryMs =
+    typeof ANNIVERSARY_DATE !== 'undefined' &&
+    ANNIVERSARY_DATE instanceof Date &&
+    Number.isFinite(ANNIVERSARY_DATE.getTime())
+      ? ANNIVERSARY_DATE.getTime()
+      : new Date(2026, 11, 5, 0, 0, 0).getTime();
 
-cRef.on('value', snap => {
-  const list = document.getElementById('capsuleList');
-  if (!list) return;
-  list.innerHTML = '';
+  const ARCHIVED_CAPSULE_BACKUPS = [
+    {
+      sender: 'Farhan ✦',
+      role: 'p1',
+      text: 'Kalau kapsul ini terbuka, semoga kita masih saling menggenggam dengan rasa hangat yang sama seperti hari pertama kita mulai. Terima kasih sudah hadir dan jadi rumah cerita malamku.',
+      unlockAt: fallbackAnniversaryMs,
+      ts: fallbackAnniversaryMs
+    }
+  ];
 
-  snap.forEach(c => {
-    const key = c.key;
-    const v = c.val() || {};
-    const unlockMs = parseValidUnlockMs(v.unlockAt);
-    const hasValidDate = unlockMs !== null;
-    const unlocked = hasValidDate ? Date.now() >= unlockMs : true;
+  function safeText(str) {
+    const raw = str == null ? '' : String(str);
+    if (typeof escapeHtml === 'function') {
+      return escapeHtml(raw);
+    }
+    return raw
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
-    const dateStr = hasValidDate
-      ? new Date(unlockMs).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
-      : 'Tanggal belum diatur';
-
-    const safeDateStr = typeof escapeHtml === 'function' ? escapeHtml(dateStr) : dateStr;
-    const safeSender = typeof escapeHtml === 'function' ? escapeHtml(v.sender || 'Pasangan') : (v.sender || 'Pasangan');
-
-    const card = document.createElement('div');
-    card.className = 'capsule-card';
-
-    const infoDiv = document.createElement('div');
-    infoDiv.style.flex = '1';
-    infoDiv.innerHTML = `
-      <div style="font-family:'JetBrains Mono',monospace;font-size:0.64rem;color:${unlocked ? 'var(--gold)' : 'var(--rose)'};">
-        ${unlocked ? '🔓 TERBUKA' : '🔒 TERKUNCI'} • ${safeDateStr} (${safeSender})
-      </div>
-      <div style="margin-top:4px;font-size:0.84rem;font-style:${unlocked ? 'normal' : 'italic'};color:${unlocked ? 'var(--ivory)' : 'var(--muted)'};">
-        ${unlocked ? 'Ketuk untuk membaca surat kapsul waktu ini' : 'Surat rahasia terkunci — ketuk untuk melihat hitung mundur'}
-      </div>
-    `;
-
-    infoDiv.onclick = () => {
-      const senderLabel = v.sender || 'Pasangan';
-      if (unlocked) {
-        openCapsuleModal(`💌 KAPSUL WAKTU • DARI ${String(senderLabel).toUpperCase()}`, v.text || '', true);
-      } else {
-        const remMs = unlockMs - Date.now();
-        const remDays = Math.max(0, Math.floor(remMs / 86400000));
-        const remHrs = Math.max(0, Math.floor((remMs % 86400000) / 3600000));
-        openCapsuleModal(
-          `🔒 KAPSUL MASIH TERKUNCI • ${dateStr}`,
-          `Pesan rahasia dari ${senderLabel} baru akan terbuka pada ${dateStr}.\n\nSisa waktu: ${remDays} hari ${remHrs} jam lagi.`,
-          false
-        );
+  function safePlaySfx(type) {
+    try {
+      if (typeof playSfx === 'function') {
+        playSfx(type);
       }
-    };
+    } catch (_) {
+      // Abaikan error audio agar alur utama tidak terganggu
+    }
+  }
 
-    const delBtn = document.createElement('button');
-    delBtn.className = 'msg-act-btn del';
-    delBtn.textContent = '✕';
-    delBtn.onclick = e => {
-      e.stopPropagation();
-      if (confirm('Hapus kapsul waktu ini?')) {
-        cRef.child(key).remove();
+  function openCapsuleSafe(title, body, isUnlocked) {
+    try {
+      if (typeof openCapsuleModal === 'function') {
+        openCapsuleModal(title, body, isUnlocked);
+        return;
       }
-    };
+    } catch (_) {
+      // Fallback ke alert bila modal helper tidak tersedia
+    }
+    alert(`${title}\n\n${body}`);
+  }
 
-    card.appendChild(infoDiv);
-    card.appendChild(delBtn);
-    list.appendChild(card);
-  });
-});
+  function parseValidUnlockMs(rawUnlockAt) {
+    if (typeof rawUnlockAt === 'number' && Number.isFinite(rawUnlockAt)) {
+      return rawUnlockAt;
+    }
+    if (typeof rawUnlockAt === 'string') {
+      const trimmed = rawUnlockAt.trim();
+      if (!trimmed) return null;
+
+      // Format standar input <input type="datetime-local">: "YYYY-MM-DDTHH:mm" atau "YYYY-MM-DDTHH:mm:ss"
+      const isoLocalMatch = trimmed.match(
+        /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/
+      );
+      if (isoLocalMatch) {
+        const year = Number(isoLocalMatch[1]);
+        const month = Number(isoLocalMatch[2]) - 1;
+        const day = Number(isoLocalMatch[3]);
+        const hour = Number(isoLocalMatch[4]);
+        const minute = Number(isoLocalMatch[5]);
+        const second = Number(isoLocalMatch[6] || 0);
+        const dt = new Date(year, month, day, hour, minute, second);
+        const ms = dt.getTime();
+        if (Number.isFinite(ms)) return ms;
+      }
+
+      // Format tampilan lokal Indonesia jika sempat terbaca: "DD/MM/YYYY, HH.mm" atau "DD/MM/YYYY HH:mm"
+      const idLocalMatch = trimmed.match(
+        /^(\d{1,2})\/(\d{1,2})\/(\d{4})[,\s]+(\d{1,2})[:.](\d{2})$/
+      );
+      if (idLocalMatch) {
+        const day = Number(idLocalMatch[1]);
+        const month = Number(idLocalMatch[2]) - 1;
+        const year = Number(idLocalMatch[3]);
+        const hour = Number(idLocalMatch[4]);
+        const minute = Number(idLocalMatch[5]);
+        const dt = new Date(year, month, day, hour, minute, 0);
+        const ms = dt.getTime();
+        if (Number.isFinite(ms)) return ms;
+      }
+
+      // Timestamp angka dalam bentuk string
+      if (/^-?\d+$/.test(trimmed)) {
+        const num = Number(trimmed);
+        if (Number.isFinite(num)) return num;
+      }
+
+      // Fallback parsing tanggal umum
+      const parsed = Date.parse(trimmed);
+      if (Number.isFinite(parsed)) return parsed;
+    }
+    return null;
+  }
+
+  function resolveCurrentIdentity() {
+    const sender =
+      (typeof myName !== 'undefined' && typeof myName === 'string' && myName.trim()) ||
+      (typeof currentUser !== 'undefined' && typeof currentUser === 'string' && currentUser.trim()) ||
+      'Farhan ✦';
+    const role =
+      (typeof myRole !== 'undefined' && typeof myRole === 'string' && myRole.trim()) ||
+      'p1';
+    return { sender, role };
+  }
+
+  // Tombol Pulihkan Kapsul Lama
+  const recoverBtn = document.getElementById('recoverCapsulesBtn');
+  if (recoverBtn) {
+    recoverBtn.onclick = e => {
+      if (e) e.preventDefault();
+      cRef
+        .once('value')
+        .then(snap => {
+          const existingTexts = new Set();
+          snap.forEach(child => {
+            const val = child.val() || {};
+            const txt = String(val.text || '').trim();
+            if (txt) existingTexts.add(txt);
+          });
+
+          let addedCount = 0;
+          const pushPromises = [];
+
+          ARCHIVED_CAPSULE_BACKUPS.forEach(bk => {
+            const cleanText = String(bk.text || '').trim();
+            if (cleanText && !existingTexts.has(cleanText)) {
+              existingTexts.add(cleanText);
+              pushPromises.push(
+                cRef.push({
+                  sender: bk.sender,
+                  role: bk.role,
+                  text: cleanText,
+                  unlockAt: parseValidUnlockMs(bk.unlockAt) || fallbackAnniversaryMs,
+                  ts: parseValidUnlockMs(bk.ts) || Date.now()
+                })
+              );
+              addedCount++;
+            }
+          });
+
+          return Promise.all(pushPromises).then(() => addedCount);
+        })
+        .then(addedCount => {
+          safePlaySfx('win');
+          alert(
+            addedCount > 0
+              ? `✅ ${addedCount} kapsul waktu lama berhasil dipulihkan!`
+              : 'Semua kapsul waktu cadangan sudah ada di daftar.'
+          );
+        })
+        .catch(err => {
+          alert(
+            'Gagal memulihkan kapsul waktu: ' +
+              (err && err.message ? err.message : String(err))
+          );
+        });
+    };
+  }
+
+  // Tombol SEGEL (Simpan Kapsul Waktu Baru)
+  const saveBtn = document.getElementById('saveCapsuleBtn');
+  if (saveBtn) {
+    saveBtn.setAttribute('type', 'button');
+    saveBtn.onclick = e => {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+
+      const textEl = document.getElementById('capTextInput');
+      const dateEl = document.getElementById('capDateInput');
+
+      const txt = textEl ? String(textEl.value || '').trim() : '';
+      const dtVal = dateEl ? String(dateEl.value || '').trim() : '';
+      const unlockMs = parseValidUnlockMs(dtVal);
+
+      if (!txt) {
+        alert('Tulis dulu isi pesan kapsul waktunya ya!');
+        if (textEl) textEl.focus();
+        return;
+      }
+
+      if (!dtVal || unlockMs === null) {
+        alert('Pilih tanggal dan jam buka kapsulnya dulu ya!');
+        if (dateEl) dateEl.focus();
+        return;
+      }
+
+      const identity = resolveCurrentIdentity();
+      const payload = {
+        sender: identity.sender,
+        role: identity.role,
+        text: txt,
+        unlockAt: unlockMs,
+        ts: Date.now()
+      };
+
+      cRef
+        .push(payload)
+        .then(() => {
+          if (textEl) textEl.value = '';
+          safePlaySfx('win');
+        })
+        .catch(err => {
+          alert(
+            'Gagal menyimpan kapsul waktu ke Firebase: ' +
+              (err && err.message ? err.message : String(err))
+          );
+        });
+    };
+  }
+
+  // Listener Realtime Daftar Kapsul Waktu
+  cRef.on(
+    'value',
+    snap => {
+      const list = document.getElementById('capsuleList');
+      if (!list) return;
+      list.innerHTML = '';
+
+      if (!snap || !snap.exists()) {
+        return;
+      }
+
+      const nowMs = Date.now();
+      const entries = [];
+
+      snap.forEach(child => {
+        entries.push({
+          key: child.key,
+          val: child.val() || {}
+        });
+      });
+
+      // Urutkan kapsul terbaru di atas berdasarkan ts (jika ada)
+      entries.sort((a, b) => {
+        const tsA = typeof a.val.ts === 'number' ? a.val.ts : 0;
+        const tsB = typeof b.val.ts === 'number' ? b.val.ts : 0;
+        return tsB - tsA;
+      });
+
+      entries.forEach(({ key, val }) => {
+        const unlockMs = parseValidUnlockMs(val.unlockAt);
+        const hasValidDate = unlockMs !== null;
+        const unlocked = hasValidDate ? nowMs >= unlockMs : true;
+
+        const dateStr = hasValidDate
+          ? new Date(unlockMs).toLocaleString('id-ID', {
+              dateStyle: 'medium',
+              timeStyle: 'short'
+            })
+          : 'Tanggal belum diatur';
+
+        const senderRaw = String(val.sender || 'Pasangan').trim() || 'Pasangan';
+        const textRaw = String(val.text || '');
+
+        const card = document.createElement('div');
+        card.className = 'capsule-card';
+
+        const infoDiv = document.createElement('div');
+        infoDiv.style.flex = '1';
+        infoDiv.style.minWidth = '0';
+        infoDiv.innerHTML = `
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.64rem;color:${
+            unlocked ? 'var(--gold)' : 'var(--rose)'
+          };">
+            ${unlocked ? '🔓 TERBUKA' : '🔒 TERKUNCI'} • ${safeText(dateStr)} (${safeText(senderRaw)})
+          </div>
+          <div style="margin-top:4px;font-size:0.84rem;font-style:${
+            unlocked ? 'normal' : 'italic'
+          };color:${unlocked ? 'var(--ivory)' : 'var(--muted)'};">
+            ${
+              unlocked
+                ? 'Ketuk untuk membaca surat kapsul waktu ini'
+                : 'Surat rahasia terkunci — ketuk untuk melihat hitung mundur'
+            }
+          </div>
+        `;
+
+        infoDiv.onclick = () => {
+          if (unlocked) {
+            openCapsuleSafe(
+              `💌 KAPSUL WAKTU • DARI ${senderRaw.toUpperCase()}`,
+              textRaw,
+              true
+            );
+          } else {
+            const remMs = Math.max(0, unlockMs - Date.now());
+            const remDays = Math.floor(remMs / 86400000);
+            const remHrs = Math.floor((remMs % 86400000) / 3600000);
+            const remMins = Math.floor((remMs % 3600000) / 60000);
+            openCapsuleSafe(
+              `🔒 KAPSUL MASIH TERKUNCI • ${dateStr}`,
+              `Pesan rahasia dari ${senderRaw} baru akan terbuka pada ${dateStr}.\n\nSisa waktu: ${remDays} hari ${remHrs} jam ${remMins} menit lagi.`,
+              false
+            );
+          }
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'msg-act-btn del';
+        delBtn.textContent = '✕';
+        delBtn.onclick = e => {
+          e.stopPropagation();
+          if (confirm('Hapus kapsul waktu ini?')) {
+            cRef.child(key).remove().catch(err => {
+              alert(
+                'Gagal menghapus kapsul: ' +
+                  (err && err.message ? err.message : String(err))
+              );
+            });
+          }
+        };
+
+        card.appendChild(infoDiv);
+        card.appendChild(delBtn);
+        list.appendChild(card);
+      });
+    },
+    err => {
+      console.error('Listener capsules error:', err);
+    }
+  );
+})();
+
+
 
       /* EKSPOR CADANGAN KENANGAN (.TXT) */
       document.getElementById('exportMemoriesBtn').onclick = async () => {
