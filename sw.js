@@ -1,5 +1,5 @@
-const CACHE_NAME = 'nocturne-fnl-v4';
-const RUNTIME_CACHE = 'nocturne-fnl-runtime-v4';
+const CACHE_NAME = 'nocturne-fnl-v5';
+const RUNTIME_CACHE = 'nocturne-fnl-runtime-v5';
 
 const CORE_ASSETS = [
   './',
@@ -19,7 +19,7 @@ self.addEventListener('install', event => {
   self.skipWaiting();
 });
 
-// 2. ACTIVATE: Bersihkan cache versi lama (v1 - v3) agar update langsung terasa
+// 2. ACTIVATE: Bersihkan cache versi lama (v1 - v4) agar update langsung terasa
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
