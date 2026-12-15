@@ -5678,72 +5678,135 @@
           list.appendChild(row);
         });
       });
-
+      
       /* KAPSUL WAKTU */
-      const cRef = roomRef.child('capsules');
-      const ARCHIVED_CAPSULE_BACKUPS = [
-        {
-          sender: "Farhan ✦",
-          role: "p1",
-          text: "Kalau kapsul ini terbuka, semoga kita masih saling menggenggam dengan rasa hangat yang sama seperti hari pertama kita mulai. Terima kasih sudah hadir dan jadi rumah cerita malamku.",
-          unlockAt: ANNIVERSARY_DATE.getTime(),
-          ts: ANNIVERSARY_DATE.getTime()
-        }
-      ];
+const cRef = roomRef.child('capsules');
+const ARCHIVED_CAPSULE_BACKUPS = [
+  {
+    sender: "Farhan ✦",
+    role: "p1",
+    text: "Kalau kapsul ini terbuka, semoga kita masih saling menggenggam dengan rasa hangat yang sama seperti hari pertama kita mulai. Terima kasih sudah hadir dan jadi rumah cerita malamku.",
+    unlockAt: ANNIVERSARY_DATE.getTime(),
+    ts: ANNIVERSARY_DATE.getTime()
+  }
+];
 
-      document.getElementById('recoverCapsulesBtn').onclick = () => {
-        cRef.once('value', snap => {
-          const existing = [];
-          snap.forEach(c => existing.push((c.val().text || '').trim()));
-          let addedCount = 0;
-          ARCHIVED_CAPSULE_BACKUPS.forEach(bk => {
-            if (!existing.includes(bk.text.trim())) {
-              cRef.push(bk);
-              addedCount++;
-            }
-          });
-          playSfx('win');
-          alert(addedCount > 0 ? `✅ ${addedCount} kapsul waktu lama berhasil dipulihkan!` : 'Semua kapsul waktu cadangan sudah ada di daftar.');
-        });
-      };
+document.getElementById('recoverCapsulesBtn').onclick = () => {
+  cRef.once('value', snap => {
+    const existing = [];
+    snap.forEach(c => {
+      const val = c.val() || {};
+      existing.push(String(val.text || '').trim());
+    });
+    let addedCount = 0;
+    ARCHIVED_CAPSULE_BACKUPS.forEach(bk => {
+      if (!existing.includes(bk.text.trim())) {
+        cRef.push(bk);
+        addedCount++;
+      }
+    });
+    if (typeof playSfx === 'function') playSfx('win');
+    alert(
+      addedCount > 0
+        ? `✅ ${addedCount} kapsul waktu lama berhasil dipulihkan!`
+        : 'Semua kapsul waktu cadangan sudah ada di daftar.'
+    );
+  });
+};
 
 function parseValidUnlockMs(rawUnlockAt) {
   if (typeof rawUnlockAt === 'number' && Number.isFinite(rawUnlockAt)) {
     return rawUnlockAt;
   }
-  if (typeof rawUnlockAt === 'string' && rawUnlockAt.trim() !== '') {
-    const numVal = Number(rawUnlockAt);
-    if (Number.isFinite(numVal)) return numVal;
-    const parsedMs = Date.parse(rawUnlockAt);
-    if (!Number.isNaN(parsedMs)) return parsedMs;
+  if (typeof rawUnlockAt === 'string') {
+    const trimmed = rawUnlockAt.trim();
+    if (!trimmed) return null;
+
+    // Parsing khusus nilai <input type="datetime-local">: "YYYY-MM-DDTHH:mm" atau "YYYY-MM-DDTHH:mm:ss"
+    const match = trimmed.match(
+      /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/
+    );
+    if (match) {
+      const year = Number(match[1]);
+      const month = Number(match[2]) - 1;
+      const day = Number(match[3]);
+      const hour = Number(match[4]);
+      const minute = Number(match[5]);
+      const second = Number(match[6] || 0);
+      const localMs = new Date(year, month, day, hour, minute, second).getTime();
+      if (Number.isFinite(localMs)) return localMs;
+    }
+
+    // Jika angka timestamp dalam bentuk string
+    if (/^-?\d+$/.test(trimmed)) {
+      const num = Number(trimmed);
+      if (Number.isFinite(num)) return num;
+    }
+
+    // Fallback parsing tanggal umum
+    const parsed = Date.parse(trimmed);
+    if (Number.isFinite(parsed)) return parsed;
   }
   return null;
 }
 
 document.getElementById('saveCapsuleBtn').onclick = () => {
-  const txt = document.getElementById('capTextInput').value.trim();
-  const dtVal = document.getElementById('capDateInput').value;
+  const textEl = document.getElementById('capTextInput');
+  const dateEl = document.getElementById('capDateInput');
+  const txt = (textEl ? textEl.value : '').trim();
+  const dtVal = dateEl ? dateEl.value : '';
   const unlockMs = parseValidUnlockMs(dtVal);
-  if (!txt || unlockMs === null) {
-    alert('Isi pesan kapsul dan tanggal terbukanya dulu ya!');
+
+  if (!txt) {
+    alert('Tulis dulu isi pesan kapsul waktunya ya!');
     return;
   }
-  cRef.push({ sender: myName, role: myRole, text: txt, unlockAt: unlockMs, ts: Date.now() });
-  document.getElementById('capTextInput').value = '';
-  playSfx('win');
+  if (!dtVal || unlockMs === null) {
+    alert('Pilih tanggal dan jam buka kapsulnya dulu ya!');
+    return;
+  }
+
+  const activeSender =
+    (typeof myName !== 'undefined' && myName) ||
+    (typeof currentUser !== 'undefined' && currentUser) ||
+    'Farhan ✦';
+  const activeRole =
+    (typeof myRole !== 'undefined' && myRole) || 'p1';
+
+  cRef.push({
+    sender: activeSender,
+    role: activeRole,
+    text: txt,
+    unlockAt: unlockMs,
+    ts: Date.now()
+  })
+    .then(() => {
+      if (textEl) textEl.value = '';
+      if (typeof playSfx === 'function') playSfx('win');
+    })
+    .catch(err => {
+      alert('Gagal menyimpan kapsul ke Firebase: ' + (err && err.message ? err.message : err));
+    });
 };
 
 cRef.on('value', snap => {
   const list = document.getElementById('capsuleList');
+  if (!list) return;
   list.innerHTML = '';
+
   snap.forEach(c => {
-    const key = c.key, v = c.val() || {};
+    const key = c.key;
+    const v = c.val() || {};
     const unlockMs = parseValidUnlockMs(v.unlockAt);
     const hasValidDate = unlockMs !== null;
     const unlocked = hasValidDate ? Date.now() >= unlockMs : true;
+
     const dateStr = hasValidDate
       ? new Date(unlockMs).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
       : 'Tanggal belum diatur';
+
+    const safeDateStr = typeof escapeHtml === 'function' ? escapeHtml(dateStr) : dateStr;
+    const safeSender = typeof escapeHtml === 'function' ? escapeHtml(v.sender || 'Pasangan') : (v.sender || 'Pasangan');
 
     const card = document.createElement('div');
     card.className = 'capsule-card';
@@ -5752,16 +5815,17 @@ cRef.on('value', snap => {
     infoDiv.style.flex = '1';
     infoDiv.innerHTML = `
       <div style="font-family:'JetBrains Mono',monospace;font-size:0.64rem;color:${unlocked ? 'var(--gold)' : 'var(--rose)'};">
-        ${unlocked ? '🔓 TERBUKA' : '🔒 TERKUNCI'} • ${escapeHtml(dateStr)} (${escapeHtml(v.sender || 'Pasangan')})
+        ${unlocked ? '🔓 TERBUKA' : '🔒 TERKUNCI'} • ${safeDateStr} (${safeSender})
       </div>
       <div style="margin-top:4px;font-size:0.84rem;font-style:${unlocked ? 'normal' : 'italic'};color:${unlocked ? 'var(--ivory)' : 'var(--muted)'};">
         ${unlocked ? 'Ketuk untuk membaca surat kapsul waktu ini' : 'Surat rahasia terkunci — ketuk untuk melihat hitung mundur'}
       </div>
     `;
+
     infoDiv.onclick = () => {
       const senderLabel = v.sender || 'Pasangan';
       if (unlocked) {
-        openCapsuleModal(`💌 KAPSUL WAKTU • DARI ${senderLabel.toUpperCase()}`, v.text || '', true);
+        openCapsuleModal(`💌 KAPSUL WAKTU • DARI ${String(senderLabel).toUpperCase()}`, v.text || '', true);
       } else {
         const remMs = unlockMs - Date.now();
         const remDays = Math.max(0, Math.floor(remMs / 86400000));
@@ -5779,7 +5843,9 @@ cRef.on('value', snap => {
     delBtn.textContent = '✕';
     delBtn.onclick = e => {
       e.stopPropagation();
-      if (confirm('Hapus kapsul waktu ini?')) cRef.child(key).remove();
+      if (confirm('Hapus kapsul waktu ini?')) {
+        cRef.child(key).remove();
+      }
     };
 
     card.appendChild(infoDiv);
@@ -5787,7 +5853,6 @@ cRef.on('value', snap => {
     list.appendChild(card);
   });
 });
-
 
       /* EKSPOR CADANGAN KENANGAN (.TXT) */
       document.getElementById('exportMemoriesBtn').onclick = async () => {
@@ -6008,7 +6073,6 @@ cRef.on('value', snap => {
           });
         });
       }
-
       document.querySelectorAll('.jar-btn').forEach(btn => {
         btn.onclick = () => {
           const cat = btn.dataset.jar;
