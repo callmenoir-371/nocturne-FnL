@@ -1,14 +1,46 @@
 {
-  "name": "NOCTURNE — Farhan ♡ Layla",
-  "short_name": "Farhan ♡ Layla",
-  "description": "Ruang observatorium malam, curhat, lentera langit, dan 20 mini-games khusus Farhan ♡ Layla.",
-  "start_url": "./",
+  "id": "/nocturne-fnl/",
+  "name": "Nocturne — Farhan ♡ Layla",
+  "short_name": "Nocturne FnL",
+  "description": "Ruang kenangan pribadi, photobooth studio, love jars, rasi bintang, dan mini-games.",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#06080e",
-  "theme_color": "#06080e",
   "orientation": "portrait",
+  "background_color": "#090a0f",
+  "theme_color": "#090a0f",
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Photobooth Studio",
+      "short_name": "Photobooth",
+      "url": "./index.html#photobooth",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Emergency Love Jars",
+      "short_name": "Love Jars",
+      "url": "./index.html#lovejars",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "20 Mini-Games",
+      "short_name": "Games",
+      "url": "./index.html#games",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    }
   ]
 }
