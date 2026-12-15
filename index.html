@@ -1432,7 +1432,7 @@
         <li><b>🌌 Sky Constellations (Rasi Bintang):</b> Setiap lentera &amp; momen bintang di langit terhubung membentuk rasi bintang kenangan kita.</li>
         <li><b>🔒 Segel Curhat PIN (SHA-256):</b> Centang <i>Segel dengan PIN</i> saat menerbangkan lentera rahasia agar hanya bisa dibuka dengan PIN kita atau PIN khususmu.</li>
         <li><b>🎮 20 Mini-Games &amp; Ajakan Live:</b> Permainan lengkap dengan timer sinkron &amp; notifikasi ajakan main langsung.</li>
-        <li><b>📦 Ekspor Cadangan (`.txt`) &amp; PWA v4:</b> Unduh seluruh arsip kenangan kapan saja &amp; jalankan mulus seperti aplikasi bawaan HP.</li>
+        <li><b>📦 Ekspor Cadangan (`.txt`) &amp; PWA v5:</b> Unduh seluruh arsip kenangan kapan saja &amp; jalankan mulus seperti aplikasi bawaan HP.</li>
       </ul>
 
       <div class="wn-section-title">📖 Tutorial Singkat Cara Menggunakan</div>
@@ -2077,7 +2077,7 @@
     const ANNIVERSARY_DATE = new Date("2026-12-05T00:00:00+07:00");
     const BASE_TITLE = "NOCTURNE — Farhan ♡ Layla";
     let activePinSession = "";
-    
+
     async function sha256Hex(str) {
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
@@ -2303,7 +2303,6 @@
         bgCtx.beginPath(); bgCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2); bgCtx.fill();
       });
 
-      /* SKY CONSTELLATIONS: Rasi Bintang Kenangan */
       if (memoryStars.length > 1) {
         bgCtx.save();
         bgCtx.strokeStyle = 'rgba(212, 175, 55, 0.34)';
@@ -2741,7 +2740,6 @@
         }
       });
 
-      /* GAME INVITE LISTENER */
       let lastInviteTs = 0;
       roomRef.child('gameInvite').on('value', snap => {
         const inv = snap.val();
@@ -2943,7 +2941,7 @@
         }
       }
       document.getElementById('downloadPolaroidBtn').style.display = 'none';
-      
+
       selectedStarKey = starObj.key;
       modalOpenedAt = Date.now();
       const dtStr = new Date(starObj.ts).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
@@ -4303,404 +4301,403 @@
       { type: 'TRUTH', text: 'Apa satu ketakutan terbesarmu dalam hubungan yang jarang kamu ceritakan?' },
       { type: 'TRUTH', text: 'Kapan momen pertama kali kamu sadar kalau kamu beneran sayang sama pasanganmu?' },
       { type: 'DARE',  text: 'Kirim Voice Note 10 detik bilang "Aku sayang kamu dan bangga punya kamu" pakai nada paling manja!' },
-      { type: 'DARE',  text: 'Tulis 3 hal yang paling kamu syukuri dari pasanganmu di kolom chat malam ini!' },
-      { type: 'TRUTH', text: 'Hal kecil apa yang pasanganmu lakukan yang diam-diam selalu bikin kamu salah tingkah?' },
-      { type: 'DARE',  text: 'Ganti status aktivitas di atas layar menjadi "🥺 Butuh Ditemenin" selama 5 menit ke depan!' },
-      { type: 'TRUTH', text: 'Sebutkan satu hal yang paling kamu kangenin kalau kita lagi lama nggak ketemu!' },
-      { type: 'DARE',  text: 'Kirim foto selfie ekspresi paling lucu atau paling ngantukmu sekarang di WhatsApp/Chat!' },
-      { type: 'TRUTH', text: 'Lagu apa yang kalau diputar langsung bikin kamu teringat wajah pasanganmu?' },
-      { type: 'DARE',  text: 'Ketik kalimat pujian paling gombal yang pernah kamu simpan di kepala!' },
-      { type: 'TRUTH', text: 'Kalau suatu hari kita bertengkar hebat, janji apa yang ingin kamu pegang teguh?' },
-      { type: 'DARE',  text: 'Kirim Voice Note menyanyikan 1 bait lagu cinta favoritmu tanpa malu-malu!' },
-      { type: 'TRUTH', text: 'Apa kebiasaan pasanganmu yang awalnya bikin heran tapi sekarang malah bikin kangen?' },
-      { type: 'DARE',  text: 'Buat 1 Kupon Cinta baru di tab ✨ Kita khusus untuk hadiah pasanganmu malam ini!' },
-      { type: 'TRUTH', text: 'Di skala 1 sampai 100, seberapa rindu kamu sama pasanganmu detik ini?' },
-      { type: 'DARE',  text: 'Kirim sinyal ✦ Rindu 3 kali berturut-turut sebagai tanda cinta!' },
-      { type: 'TRUTH', text: 'Apa kesan pertamamu waktu pertama kali ketemu atau kenalan sama pasanganmu dulu?' },
-      { type: 'DARE',  text: 'Kirim VN berbisik pelan mengucapkan "Selamat malam sayang, mimpi indah ya"!' },
-      { type: 'TRUTH', text: 'Pernah nggak kamu cemburu diam-diam tapi pura-pura biasa aja? Ceritain!' },
-      { type: 'DARE',  text: 'Ubah status aktivitasmu menjadi "✨ Kangen Banget" dan kirim 5 emoji hati di chat!' },
-      { type: 'TRUTH', text: 'Kalau kita punya waktu 24 jam tanpa HP dan tanpa kerjaan, kamu mau kita ngapain aja?' },
-      { type: 'DARE',  text: 'Ketik 1 paragraf surat cinta mini (minimal 3 kalimat) di kolom jawaban di bawah ini!' },
-      { type: 'TRUTH', text: 'Apa bagian tubuh atau ekspresi pasanganmu yang paling kamu suka saat menatapnya?' },
-      { type: 'DARE',  text: 'Kirim Voice Note ketawa lepas paling ikhlasmu selama 5 detik!' },
-      { type: 'TRUTH', text: 'Hal apa yang paling ingin kamu capai bersama pasanganmu dalam 1 tahun ke depan?' },
-      { type: 'DARE',  text: 'Terbangkan 1 Lentera Harapan baru di tab 🏮 Lentera khusus berisi doa untuk pasanganmu!' }
+      { type: 'DARE',  text: 'Kirim 3 pesan pujian jujur untuk pasanganmu dalam 60 detik ke depan!' },
+      { type: 'TRUTH', text: 'Apa hal paling receh atau konyol yang pernah bikin kamu senyum sendiri karena dia?' },
+      { type: 'DARE',  text: 'Jawab pertanyaan jujur apa pun dari pasanganmu selama 60 detik tanpa boleh menghindar!' },
+      { type: 'TRUTH', text: 'Bagian sifat pasanganmu mana yang paling sering bikin kamu kangen di tengah hari?' },
+      { type: 'TRUTH', text: 'Kalau kita lagi beda pendapat, apa hal pertama yang sebenarnya paling kamu harapkan dari pasanganmu?' },
+      { type: 'TRUTH', text: 'Apa satu hal kecil yang pernah pasanganmu lakukan tapi dampaknya besar buat harimu?' },
+      { type: 'TRUTH', text: 'Menurutmu, di mana letak kelebihan terbesar kita sebagai pasangan?' },
+      { type: 'TRUTH', text: 'Apa impian sederhana berdua yang paling ingin kamu wujudkan dalam waktu dekat?' },
+      { type: 'TRUTH', text: 'Kapan terakhir kali kamu merasa sangat beruntung punya pasangan seperti dia?' },
+      { type: 'TRUTH', text: 'Kalau kamu bisa mengulang satu momen obrolan kita, momen mana yang kamu pilih?' },
+      { type: 'TRUTH', text: 'Hal apa yang paling sering bikin kamu merasa aman saat cerita ke pasanganmu?' },
+      { type: 'DARE',  text: 'Kirim Voice Note menyanyikan 1 baris lirik lagu romantis atau favorit kalian!' },
+      { type: 'DARE',  text: 'Ceritakan 1 hal lucu atau memalukan tentang dirimu hari ini dengan jujur!' },
+      { type: 'DARE',  text: 'Gunakan panggilan paling manis/sayang ke pasanganmu di chat selama 15 menit ke depan!' },
+      { type: 'DARE',  text: 'Kirimkan 1 kalimat penyemangat paling tulus untuk hari-hari pasanganmu!' },
+      { type: 'DARE',  text: 'Jawab 1 pertanyaan "Kenapa kamu milih aku?" dengan 3 alasan spesifik!' },
+      { type: 'DARE',  text: 'Kirimkan pesan rindu dengan gaya puitis ala penulis senja!' }
     ];
 
     function setupTodSync() {
       const todRef = roomRef.child('games/tod');
-      const todHistRef = roomRef.child('games/todHistory');
-      let curTod = null;
+      const histRef = roomRef.child('games/todHistory');
+      let customCards = [];
+      let isShufflingLocal = false;
+      let lastLoggedSignature = '';
+
+      roomRef.child('customTod').on('value', snap => {
+        const val = snap.val() || {};
+        customCards = Object.values(val);
+      });
+
+      const runTodDraw = async (filterType) => {
+        if (isShufflingLocal) return;
+        isShufflingLocal = true;
+        const cardBox = document.getElementById('todCardBox');
+        const typeLbl = document.getElementById('todCategoryLabel');
+        const promptEl = document.getElementById('todPromptText');
+        cardBox.classList.add('shuffling');
+
+        const pool = [...DEFAULT_TOD_CARDS, ...customCards].filter(c => !filterType || c.type === filterType);
+        const finalPool = pool.length ? pool : DEFAULT_TOD_CARDS;
+        const deckKey = `tod_${filterType || 'all'}`;
+        const pickedIdx = drawNoRepeatIndex(deckKey, finalPool.length, -1);
+        const picked = finalPool[pickedIdx];
+
+        for (let i = 0; i < 9; i++) {
+          const temp = finalPool[Math.floor(Math.random() * finalPool.length)];
+          typeLbl.textContent = `🎲 MENGOCOK ${temp.type}...`;
+          promptEl.textContent = temp.text;
+          playSfx('dice');
+          await new Promise(r => setTimeout(r, 85));
+        }
+
+        cardBox.classList.remove('shuffling');
+        isShufflingLocal = false;
+        playSfx('win');
+
+        await todRef.set({
+          type: picked.type,
+          text: picked.text,
+          reply: '',
+          shuffling: false,
+          startTs: Date.now()
+        });
+      };
+
+      document.getElementById('pickTruthBtn').onclick = () => runTodDraw('TRUTH');
+      document.getElementById('pickDareBtn').onclick = () => runTodDraw('DARE');
+      document.getElementById('pickRandomTodBtn').onclick = () => runTodDraw(null);
 
       document.getElementById('resetTodBtn').onclick = () => {
         startSyncedCountdown('tod', document.getElementById('todTimerPill'), 0, 60, '⏱ ');
-        todRef.remove();
-        document.getElementById('todCardBox').classList.remove('shuffling');
-        document.getElementById('todCategoryLabel').textContent = 'KARTU TAKDIR BERDUA';
-        document.getElementById('todPromptText').textContent = 'Kartu hukuman otomatis teracak di sini saat target kemenangan match tercapai!';
+        todRef.set({
+          type: 'KARTU TAKDIR BERDUA',
+          text: 'Kartu hukuman otomatis teracak di sini saat target kemenangan match tercapai!',
+          reply: '',
+          shuffling: false,
+          startTs: 0
+        });
         document.getElementById('todLatestReply').textContent = '';
       };
 
-      async function pickTod(filterType) {
-        const snap = await roomRef.child('customTod').once('value');
-        const customList = snap.val() ? Object.values(snap.val()) : [];
-        const allCards = [...DEFAULT_TOD_CARDS, ...customList];
-        const filtered = filterType ? allCards.filter(c => c.type === filterType) : allCards;
-        const deckKey = `tod_${filterType || 'ALL'}`;
-        const prevIdx = curTod && typeof curTod.idx === 'number' ? curTod.idx : -1;
-        const idx = drawNoRepeatIndex(deckKey, filtered.length, prevIdx);
-        const chosen = filtered[idx];
-
-        await todRef.set({
-          type: `🎲 MENGOCOK ${chosen.type}...`,
-          text: 'Mengacak kartu takdir berdua...',
-          reply: '',
-          shuffling: true,
-          startTs: 0,
-          idx
-        });
-
-        for (let i = 0; i < 6; i++) {
-          playSfx('dice');
-          await new Promise(r => setTimeout(r, 95));
-        }
-
-        await todRef.set({
-          type: chosen.type,
-          text: chosen.text,
-          reply: '',
-          shuffling: false,
-          startTs: Date.now(),
-          idx
-        });
-        playSfx('win');
-      }
-
-      document.getElementById('pickTruthBtn').onclick = () => pickTod('TRUTH');
-      document.getElementById('pickDareBtn').onclick = () => pickTod('DARE');
-      document.getElementById('pickRandomTodBtn').onclick = () => pickTod(null);
-
       document.getElementById('sendTodReplyBtn').onclick = () => {
         const inp = document.getElementById('todReplyInput');
-        const val = inp.value.trim();
-        if (!val) return;
-        const replyText = `${myName}: "${val}"`;
-        todRef.update({ reply: replyText, startTs: 0 });
-        if (curTod && curTod.text) {
-          todHistRef.push({
-            type: curTod.type || 'TOD',
-            prompt: curTod.text,
-            reply: replyText,
-            ts: Date.now()
-          });
-        }
+        if (!inp.value.trim()) return;
+        todRef.update({ reply: `${myName}: ${inp.value.trim()}` });
         inp.value = '';
-        playSfx('win');
       };
 
       document.getElementById('addCustomTodBtn').onclick = () => {
         const inp = document.getElementById('customTodInput');
         const txt = inp.value.trim();
         if (!txt) return;
-        roomRef.child('customTod').push({ type: 'CUSTOM DARE', text: txt });
+        const type = txt.toLowerCase().includes('kirim') || txt.toLowerCase().includes('nyanyi') || txt.toLowerCase().includes('vn') ? 'DARE' : 'TRUTH';
+        roomRef.child('customTod').push({ type, text: txt, by: myName });
         inp.value = '';
+        playSfx('win');
       };
 
       todRef.on('value', snap => {
-        curTod = snap.val();
-        const timerPill = document.getElementById('todTimerPill');
+        const val = snap.val();
+        if (!val) return;
         const cardBox = document.getElementById('todCardBox');
-        if (!curTod) return;
+        const timerPill = document.getElementById('todTimerPill');
 
-        cardBox.classList.toggle('shuffling', Boolean(curTod.shuffling));
-        document.getElementById('todCategoryLabel').textContent = curTod.type;
-        document.getElementById('todPromptText').textContent = curTod.text;
-        document.getElementById('todLatestReply').textContent = curTod.reply ? `Balasan Hukuman: ${curTod.reply}` : '';
+        if (val.shuffling) {
+          cardBox.classList.add('shuffling');
+          document.getElementById('todCategoryLabel').textContent = val.type || '🎲 MENGOCOK...';
+          document.getElementById('todPromptText').textContent = val.text || 'Mengacak kartu hukuman...';
+          startSyncedCountdown('tod', timerPill, 0, 60, '⏱ ');
+          timerPill.textContent = '🎲 Mengacak...';
+          return;
+        }
 
-        if (!curTod.shuffling && curTod.startTs > 0 && !curTod.reply) {
-          startSyncedCountdown('tod', timerPill, curTod.startTs, 60, '⏱ ', () => {
-            timerPill.textContent = '⏰ Waktu Hukuman Habis!';
-            playSfx('snake');
+        if (!isShufflingLocal) {
+          cardBox.classList.remove('shuffling');
+          document.getElementById('todCategoryLabel').textContent = val.type || 'TRUTH';
+          document.getElementById('todPromptText').textContent = val.text || '';
+        }
+
+        document.getElementById('todLatestReply').textContent = val.reply ? `💬 ${val.reply}` : '';
+
+        if (val.startTs && val.startTs > 0) {
+          startSyncedCountdown('tod', timerPill, val.startTs, 60, '⏱ ', () => {
+            playSfx('step');
           });
+          const sig = `${val.startTs}_${val.text}`;
+          if (sig !== lastLoggedSignature && myRole === 'p1') {
+            lastLoggedSignature = sig;
+            histRef.push({
+              title: val.type || 'TOD',
+              detail: val.text || '',
+              winnerInfo: val.champName ? `Juara: ${val.champName} (${val.scoreSummary || ''})` : 'Mode Santai',
+              ts: Date.now()
+            }).then(() => {
+              histRef.once('value', hSnap => {
+                const keys = [];
+                hSnap.forEach(c => keys.push(c.key));
+                if (keys.length > 5) {
+                  const toRemove = keys.slice(0, keys.length - 5);
+                  toRemove.forEach(k => histRef.child(k).remove());
+                }
+              });
+            });
+          }
         } else {
           startSyncedCountdown('tod', timerPill, 0, 60, '⏱ ');
-          timerPill.textContent = curTod.reply ? '✅ Hukuman Selesai' : (curTod.shuffling ? '🎲 Mengocok...' : '⏱ 60 detik');
         }
       });
 
-      todHistRef.limitToLast(5).on('value', snap => {
+      histRef.limitToLast(5).on('value', snap => {
         const listEl = document.getElementById('todHistoryList');
-        if (!listEl) return;
-        listEl.innerHTML = '';
-        if (!snap.exists()) {
-          listEl.innerHTML = `<p style="font-size:0.75rem;color:var(--muted);">Belum ada riwayat hukuman TOD tersimpan.</p>`;
+        const rows = [];
+        snap.forEach(c => rows.push(c.val()));
+        rows.reverse();
+        if (!rows.length) {
+          listEl.innerHTML = `<div style="font-size:0.75rem;color:var(--muted);">Belum ada riwayat hukuman match.</div>`;
           return;
         }
-        snap.forEach(c => {
-          const h = c.val();
-          const row = document.createElement('div');
-          row.className = 'tod-history-item';
-          row.innerHTML = `
-            <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--rose);">${escapeHtml(h.type)}</div>
-            <div style="color:var(--ivory);margin:2px 0;">${escapeHtml(h.prompt)}</div>
-            <div style="color:var(--gold);font-size:0.74rem;">↳ ${escapeHtml(h.reply)}</div>
-          `;
-          listEl.prepend(row);
-        });
+        listEl.innerHTML = rows.map(r => {
+          const dt = r.ts ? new Date(r.ts).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
+          return `<div class="tod-history-item">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--gold);">${escapeHtml(r.title)} • ${escapeHtml(r.winnerInfo)} (${dt})</div>
+            <div style="margin-top:2px;">${escapeHtml(r.detail)}</div>
+          </div>`;
+        }).join('');
       });
     }
 
-    /* GAME 8: LIVE TEBAK GAMBAR (60 DETIK + OPTIMIZED STROKE BATCHING + AUDIO) */
+    /* GAME 8: LIVE TEBAK GAMBAR (60 DETIK + STROKE BATCHING) */
     const DRAW_WORDS = [
-      { word: "KUCING", clue: "Hewan lucu berbulu yang suka mengeong" },
-      { word: "PELANGI", clue: "Lengkungan warna-warni setelah hujan" },
-      { word: "PAYUNG", clue: "Pelindung berdua saat gerimis turun" },
+      { word: "KUCING", clue: "Hewan peliharaan menggemaskan yang suka ngeong" },
+      { word: "PELANGI", clue: "Busur warna-warni di langit setelah hujan" },
       { word: "KOPI", clue: "Minuman hangat teman begadang & ngobrol" },
-      { word: "BULAN", clue: "Cahaya lembut di langit malam" },
-      { word: "CINCIN", clue: "Lingkaran kecil tanda janji di jari" },
-      { word: "MOTOR", clue: "Kendaraan roda dua buat keliling malam" },
-      { word: "KAMERA", clue: "Alat untuk mengabadikan senyummu" },
-      { word: "PESAWAT", clue: "Terbang tinggi menembus awan" },
-      { word: "BINTANG", clue: "Titik cahaya kecil di langit malam" },
-      { word: "ES KRIM", clue: "Makanan manis dingin yang cepat meleleh" },
-      { word: "GITAR", clue: "Alat musik petik pengiring lagu cinta" },
-      { word: "BUNGA", clue: "Harum mekar hadiah romantis" },
-      { word: "RUMAH", clue: "Tempat paling nyaman untuk pulang" },
-      { word: "JAM TANGAN", clue: "Melingkar di pergelangan penunjuk waktu" },
-      { word: "KACAMATA", clue: "Dipakai di wajah membantu penglihatan" },
-      { word: "COKELAT", clue: "Camilan manis favorit saat bad mood" },
-      { word: "GUNUNG", clue: "Puncak tinggi dengan udara dingin" },
-      { word: "PANTAI", clue: "Pasir putih dan suara ombak" },
-      { word: "SURAT", clue: "Kertas berisi tulisan perasaan hati" },
-      { word: "LENTERA", clue: "Lampu kertas yang terbang ke langit malam" },
-      { word: "SEPATU", clue: "Sepasang alas kaki untuk melangkah bersama" },
-      { word: "PIZZA", clue: "Makanan bulat dengan lelehan keju di atasnya" },
-      { word: "BALON", clue: "Benda ringan berisi udara yang bisa terbang" },
-      { word: "LILIN", clue: "Api kecil di atas kue ulang tahun" },
-      { word: "AWAN", clue: "Gumpalan putih lembut yang melayang di langit" },
-      { word: "PERAHU", clue: "Kendaraan kayu yang mengapung di atas air" },
-      { word: "KUNCI", clue: "Benda logam kecil untuk membuka gembok rahasia" },
-      { word: "BANTAL", clue: "Teman empuk saat kepala terasa berat & mengantuk" },
-      { word: "POHON", clue: "Memiliki akar, batang kokoh, dan daun rindang" }
+      { word: "BINTANG", clue: "Cahaya kecil berkelap-kelip di langit malam" },
+      { word: "PAYUNG", clue: "Pelindung saat hujan turun" },
+      { word: "MOTOR", clue: "Kendaraan roda dua favorit jalan malam" },
+      { word: "HUJAN", clue: "Butiran air jatuh dari awan malam hari" },
+      { word: "BULAN", clue: "Satelit alami bumi yang bersinar di malam hari" },
+      { word: "PELUKAN", clue: "Cara paling hangat menenangkan rindu" },
+      { word: "RUMAH", clue: "Tempat paling nyaman untuk kembali pulang" },
+      { word: "SURAT", clue: "Pesan tertulis penuh perasaan" },
+      { word: "GUNUNG", clue: "Dataran tinggi dengan udara sejuk di puncak" },
+      { word: "KUE", clue: "Camilan manis untuk merayakan momen" },
+      { word: "CINCIN", clue: "Lingkaran kecil simbol ikatan janji" },
+      { word: "LENTERA", clue: "Lampu kertas yang diterbangkan ke langit" }
     ];
 
     function setupDrawGameSync() {
+      const drawRef = roomRef.child('games/draw');
       const canvas = document.getElementById('drawCanvas');
       const ctx = canvas.getContext('2d');
-      const strokesRef = roomRef.child('games/draw/strokes');
-      const roundRef = roomRef.child('games/draw/round');
-      let drawing = false, brushColor = '#d4af37', lastPt = null, curRound = null;
-      let strokeBuffer = [];
+      let drawing = false, penColor = '#d4af37', lastX = 0, lastY = 0;
+      let dState = { word: '', clue: '', drawer: '', wrongCount: 0, solved: false, statusText: '', startTs: 0, strokes: {} };
+      let pendingStrokePoints = [];
       let strokeFlushTimer = null;
 
-      function flushStrokeBuffer() {
-        if (strokeBuffer.length === 0) return;
-        const batch = strokeBuffer.slice();
-        strokeBuffer = [];
-        strokesRef.push({ batch, ts: Date.now() });
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 3.2;
+
+      function flushStrokeBatch() {
+        if (!pendingStrokePoints.length || !roomRef) return;
+        const batch = pendingStrokePoints.slice();
+        pendingStrokePoints = [];
+        drawRef.child('strokes').push({ pts: batch });
       }
 
-      document.getElementById('colorGoldBtn').onclick = () => { brushColor = '#d4af37'; playSfx('step'); };
-      document.getElementById('colorRoseBtn').onclick = () => { brushColor = '#e58e9b'; playSfx('step'); };
-
-      document.getElementById('resetDrawBtn').onclick = () => {
-        startSyncedCountdown('draw', document.getElementById('drawTimerPill'), 0, 60, '⏱ ');
-        strokesRef.remove();
-        roundRef.remove();
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        document.getElementById('drawClueDisplay').innerHTML = 'Tekan <b>Mulai</b> untuk mengundi kata rahasia!';
-        document.getElementById('guessFeedbackBox').className = 'guess-feedback';
+      document.getElementById('colorGoldBtn').onclick = () => { penColor = '#d4af37'; };
+      document.getElementById('colorRoseBtn').onclick = () => { penColor = '#e58e9b'; };
+      document.getElementById('clearCanvasBtn').onclick = () => {
+        pendingStrokePoints = [];
+        drawRef.child('strokes').remove();
       };
 
+      const resetDrawAll = () => {
+        pendingStrokePoints = [];
+        startSyncedCountdown('draw', document.getElementById('drawTimerPill'), 0, 60, '⏱ ');
+        drawRef.set({ word: '', clue: '', drawer: '', wrongCount: 0, solved: false, statusText: 'Tekan Mulai untuk mengundi kata!', startTs: 0, strokes: {} });
+        document.getElementById('guessFeedbackBox').className = 'guess-feedback';
+        document.getElementById('guessFeedbackBox').textContent = '';
+      };
+      document.getElementById('resetDrawBtn').onclick = resetDrawAll;
+
       document.getElementById('newDrawRoundBtn').onclick = () => {
-        const prevIdx = curRound && typeof curRound.idx === 'number' ? curRound.idx : -1;
+        const prevIdx = dState && dState.word ? DRAW_WORDS.findIndex(w => w.word === dState.word) : -1;
         const idx = drawNoRepeatIndex('draw', DRAW_WORDS.length, prevIdx);
-        const item = DRAW_WORDS[idx];
-        strokesRef.remove();
-        roundRef.set({
-          drawer: myRole,
-          word: item.word,
-          clue: item.clue,
-          status: 'playing',
-          winner: '',
-          attemptsLeft: 5,
-          startTs: Date.now(),
-          idx
+        const picked = DRAW_WORDS[idx];
+        pendingStrokePoints = [];
+        drawRef.set({
+          word: picked.word, clue: picked.clue, drawer: myRole,
+          wrongCount: 0, solved: false, statusText: `${myName} sedang menggambar...`,
+          startTs: Date.now(), strokes: {}
         });
+        document.getElementById('guessFeedbackBox').className = 'guess-feedback';
+        document.getElementById('guessFeedbackBox').textContent = '';
       };
 
       document.getElementById('giveUpDrawBtn').onclick = () => {
-        if (!curRound || curRound.status !== 'playing') return;
-        roundRef.update({ status: 'revealed', winner: `Menyerah! Jawabannya: ${curRound.word}` });
+        if (!dState.word || dState.solved) return;
+        const drawerRole = dState.drawer || (myRole === 'p1' ? 'p2' : 'p1');
+        drawRef.update({ solved: true, statusText: `🏳️ Ronde berakhir! Jawabannya: "${dState.word}".` });
+        addScorePoint(drawerRole, 1);
       };
 
-      roundRef.on('value', snap => {
-        curRound = snap.val();
-        const banner = document.getElementById('drawClueDisplay');
-        const fb = document.getElementById('guessFeedbackBox');
-        const guessInp = document.getElementById('guessInput');
-        const sendBtn = document.getElementById('sendGuessBtn');
-        const attBadge = document.getElementById('drawAttemptsBadge');
-        const timerPill = document.getElementById('drawTimerPill');
-        if (!curRound) return;
-
-        const isDrawer = curRound.drawer === myRole;
-        const attempts = curRound.attemptsLeft !== undefined ? curRound.attemptsLeft : 5;
-        attBadge.textContent = `${attempts}x`;
-
-        if (curRound.status === 'playing' && curRound.startTs > 0) {
-          startSyncedCountdown('draw', timerPill, curRound.startTs, 60, '⏱ ', () => {
-            if (myRole === 'p1') roundRef.update({ status: 'revealed', winner: `⏰ Waktu 60d habis! Jawabannya: ${curRound.word}` });
-          });
-        } else {
-          startSyncedCountdown('draw', timerPill, 0, 60, '⏱ ');
-          timerPill.textContent = curRound.status === 'playing' ? '⏱ 60d' : '✅ Selesai';
-        }
-
-        if (curRound.status === 'solved' || curRound.status === 'revealed') {
-          banner.innerHTML = `✨ Selesai! Kata rahasianya: <b>${curRound.word}</b>`;
-          fb.className = curRound.status === 'solved' ? 'guess-feedback ok' : 'guess-feedback no';
-          fb.textContent = curRound.winner;
-          guessInp.disabled = true; sendBtn.disabled = true;
-        } else if (isDrawer) {
-          banner.innerHTML = `🎨 Gambarlah: <b style="color:var(--gold);">${curRound.word}</b> (${curRound.clue})`;
-          fb.className = 'guess-feedback';
-          guessInp.disabled = true; guessInp.placeholder = 'Kamu yang menggambar...'; sendBtn.disabled = true;
-        } else {
-          banner.innerHTML = `🔍 Petunjuk: <b>${curRound.clue}</b> (${curRound.word.length} huruf)`;
-          fb.className = 'guess-feedback';
-          guessInp.disabled = false; guessInp.placeholder = `Tebak gambar pasangan (${attempts}x sisa)...`; sendBtn.disabled = false;
-        }
-      });
-
-      document.getElementById('sendGuessBtn').onclick = () => {
-        if (!curRound || curRound.status !== 'playing' || curRound.drawer === myRole) return;
-        const inp = document.getElementById('guessInput');
-        const ans = inp.value.trim().toUpperCase();
-        if (!ans) return;
-        inp.value = '';
-        if (ans === curRound.word) {
-          playSfx('win');
-          roundRef.update({ status: 'solved', winner: `🎉 ${myName} berhasil menebak "${curRound.word}" (+1 Poin)!` });
-          addScorePoint(myRole, 1);
-        } else {
-          playSfx('snake');
-          const nextAtt = (curRound.attemptsLeft !== undefined ? curRound.attemptsLeft : 5) - 1;
-          if (nextAtt <= 0) {
-            roundRef.update({ attemptsLeft: 0, status: 'revealed', winner: `💔 Kesempatan habis! Jawabannya adalah "${curRound.word}".` });
-          } else {
-            roundRef.update({ attemptsLeft: nextAtt });
-            const fb = document.getElementById('guessFeedbackBox');
-            fb.className = 'guess-feedback no';
-            fb.textContent = `❌ "${ans}" belum tepat! Sisa ${nextAtt}x kesempatan lagi.`;
-          }
-        }
-      };
-
-      const getPos = e => {
+      function getPos(e) {
         const rect = canvas.getBoundingClientRect();
-        const cx = e.touches ? e.touches[0].clientX : e.clientX;
-        const cy = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: (cx - rect.left) * (canvas.width / rect.width), y: (cy - rect.top) * (canvas.height / rect.height) };
-      };
-      const drawSeg = s => {
-        ctx.strokeStyle = s.c; ctx.lineWidth = 3; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(s.x0, s.y0); ctx.lineTo(s.x1, s.y1); ctx.stroke();
-      };
+        const t = e.touches ? e.touches[0] : e;
+        return { x: ((t.clientX - rect.left) / rect.width) * canvas.width, y: ((t.clientY - rect.top) / rect.height) * canvas.height };
+      }
 
       canvas.addEventListener('pointerdown', e => {
-        if (curRound && curRound.status === 'playing' && curRound.drawer !== myRole) return;
+        if (dState.solved) return;
         drawing = true;
-        lastPt = getPos(e);
-        playDrawStrokeSfx(1.2);
+        const p = getPos(e);
+        lastX = p.x; lastY = p.y;
+        pendingStrokePoints = [{ x1: p.x, y1: p.y, x2: p.x, y2: p.y, color: penColor, breakLine: true }];
+        flushStrokeBatch();
       });
 
       canvas.addEventListener('pointermove', e => {
-        if (!drawing) return;
-        const pt = getPos(e);
-        const dist = Math.hypot(pt.x - lastPt.x, pt.y - lastPt.y);
-        if (dist < 1.5) return;
-
-        const seg = { x0: lastPt.x, y0: lastPt.y, x1: pt.x, y1: pt.y, c: brushColor };
-        drawSeg(seg);
+        if (!drawing || dState.solved) return;
+        const p = getPos(e);
+        const dist = Math.hypot(p.x - lastX, p.y - lastY);
         playDrawStrokeSfx(dist / 6);
-        strokeBuffer.push(seg);
-        if (strokeBuffer.length >= 10) {
-          clearTimeout(strokeFlushTimer);
-          flushStrokeBuffer();
-        } else {
-          clearTimeout(strokeFlushTimer);
-          strokeFlushTimer = setTimeout(flushStrokeBuffer, 45);
+        pendingStrokePoints.push({ x1: lastX, y1: lastY, x2: p.x, y2: p.y, color: penColor, breakLine: false });
+        lastX = p.x; lastY = p.y;
+        if (pendingStrokePoints.length >= 4) {
+          flushStrokeBatch();
+        } else if (!strokeFlushTimer) {
+          strokeFlushTimer = setTimeout(() => {
+            strokeFlushTimer = null;
+            flushStrokeBatch();
+          }, 45);
         }
-        lastPt = pt;
       });
 
-      const stopDraw = () => {
-        if (drawing) {
-          drawing = false;
+      window.addEventListener('pointerup', () => {
+        if (!drawing) return;
+        drawing = false;
+        if (strokeFlushTimer) {
           clearTimeout(strokeFlushTimer);
-          flushStrokeBuffer();
+          strokeFlushTimer = null;
         }
-      };
-      canvas.addEventListener('pointerup', stopDraw);
-      canvas.addEventListener('pointercancel', stopDraw);
-      canvas.addEventListener('pointerleave', stopDraw);
+        flushStrokeBatch();
+      });
 
-      document.getElementById('clearCanvasBtn').onclick = () => {
+      function renderStrokes(strokesObj) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        strokesRef.remove();
-        playSfx('snake');
-      };
+        if (!strokesObj) return;
+        Object.values(strokesObj).forEach(entry => {
+          const pts = Array.isArray(entry.pts) ? entry.pts : [entry];
+          pts.forEach(s => {
+            if (!s) return;
+            ctx.strokeStyle = s.color || '#d4af37';
+            ctx.beginPath();
+            ctx.moveTo(s.x1, s.y1);
+            ctx.lineTo(s.x2, s.y2);
+            ctx.stroke();
+          });
+        });
+      }
 
-      strokesRef.on('child_added', snap => {
-        const val = snap.val();
-        if (!val) return;
-        if (Array.isArray(val.batch)) {
-          val.batch.forEach(seg => drawSeg(seg));
-        } else if (typeof val.x0 === 'number') {
-          drawSeg(val);
+      drawRef.on('value', snap => {
+        dState = snap.val() || { word: '', clue: '', drawer: '', wrongCount: 0, solved: false, statusText: '', startTs: 0, strokes: {} };
+        renderStrokes(dState.strokes);
+        const wrong = dState.wrongCount || 0;
+        const leftAttempts = Math.max(0, 5 - wrong);
+        document.getElementById('drawAttemptsBadge').textContent = `${leftAttempts}x`;
+
+        const clueEl = document.getElementById('drawClueDisplay');
+        const fbEl = document.getElementById('guessFeedbackBox');
+        const timerPill = document.getElementById('drawTimerPill');
+
+        if (!dState.word) {
+          startSyncedCountdown('draw', timerPill, 0, 60, '⏱ ');
+          clueEl.innerHTML = 'Tekan <b>Mulai</b> untuk mengundi kata rahasia!';
+          return;
+        }
+
+        if (!dState.solved && dState.startTs > 0) {
+          startSyncedCountdown('draw', timerPill, dState.startTs, 60, '⏱ ', () => {
+            const drawerRole = dState.drawer || 'p1';
+            drawRef.update({ solved: true, statusText: `⏰ Waktu 60 detik habis! Jawabannya: "${dState.word}".` });
+            playSfx('snake');
+            if (myRole === drawerRole) addScorePoint(drawerRole, 1);
+          });
+        } else {
+          startSyncedCountdown('draw', timerPill, 0, 60, '⏱ ');
+          if (dState.solved) timerPill.textContent = '✅ Selesai';
+        }
+
+        if (dState.drawer === myRole) {
+          clueEl.innerHTML = `Kata Rahasiamu: <b style="color:var(--gold);letter-spacing:0.1em;">${dState.word}</b> • Petunjuk: <i>${dState.clue}</i>`;
+        } else {
+          clueEl.innerHTML = `Petunjuk: <b style="color:var(--gold);">${dState.clue}</b> (${dState.word.length} huruf)`;
+        }
+
+        if (dState.statusText) {
+          fbEl.textContent = dState.statusText;
+          fbEl.className = `guess-feedback ${dState.solved && dState.statusText.includes('BENAR') ? 'ok' : (dState.solved ? 'no' : 'ok')}`;
         }
       });
-      strokesRef.on('value', snap => { if (!snap.exists()) ctx.clearRect(0, 0, canvas.width, canvas.height); });
+
+      function submitGuess() {
+        const inp = document.getElementById('guessInput');
+        const g = inp.value.trim().toUpperCase();
+        const fbEl = document.getElementById('guessFeedbackBox');
+        if (!g || !dState.word || dState.solved) return;
+        if (dState.drawer === myRole) { alert('Kamu yang menggambar! Biarkan pasanganmu menebak.'); return; }
+        if ((dState.wrongCount || 0) >= 5) { alert('Kesempatan menebak (5x) sudah habis! Tekan Menyerah atau Mulai ronde baru.'); return; }
+
+        if (g === dState.word) {
+          playSfx('win');
+          drawRef.update({ solved: true, statusText: `🎉 BENAR! ${myName} menebak "${dState.word}" (+1 Poin)!` });
+          addScorePoint(myRole, 1);
+          inp.value = '';
+        } else {
+          playSfx('snake');
+          const nextWrong = (dState.wrongCount || 0) + 1;
+          const rem = Math.max(0, 5 - nextWrong);
+          if (nextWrong >= 5) {
+            const drawerRole = dState.drawer || (myRole === 'p1' ? 'p2' : 'p1');
+            drawRef.update({ wrongCount: nextWrong, solved: true, statusText: `❌ 5x salah! Jawabannya "${dState.word}" (+1 Poin untuk penggambarr).` });
+            addScorePoint(drawerRole, 1);
+          } else {
+            drawRef.update({ wrongCount: nextWrong, statusText: `❌ "${g}" belum tepat! Sisa kesempatan: ${rem}x.` });
+            fbEl.textContent = `❌ "${g}" belum tepat! Sisa kesempatan: ${rem}x.`;
+            fbEl.className = 'guess-feedback no';
+          }
+          inp.value = '';
+        }
+      }
+      document.getElementById('sendGuessBtn').onclick = submitGuess;
+      document.getElementById('guessInput').addEventListener('keydown', e => { if (e.key === 'Enter') submitGuess(); });
     }
 
     /* GAME 9: TELEPATI BINTANG (10 DETIK) */
     const TELEPATHY_QUESTIONS = [
       "Kalau tiba-tiba bisa teleportasi malam ini, kita ke mana?",
-      "Satu kata yang paling menggambarkan perasaanmu saat ini?",
-      "Makanan malam paling pas kalau lagi hujan deras berdua?",
-      "Kalau kita punya kucing atau anjing berdua, dikasih nama siapa?",
-      "Hal pertama yang ingin kamu lakukan saat kita ketemu nanti?",
-      "Minuman favorit yang paling pas menemani obrolan tengah malam?",
-      "Tempat duduk paling nyaman kalau kita lagi naik motor keliling kota?",
-      "Warna yang paling cocok menggambarkan hubungan kita berdua?",
-      "Lagu yang paling wajib diputar saat kita lagi road trip berdua?",
-      "Kalau tiba-tiba dikasih tiket liburan gratis berdua, pilih gunung atau pantai?",
-      "Jam berapa biasanya kamu mulai merasa paling kangen sama pasanganmu?",
-      "Satu benda kecil yang selalu mengingatkanmu pada pasanganmu?",
-      "Kalau kita buka usaha kecil-kecilan bareng, mau jualan apa?",
-      "Film genre apa yang paling seru ditonton berdua sambil ngemil?",
-      "Hadiah ulang tahun impian yang paling bikin kamu terharu?",
-      "Satu kata sifat yang paling pas menggambarkan pasanganmu?",
-      "Kalau lagi bad mood, pelukan atau makanan enak dulu?",
-      "Bulan favorit dalam setahun menurutmu?",
-      "Kebiasaan kecil pasanganmu yang paling bikin kamu senyum sendiri?",
-      "Satu harapan terbesar untuk kita berdua di tahun ini?",
-      "Pilih kencan di warung tenda pinggir jalan atau restoran estetik?",
-      "Satu super power yang pengen kamu miliki demi pasanganmu?",
-      "Kalau lagi capek kerja/kuliah, cukup dengar suara pasangan atau ketemu langsung?",
-      "Nama panggilan sayang rahasia yang paling kamu suka?",
-      "Hal pertama yang kamu perhatikan dari pasanganmu waktu awal kenal?",
-      "Pilih begadang ngobrol sampai subuh atau bangun pagi olahraga bareng?",
-      "Satu negara impian yang pengen banget kita kunjungi berdua suatu hari nanti?",
-      "Kalau hubungan kita dijadikan judul film, judulnya apa?"
+      "Satu kata yang menggambarkan kita berdua sekarang?",
+      "Makanan malam apa yang paling terbayang di kepalamu sekarang?",
+      "Kalau kita jadi karakter film malam ini, genrenya apa?",
+      "Hal apa yang paling ingin kamu lakukan bareng aku minggu ini?",
+      "Warna apa yang paling pas menggambarkan suasana hati kita malam ini?",
+      "Kalau kita liburan mendadak besok pagi, tujuannya ke mana?",
+      "Satu lagu yang paling mewakili perasaanmu saat membaca ini?",
+      "Kalau bisa berhenti sejenak dari rutinitas, kita mau ngapain?",
+      "Satu hal manis yang paling pengen kamu ucapin ke aku sekarang?",
+      "Kalau kita punya kafe berdua, nama kafenya apa?",
+      "Satu emoji yang paling menggambarkan kita sekarang?"
     ];
 
     function setupTelepathySync() {
       const tpRef = roomRef.child('games/telepathy');
-      let tpState = null, customTpList = [];
-      const getAllTpQ = () => [...TELEPATHY_QUESTIONS, ...customTpList];
+      let tState = null;
+      let customTpList = [];
 
       roomRef.child('customQuestions/telepathy').on('value', snap => {
         const val = snap.val() || {};
@@ -4713,1504 +4710,1301 @@
           const inp = document.getElementById('customTpInput');
           const txt = (inp.value || '').trim();
           if (!txt) return;
-          roomRef.child('customQuestions/telepathy').push(txt);
+          roomRef.child('customQuestions/telepathy').push({ q: txt, by: myName });
           inp.value = '';
           playSfx('win');
         };
       }
 
       document.getElementById('resetTelepathyBtn').onclick = () => {
-        startSyncedCountdown('telepathy', document.getElementById('telepathyTimerPill'), 0, 10, '⏱ ');
+        startSyncedCountdown('telepathy', document.getElementById('telepathyTimerPill'), 0, 10, '⏱ Sisa Waktu: ');
         tpRef.remove();
+        document.getElementById('telepathyQuestion').textContent = '"Kalau tiba-tiba bisa teleportasi malam ini, kita ke mana?"';
         document.getElementById('ansP1Display').textContent = 'Belum mengunci...';
         document.getElementById('ansP2Display').textContent = 'Belum mengunci...';
       };
 
       document.getElementById('nextQuestionBtn').onclick = () => {
-        const pool = getAllTpQ();
-        const prevIdx = tpState && typeof tpState.qIdx === 'number' ? tpState.qIdx : -1;
+        const pool = [...TELEPATHY_QUESTIONS, ...customTpList];
+        const prevIdx = tState && typeof tState.qIdx === 'number' ? tState.qIdx : -1;
         const idx = drawNoRepeatIndex('telepathy', pool.length, prevIdx);
         tpRef.set({ qIdx: idx, p1: '', p2: '', startTs: Date.now() });
       };
 
       document.getElementById('lockTelepathyBtn').onclick = () => {
-        const val = document.getElementById('telepathyAnsInput').value.trim();
-        if (!val) return;
-        const updates = { [myRole]: val };
-        if (!tpState || !tpState.startTs) updates.startTs = Date.now();
-        tpRef.update(updates);
-        document.getElementById('telepathyAnsInput').value = '';
+        const inp = document.getElementById('telepathyAnsInput');
+        if (!inp.value.trim()) return;
+        tpRef.child(myRole).set(inp.value.trim());
+        inp.value = '';
         playSfx('step');
       };
 
       tpRef.on('value', snap => {
-        tpState = snap.val() || { qIdx: 0, p1: '', p2: '', startTs: 0 };
-        const pool = getAllTpQ();
-        document.getElementById('telepathyQuestion').textContent = `"${pool[tpState.qIdx % pool.length]}"`;
-        const bothDone = Boolean(tpState.p1 && tpState.p2);
+        tState = snap.val();
         const timerPill = document.getElementById('telepathyTimerPill');
+        if (!tState) return;
+        const pool = [...TELEPATHY_QUESTIONS, ...customTpList];
+        document.getElementById('telepathyQuestion').textContent = `"${pool[tState.qIdx % pool.length]}"`;
+        const bothLocked = Boolean(tState.p1 && tState.p2);
 
-        if (!bothDone && tpState.startTs > 0) {
-          startSyncedCountdown('telepathy', timerPill, tpState.startTs, 10, '⏱ Sisa Waktu: ', () => {
-            if (!tpState.p1 && myRole === 'p1') tpRef.update({ p1: '(Waktu habis!)' });
-            if (!tpState.p2 && myRole === 'p2') tpRef.update({ p2: '(Waktu habis!)' });
+        const revealAnswers = () => {
+          document.getElementById('ansP1Display').textContent = tState.p1 || '(Belum sempat mengunci)';
+          document.getElementById('ansP2Display').textContent = tState.p2 || '(Belum sempat mengunci)';
+          if (bothLocked && tState.p1.trim().toLowerCase() === tState.p2.trim().toLowerCase()) {
+            playSfx('win');
+            addScorePoint('p1', 1);
+            addScorePoint('p2', 1);
+          }
+        };
+
+        if (bothLocked) {
+          startSyncedCountdown('telepathy', timerPill, 0, 10, '⏱ Sisa Waktu: ');
+          timerPill.textContent = '✨ Jawaban Terbuka!';
+          revealAnswers();
+        } else if (tState.startTs > 0) {
+          document.getElementById('ansP1Display').textContent = tState.p1 ? '🔒 Sudah mengunci jawaban' : 'Menunggu...';
+          document.getElementById('ansP2Display').textContent = tState.p2 ? '🔒 Sudah mengunci jawaban' : 'Menunggu...';
+          startSyncedCountdown('telepathy', timerPill, tState.startTs, 10, '⏱ Sisa Waktu: ', () => {
+            playSfx('step');
+            revealAnswers();
           });
-        } else {
-          startSyncedCountdown('telepathy', timerPill, 0, 10, '⏱ ');
-          timerPill.textContent = bothDone ? '✨ Jawaban Terbuka!' : '⏱ Sisa Waktu: 10 detik';
         }
-
-        document.getElementById('ansP1Display').textContent = bothDone ? tpState.p1 : (tpState.p1 ? (myRole === 'p1' ? tpState.p1 : '🔒 Sudah mengunci') : 'Belum mengunci...');
-        document.getElementById('ansP2Display').textContent = bothDone ? tpState.p2 : (tpState.p2 ? (myRole === 'p2' ? tpState.p2 : '🔒 Sudah mengunci') : 'Belum mengunci...');
       });
     }
 
-    /* GAME 10: ADU RASI 6x6 + GARIS RASI BINTANG BERCAHAYA */
+    /* GAME 10: ADU RASI 6x6 */
     function setupGomokuSync() {
-      const gmRef = roomRef.child('games/gomoku');
+      const gRef = roomRef.child('games/gomoku');
       const boardEl = document.getElementById('gomokuBoard');
-      const statusEl = document.getElementById('gomokuStatus');
-      const winSvgEl = document.getElementById('gomokuWinSvg');
-      const winBannerEl = document.getElementById('gomokuWinBanner');
-      let state = { board: Array(36).fill(''), turn: 'p1', winner: '', winLine: [] };
-      let lastCelebratedBoardKey = '';
+      const bannerEl = document.getElementById('gomokuWinBanner');
+      const svgEl = document.getElementById('gomokuWinSvg');
+      let gState = { board: Array(36).fill(''), turn: 'p1', winner: '', winLine: [] };
 
-      function findWinningLine(b, role) {
-        const dirs = [[0, 1], [1, 0], [1, 1], [1, -1]];
+      function getFourInRow(b, role) {
+        const dirs = [[0,1],[1,0],[1,1],[1,-1]];
         for (let r = 0; r < 6; r++) {
           for (let c = 0; c < 6; c++) {
             for (const [dr, dc] of dirs) {
-              const cells = [];
-              let ok = true;
+              const line = [];
               for (let k = 0; k < 4; k++) {
                 const nr = r + dr * k, nc = c + dc * k;
+                if (nr < 0 || nr >= 6 || nc < 0 || nc >= 6) break;
                 const idx = nr * 6 + nc;
-                if (nr < 0 || nr >= 6 || nc < 0 || nc >= 6 || b[idx] !== role) {
-                  ok = false;
-                  break;
-                }
-                cells.push(idx);
+                if (b[idx] !== role) break;
+                line.push(idx);
               }
-              if (ok) return cells;
+              if (line.length === 4) return line;
             }
           }
         }
         return null;
       }
 
-      function renderWinConstellationBeam(winCells, winnerRole) {
-        if (!winSvgEl) return;
-        winSvgEl.innerHTML = '';
-        if (!Array.isArray(winCells) || winCells.length < 2) return;
-
-        const firstIdx = winCells[0];
-        const lastIdx = winCells[winCells.length - 1];
-        const r1 = Math.floor(firstIdx / 6), c1 = firstIdx % 6;
-        const r2 = Math.floor(lastIdx / 6), c2 = lastIdx % 6;
-
-        const x1 = c1 * 50 + 25;
-        const y1 = r1 * 50 + 25;
-        const x2 = c2 * 50 + 25;
-        const y2 = r2 * 50 + 25;
-
-        const beamColor = winnerRole === 'p1' ? '#d4af37' : '#e58e9b';
-        const glowColor = winnerRole === 'p1' ? 'rgba(212, 175, 55, 0.85)' : 'rgba(229, 142, 155, 0.85)';
-
-        const ns = 'http://www.w3.org/2000/svg';
-        const defs = document.createElementNS(ns, 'defs');
-        const filter = document.createElementNS(ns, 'filter');
-        filter.setAttribute('id', 'rasiGlow');
-        const blur = document.createElementNS(ns, 'feGaussianBlur');
-        blur.setAttribute('stdDeviation', '3.5');
-        blur.setAttribute('result', 'coloredBlur');
-        const merge = document.createElementNS(ns, 'feMerge');
-        const m1 = document.createElementNS(ns, 'feMergeNode');
-        m1.setAttribute('in', 'coloredBlur');
-        const m2 = document.createElementNS(ns, 'feMergeNode');
-        m2.setAttribute('in', 'SourceGraphic');
-        merge.appendChild(m1);
-        merge.appendChild(m2);
-        filter.appendChild(blur);
-        filter.appendChild(merge);
-        defs.appendChild(filter);
-        winSvgEl.appendChild(defs);
-
-        const line = document.createElementNS(ns, 'line');
-        line.setAttribute('x1', x1);
-        line.setAttribute('y1', y1);
-        line.setAttribute('x2', x2);
-        line.setAttribute('y2', y2);
-        line.setAttribute('stroke', beamColor);
-        line.setAttribute('stroke-width', '5');
-        line.setAttribute('filter', 'url(#rasiGlow)');
-        line.setAttribute('class', 'gomoku-win-line');
-        winSvgEl.appendChild(line);
-
-        winCells.forEach(idx => {
-          const rr = Math.floor(idx / 6), cc = idx % 6;
-          const dot = document.createElementNS(ns, 'circle');
-          dot.setAttribute('cx', cc * 50 + 25);
-          dot.setAttribute('cy', rr * 50 + 25);
-          dot.setAttribute('r', '5.5');
-          dot.setAttribute('fill', '#ffffff');
-          dot.setAttribute('stroke', glowColor);
-          dot.setAttribute('stroke-width', '2');
-          winSvgEl.appendChild(dot);
-        });
+      function renderWinBeam(line, winnerRole) {
+        if (!svgEl) return;
+        svgEl.innerHTML = '';
+        if (!Array.isArray(line) || line.length < 2) return;
+        const firstIdx = line[0];
+        const lastIdx = line[line.length - 1];
+        const c1 = firstIdx % 6, r1 = Math.floor(firstIdx / 6);
+        const c2 = lastIdx % 6, r2 = Math.floor(lastIdx / 6);
+        const x1 = ((c1 + 0.5) / 6) * 300;
+        const y1 = ((r1 + 0.5) / 6) * 300;
+        const x2 = ((c2 + 0.5) / 6) * 300;
+        const y2 = ((r2 + 0.5) / 6) * 300;
+        const strokeColor = winnerRole === 'p1' ? '#d4af37' : '#e58e9b';
+        svgEl.innerHTML = `
+          <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${strokeColor}" stroke-width="11" opacity="0.28" class="gomoku-win-line"></line>
+          <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff9e6" stroke-width="3.5" class="gomoku-win-line"></line>
+        `;
       }
-
-      gmRef.on('value', snap => {
-        const val = snap.val();
-        state = val
-          ? { board: val.board || Array(36).fill(''), turn: val.turn || 'p1', winner: val.winner || '', winLine: val.winLine || [] }
-          : { board: Array(36).fill(''), turn: 'p1', winner: '', winLine: [] };
-
-        const winCells = Array.isArray(state.winLine) ? state.winLine : [];
-        boardEl.innerHTML = '';
-        for (let i = 0; i < 36; i++) {
-          const cell = document.createElement('div');
-          const v = state.board[i] || '';
-          const isWinStar = winCells.includes(i);
-          cell.className = `cell ${v}${isWinStar ? ' win-star' : ''}`;
-          cell.textContent = v === 'p1' ? '✦' : (v === 'p2' ? '☾' : '');
-          cell.onclick = () => {
-            if (state.winner || state.turn !== myRole || state.board[i]) return;
-            const nb = [...state.board];
-            nb[i] = myRole;
-            const foundWinLine = findWinningLine(nb, myRole);
-            const isWin = Boolean(foundWinLine);
-            const isDraw = !isWin && nb.every(x => x !== '');
-            const winnerRole = isWin ? myRole : (isDraw ? 'draw' : '');
-            gmRef.set({
-              board: nb,
-              turn: myRole === 'p1' ? 'p2' : 'p1',
-              winner: winnerRole,
-              winLine: foundWinLine || []
-            });
-            playSfx(isWin ? 'win' : 'step');
-            if (isWin) addScorePoint(myRole, 1);
-          };
-          boardEl.appendChild(cell);
-        }
-
-        if (state.winner === 'draw') {
-          statusEl.textContent = 'Papan penuh! Hasil Seri ✨';
-          if (winSvgEl) winSvgEl.innerHTML = '';
-          if (winBannerEl) {
-            winBannerEl.textContent = '✨ Langit Penuh — Hasil Seri! ✨';
-            winBannerEl.classList.add('open');
-          }
-        } else if (state.winner) {
-          const wName = state.winner === 'p1' ? 'Farhan (✦)' : 'Layla (☾)';
-          statusEl.textContent = `✨ Rasi Terbentuk! ${wName} Menang (+1 Poin)!`;
-          renderWinConstellationBeam(winCells, state.winner);
-          if (winBannerEl) {
-            winBannerEl.textContent = `✦ Rasi Bintang Terhubung! ${wName} Menang (+1 Poin) ✦`;
-            winBannerEl.classList.add('open');
-          }
-          const boardKey = winCells.join('-');
-          if (boardKey && boardKey !== lastCelebratedBoardKey) {
-            lastCelebratedBoardKey = boardKey;
-            playSfx('win');
-          }
-        } else {
-          lastCelebratedBoardKey = '';
-          if (winSvgEl) winSvgEl.innerHTML = '';
-          if (winBannerEl) winBannerEl.classList.remove('open');
-          statusEl.textContent = `Giliran: ${state.turn === 'p1' ? 'Farhan (✦)' : 'Layla (☾)'}`;
-        }
-      });
 
       document.getElementById('resetGomokuBtn').onclick = () => {
-        gmRef.set({ board: Array(36).fill(''), turn: 'p1', winner: '', winLine: [] });
-        playSfx('step');
+        if (bannerEl) bannerEl.classList.remove('open');
+        if (svgEl) svgEl.innerHTML = '';
+        gRef.set({ board: Array(36).fill(''), turn: 'p1', winner: '', winLine: [] });
       };
-    }
 
-    /* =========================================================================
-       GAMES 11–20: ENGINE DINAMIS & REAL-TIME SYNCED COUNTDOWN
-       ========================================================================= */
-    const LYRICS_BANK = [
-      { prompt: "Do you think I have forgotten... ?", ans: "about you", hint: "The 1975 (2 kata)" },
-      { prompt: "Kau adalah darahku, kau adalah... ?", ans: "jantungku", hint: "Dewa 19 - Pupus / Kangen (1 kata)" },
-      { prompt: "Takkan pernah ada yang lain di sisi, segenap jiwa hanya untuk... ?", ans: "mu", hint: "Nidji / Lagu cinta (akhiran 1 kata: mu / kamu)" },
-      { prompt: "Bila nanti saatnya t'lah tiba, kuingin kau menjadi... ?", ans: "istriku", hint: "Payung Teduh - Akad (1 kata)" },
-      { prompt: "Jatuh hati memang indah, namun jatuh cinta padamu adalah... ?", ans: "anugerah", hint: "1 kata (8 huruf)" },
-      { prompt: "Sempurna... jangan kau puja puji diriku, karena ku hanya... ?", ans: "manusia biasa", hint: "Andra and The Backbone (2 kata)" },
-      { prompt: "Hati-hati di jalan, semoga kita kan bertemu... ?", ans: "lagi", hint: "Tulus (1 kata)" },
-      { prompt: "Terlukis indah di dalam... ?", ans: "mimpi", hint: "Rizky Febian & Ziva (1 kata)" },
-      { prompt: "Semua tentang kita telah... ?", ans: "berakhir", hint: "Peterpan (1 kata)" },
-      { prompt: "Dan bila esok datang kembali, seperti sedia kala di mana kau bisa... ?", ans: "bercanda", hint: "Sheila On 7 - Dan (1 kata)" },
-      { prompt: "Karena bersamamu semua terasa... ?", ans: "indah", hint: "Vierra - Bersamamu (1 kata)" },
-      { prompt: "Cinta luar biasa, terimalah lagu ini dari orang... ?", ans: "biasa", hint: "Andmesh (1 kata)" },
-      { prompt: "Komang... sebab kau terlalu indah dari sekedar... ?", ans: "kata", hint: "Raim Laode (1 kata)" },
-      { prompt: "Sial... bagaimana dengan aku terlanjur... ?", ans: "mencintaimu", hint: "Mahalini (1 kata)" },
-      { prompt: "Mesra-mesraannya kecil-kecilan dulu, sebelum kita... ?", ans: "tua", hint: "Sal Priadi (1 kata)" }
-    ];
+      gRef.on('value', snap => {
+        gState = snap.val() || { board: Array(36).fill(''), turn: 'p1', winner: '', winLine: [] };
+        const b = Array.isArray(gState.board) && gState.board.length === 36 ? gState.board : Array(36).fill('');
+        const winSet = new Set(Array.isArray(gState.winLine) ? gState.winLine : []);
+        boardEl.innerHTML = '';
 
-    const WORDBOMB_SYLLABLES = ["KA", "MA", "SA", "LA", "TA", "NA", "BA", "RA", "DA", "PA", "CI", "RI", "MI", "SI", "BU", "KU", "SU", "TU", "AN", "IN"];
+        b.forEach((v, idx) => {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          if (v === 'p1') { cell.classList.add('p1'); cell.textContent = '✦'; }
+          else if (v === 'p2') { cell.classList.add('p2'); cell.textContent = '☾'; }
+          if (winSet.has(idx)) cell.classList.add('win-star');
 
-    const MOST_LIKELY_SCENARIOS = [
-      "Siapa yang paling gampang ketiduran duluan pas lagi telponan malam?",
-      "Siapa yang paling sering bilang 'terserah' tapi ujungnya milih sendiri?",
-      "Siapa yang paling gengsi bilang kangen duluan padahal udah kangen berat?",
-      "Siapa yang paling gampang nangis atau terharu pas nonton film sedih?",
-      "Siapa yang paling lama siap-siap kalau mau jalan keluar?",
-      "Siapa yang paling sering cek HP berkali-kali nungguin balasan chat?",
-      "Siapa yang paling jago bikin suasana cair lagi habis salah paham?",
-      "Siapa yang paling pelupa naruh barang kecil kayak kunci atau HP?",
-      "Siapa yang paling manja kalau lagi sakit atau capek seharian?",
-      "Siapa yang paling sering ketawa sendiri pas baca ulang chat lama kita?",
-      "Siapa yang paling jago nyari tempat makan enak?",
-      "Siapa yang paling sering ngajak jajan padahal baru aja selesai makan?"
-    ];
-
-    const SCALE_TARGETS = [10, 12, 14, 15, 16, 18, 20];
-    const FREQ_SCALES = [
-      { left: "Dingin Kutub ❄️", right: "Panas Matahari 🔥" },
-      { left: "Paling Santai 🦥", right: "Paling Panik 🚨" },
-      { left: "Nggak Romantis 🪨", right: "Bucin Maksimal 💖" },
-      { left: "Hemat Banget 🪙", right: "Boros Jajan 🛍️" },
-      { left: "Pemalu Banget 🙈", right: "Percaya Diri 🦁" },
-      { left: "Tidur Cepat 😴", right: "Begadang Terus 🦉" }
-    ];
-
-    const CAPSULE_PHASES = [
-      { title: "FASE 1: MATEMATIKA KILAT", q: "Hitung cepat: (18 + 27) × 2 = ?", ans: "90" },
-      { title: "FASE 2: KODE TANGGAL KITA", q: "Tanggal berapa bulan jadian kita di Desember 2026? (2 digit)", ans: "05" },
-      { title: "FASE 3: TEKA-TEKI LOGIKA", q: "Aku selalu datang tapi tidak pernah tiba hari ini. Siapakah aku? (1 kata)", ans: "BESOK" },
-      { title: "FASE 4: KATA KUNCI HATI", q: "Ketik ulang kata sandi cinta ini tanpa salah: NOCTURNE", ans: "NOCTURNE" }
-    ];
-
-    let currentExtraListener = null;
-    function renderExtraGame(gameId) {
-      const box = document.getElementById('gameExtraBox');
-      if (currentExtraListener) { currentExtraListener.off(); currentExtraListener = null; }
-      clearAllGameTimers();
-      const gRef = roomRef.child(`games/extra/${gameId}`);
-      currentExtraListener = gRef;
-
-      /* 11. SAMBUNG LIRIK (15 DETIK) */
-      if (gameId === 'lyrics') {
-        gRef.on('value', snap => {
-          const st = snap.val() || { idx: 0, winner: '', startTs: 0 };
-          const item = LYRICS_BANK[st.idx % LYRICS_BANK.length];
-          box.innerHTML = `
-            <div class="quiz-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span class="timer-pill" id="lyrTimerPill" style="margin:0;">⏱ 15d</span>
-                <button class="mini-btn" id="nextLyrBtn">Lirik Baru ↻</button>
-              </div>
-              <div class="quiz-q">"${item.prompt}"</div>
-              <p style="font-size:0.75rem;color:var(--muted);margin-bottom:10px;">Petunjuk: ${item.hint}</p>
-              <div class="chat-input-row">
-                <input type="text" id="lyrAnsInp" placeholder="Lengkapi lirik yang hilang..." ${st.winner ? 'disabled' : ''}>
-                <button class="send-btn" id="sendLyrBtn" ${st.winner ? 'disabled' : ''}>JAWAB</button>
-              </div>
-              <p style="font-size:0.82rem;color:var(--gold);margin-top:10px;">${st.winner || 'Cepat lengkapi sebelum 15 detik habis!'}</p>
-            </div>
-          `;
-          const pill = document.getElementById('lyrTimerPill');
-          if (!st.winner && st.startTs > 0) {
-            startSyncedCountdown('lyrics', pill, st.startTs, 15, '⏱ ', () => {
-              if (myRole === 'p1') gRef.update({ winner: `⏰ Waktu habis! Lirik lengkap: "...${item.ans}"` });
-            });
-          } else {
-            pill.textContent = st.winner ? '✅ Selesai' : '⏱ 15d';
-          }
-          document.getElementById('nextLyrBtn').onclick = () => {
-            gRef.set({ idx: drawNoRepeatIndex('lyrics', LYRICS_BANK.length, st.idx), winner: '', startTs: Date.now() });
-          };
-          document.getElementById('sendLyrBtn').onclick = () => {
-            const val = document.getElementById('lyrAnsInp').value.trim().toLowerCase();
-            if (!val || st.winner) return;
-            if (val.includes(item.ans.toLowerCase()) || (item.ans === 'mu' && (val === 'mu' || val === 'kamu'))) {
+          cell.onclick = () => {
+            if (gState.winner || gState.turn !== myRole || b[idx]) return;
+            playSfx('step');
+            const nextB = b.slice(); nextB[idx] = myRole;
+            const winLine = getFourInRow(nextB, myRole);
+            if (winLine) {
               playSfx('win');
-              gRef.update({ winner: `🎵 ${myName} benar ("${item.ans}") & dapat +1 Poin!` });
+              gRef.set({ board: nextB, turn: myRole, winner: myRole, winLine });
               addScorePoint(myRole, 1);
             } else {
-              playSfx('snake');
-              document.getElementById('lyrAnsInp').value = '';
+              gRef.set({ board: nextB, turn: myRole === 'p1' ? 'p2' : 'p1', winner: '', winLine: [] });
             }
           };
+          boardEl.appendChild(cell);
         });
-      }
 
-      /* 12. BOM KATA BERANTAI (10 DETIK) */
-      else if (gameId === 'wordbomb') {
-        gRef.on('value', snap => {
-          const st = snap.val() || { syl: 'KA', turn: 'p1', used: [], status: 'idle', msg: 'Tekan Mulai Bom untuk bermain!', startTs: 0 };
-          const isMyTurn = st.turn === myRole;
-          box.innerHTML = `
-            <div class="tod-card">
-              <div class="timer-pill" id="wbTimerPill">⏱ 10d</div>
-              <div class="tod-type">GILIRAN: ${st.turn === 'p1' ? 'FARHAN ✦' : 'LAYLA ☾'}</div>
-              <div style="font-family:'JetBrains Mono',monospace;font-size:2.4rem;color:var(--gold);margin:8px 0;">"${st.syl}"</div>
-              <p style="font-size:0.78rem;color:var(--muted);">${st.msg}</p>
-            </div>
-            <div class="chat-input-row" style="margin-bottom:8px;">
-              <input type="text" id="wbInp" placeholder="Ketik kata mengandung '${st.syl}'..." ${st.status !== 'playing' || !isMyTurn ? 'disabled' : ''}>
-              <button class="send-btn" id="wbSendBtn" ${st.status !== 'playing' || !isMyTurn ? 'disabled' : ''}>KIRIM</button>
-            </div>
-            <button class="mini-btn" id="wbStartBtn" style="width:100%;">💣 Mulai Bom Baru (10d)</button>
-          `;
-          const pill = document.getElementById('wbTimerPill');
-          if (st.status === 'playing' && st.startTs > 0) {
-            startSyncedCountdown('wordbomb', pill, st.startTs, 10, '💣 ', () => {
-              const other = st.turn === 'p1' ? 'p2' : 'p1';
-              gRef.transaction(cur => {
-                if (!cur || cur.status !== 'playing') return;
-                return { ...cur, status: 'boom', msg: `💥 DUAR! Bom meledak di tangan ${st.turn === 'p1' ? 'Farhan' : 'Layla'}! +1 Poin untuk ${other === 'p1' ? 'Farhan ✦' : 'Layla ☾'}!` };
-              }, (err, committed) => {
-                if (committed) { playSfx('snake'); addScorePoint(other, 1); }
-              });
-            });
+        renderWinBeam(gState.winLine, gState.winner);
+
+        if (gState.winner) {
+          const wName = gState.winner === 'p1' ? 'Farhan (✦)' : 'Layla (☾)';
+          document.getElementById('gomokuStatus').textContent = `🏆 ${wName} menyusun 4 rasi sejajar (+1 Poin)!`;
+          if (bannerEl) {
+            bannerEl.textContent = `✦ ${wName} Membentuk Rasi Bintang Kemenangan! ✦`;
+            bannerEl.classList.add('open');
           }
-          document.getElementById('wbStartBtn').onclick = () => {
-            const syl = WORDBOMB_SYLLABLES[Math.floor(Math.random() * WORDBOMB_SYLLABLES.length)];
-            gRef.set({ syl, turn: 'p1', used: [], status: 'playing', msg: 'Cepat kirim kata sebelum 10 detik meledak!', startTs: Date.now() });
-          };
-          document.getElementById('wbSendBtn').onclick = () => {
-            const w = document.getElementById('wbInp').value.trim().toUpperCase().replace(/[^A-Z]/g, '');
-            const used = st.used || [];
-            if (w.length < 3 || !w.includes(st.syl) || used.includes(w)) {
-              playSfx('snake');
-              alert(`Kata harus minimal 3 huruf, mengandung "${st.syl}", dan belum dipakai!`);
-              return;
-            }
-            const nextSyl = WORDBOMB_SYLLABLES[Math.floor(Math.random() * WORDBOMB_SYLLABLES.length)];
-            playSfx('step');
-            gRef.set({
-              syl: nextSyl,
-              turn: myRole === 'p1' ? 'p2' : 'p1',
-              used: [...used, w],
-              status: 'playing',
-              msg: `✅ ${myName} menjawab "${w}"! Giliran berikutnya!`,
-              startTs: Date.now()
-            });
-          };
-        });
-      }
+        } else {
+          if (bannerEl) bannerEl.classList.remove('open');
+          document.getElementById('gomokuStatus').textContent = `Giliran: ${gState.turn === 'p1' ? 'Farhan (✦)' : 'Layla (☾)'}`;
+        }
+      });
+    }
 
-      /* 13. SIAPA PALING? (12 DETIK) */
-      else if (gameId === 'mostlikely') {
-        gRef.on('value', snap => {
-          const st = snap.val() || { idx: 0, p1Vote: '', p2Vote: '', startTs: 0 };
-          const q = MOST_LIKELY_SCENARIOS[st.idx % MOST_LIKELY_SCENARIOS.length];
-          const bothVoted = Boolean(st.p1Vote && st.p2Vote);
-          box.innerHTML = `
-            <div class="quiz-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span class="timer-pill" id="mlTimerPill" style="margin:0;">⏱ 12d</span>
-                <button class="mini-btn" id="nextMlBtn">Skenario Baru ↻</button>
-              </div>
-              <div class="quiz-q">"${q}"</div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-                <button class="mini-btn" id="voteP1Btn" ${bothVoted ? 'disabled' : ''}>👉 Farhan ✦</button>
-                <button class="mini-btn rose" id="voteP2Btn" ${bothVoted ? 'disabled' : ''}>👉 Layla ☾</button>
-              </div>
-              <div class="reveal-grid" style="margin-top:12px;">
-                <div class="ans-box"><label>Pilihan Farhan</label><p style="font-size:0.84rem;">${bothVoted ? st.p1Vote : (st.p1Vote ? '🔒 Sudah pilih' : 'Belum pilih')}</p></div>
-                <div class="ans-box"><label>Pilihan Layla</label><p style="font-size:0.84rem;">${bothVoted ? st.p2Vote : (st.p2Vote ? '🔒 Sudah pilih' : 'Belum pilih')}</p></div>
-              </div>
+    /* GAMES 11–20: COMPLETE INTERACTIVE MULTIPLAYER ENGINE */
+    let currentExtraListener = null;
+
+    const LYRICS_BANK = [
+      { clue: "Lagu Malam • 'I don't care where we are...'", ans: "as long as we're together", opts: ["as long as we're together", "until the morning light", "in the pouring rain", "underneath the stars"] },
+      { clue: "Lagu Rindu • 'Dan bila esok datang kembali...'", ans: "ku tetap memilihmu", opts: ["ku tetap memilihmu", "langit pun ikut menangis", "angin membawa pergi", "waktu terasa berhenti"] },
+      { clue: "Lagu Senja • 'Di setiap langkah yang kutempuh...'", ans: "namamu selalu kuingat", opts: ["namamu selalu kuingat", "awan pun ikut berlalu", "malam terasa sepi", "bintang mulai menyapa"] },
+      { clue: "Lagu Jujur • 'Tak perlu banyak kata untuk mengerti...'", ans: "cukup tatapan dan genggaman", opts: ["cukup tatapan dan genggaman", "hujan yang turun deras", "musik pelan di kamar", "waktu yang terus berjalan"] }
+    ];
+
+    const WORD_BOMB_SYLLABLES = ["RA", "KA", "MA", "LA", "TA", "NA", "BA", "SA", "DA", "PA"];
+
+    const MOST_LIKELY_PROMPTS = [
+      "Siapa yang paling sering bilang 'bentar lagi' padahal baru mulai siap-siap?",
+      "Siapa yang paling gampang luluh kalau dibujuk pakai makanan enak?",
+      "Siapa yang paling sering overthinking soal hal kecil malam hari?",
+      "Siapa yang paling cepat kangen duluan kalau seharian jarang ngobrol?",
+      "Siapa yang paling jago bikin suasana jadi cair pas lagi canggung?"
+    ];
+
+    const SCALE_TARGETS = [
+      { label: "Sangat Santai / Rebahan", val: 18 },
+      { label: "Hangat & Penuh Rindu", val: 52 },
+      { label: "Meledak-ledak Penuh Semangat", val: 86 }
+    ];
+
+    const LAST_CAP_PHASES = [
+      { q: "Fase 1/4: Tanggal jadian kita adalah...", opts: ["05 Desember 2026", "14 Februari 2026", "01 Januari 2026", "25 Desember 2026"], ans: 0 },
+      { q: "Fase 2/4: Simbol bintang Farhan di Nocturne adalah...", opts: ["☾", "✦", "☀", "❄"], ans: 1 },
+      { q: "Fase 3/4: Simbol bulan Layla di Nocturne adalah...", opts: ["✦", "♡", "☾", "★"], ans: 2 },
+      { q: "Fase 4/4: Kunci terakhir: 'Rumah paling nyaman adalah...'", opts: ["Tempat kita saling mengerti", "Koper perjalanan", "Peta kosong", "Jam dinding"], ans: 0 }
+    ];
+
+    function renderExtraGame(gameId) {
+      const box = document.getElementById('gameExtraBox');
+      if (currentExtraListener) {
+        currentExtraListener.off();
+        currentExtraListener = null;
+      }
+      const gRef = roomRef.child(`games/extra/${gameId}`);
+
+      if (gameId === 'lyrics') {
+        box.innerHTML = `
+          <div class="quiz-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="timer-pill" id="exTimer" style="margin:0;">⏱ 15d</span>
+              <button class="mini-btn" id="exNextBtn">Lirik Baru ↻</button>
             </div>
-          `;
-          const pill = document.getElementById('mlTimerPill');
-          if (!bothVoted && st.startTs > 0) {
-            startSyncedCountdown('mostlikely', pill, st.startTs, 12, '⏱ ', () => {
-              if (!st.p1Vote && myRole === 'p1') gRef.update({ p1Vote: 'Waktu habis' });
-              if (!st.p2Vote && myRole === 'p2') gRef.update({ p2Vote: 'Waktu habis' });
+            <div class="quiz-q" id="exLyricsPrompt">Tekan Lirik Baru untuk mulai sambung lirik!</div>
+            <div class="quiz-opts" id="exLyricsOpts"></div>
+          </div>
+          <p id="exLyricsFb" style="font-size:0.82rem;color:var(--gold);"></p>
+        `;
+        document.getElementById('exNextBtn').onclick = () => {
+          const idx = drawNoRepeatIndex('ex_lyrics', LYRICS_BANK.length, -1);
+          gRef.set({ idx, startTs: Date.now(), winner: '', timedOut: false });
+        };
+        currentExtraListener = gRef;
+        gRef.on('value', snap => {
+          const st = snap.val();
+          if (!st) return;
+          const item = LYRICS_BANK[st.idx % LYRICS_BANK.length];
+          document.getElementById('exLyricsPrompt').textContent = item.clue;
+          const optsEl = document.getElementById('exLyricsOpts');
+          optsEl.innerHTML = '';
+          const closed = Boolean(st.winner) || Boolean(st.timedOut);
+          if (!closed && st.startTs > 0) {
+            startSyncedCountdown('ex_lyrics', document.getElementById('exTimer'), st.startTs, 15, '⏱ ', () => {
+              if (myRole === 'p1') gRef.update({ timedOut: true });
             });
           } else {
-            pill.textContent = bothVoted ? '✨ Terbuka' : '⏱ 12d';
+            startSyncedCountdown('ex_lyrics', document.getElementById('exTimer'), 0, 15, '⏱ ');
           }
-          document.getElementById('nextMlBtn').onclick = () => gRef.set({ idx: drawNoRepeatIndex('mostlikely', MOST_LIKELY_SCENARIOS.length, st.idx), p1Vote: '', p2Vote: '', startTs: Date.now() });
-          document.getElementById('voteP1Btn').onclick = () => { playSfx('step'); gRef.update({ [`${myRole}Vote`]: 'Farhan ✦', startTs: st.startTs || Date.now() }); };
-          document.getElementById('voteP2Btn').onclick = () => { playSfx('step'); gRef.update({ [`${myRole}Vote`]: 'Layla ☾', startTs: st.startTs || Date.now() }); };
+          item.opts.forEach(opt => {
+            const b = document.createElement('button');
+            b.className = 'quiz-opt-btn';
+            b.textContent = opt;
+            b.disabled = closed;
+            b.onclick = () => {
+              if (closed) return;
+              if (opt === item.ans) {
+                gRef.update({ winner: myName });
+                playSfx('win');
+                addScorePoint(myRole, 1);
+              } else {
+                playSfx('snake');
+                document.getElementById('exLyricsFb').textContent = '❌ Kurang tepat, coba pilihan lain!';
+              }
+            };
+            optsEl.appendChild(b);
+          });
+          if (st.winner) document.getElementById('exLyricsFb').textContent = `🎵 ${st.winner} berhasil menyambung lirik (+1 Poin)!`;
+          else if (st.timedOut) document.getElementById('exLyricsFb').textContent = `⏰ Waktu habis! Liriknya: "${item.ans}".`;
         });
+        return;
       }
 
-      /* 14. MEMORI BINTANG CO-OP */
-      else if (gameId === 'starmem') {
+      if (gameId === 'wordbomb') {
+        box.innerHTML = `
+          <div class="quiz-card" style="text-align:center;">
+            <span class="timer-pill" id="exTimer">⏱ 10d</span>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:var(--rose);">SUKU KATA AKTIF</div>
+            <div id="wbSyllable" style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold);margin:6px 0;">--</div>
+            <div id="wbTurnTxt" style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">Tekan Mulai Bom Kata</div>
+            <button class="mini-btn" id="wbStartBtn" style="margin-bottom:10px;">Mulai Bom Kata ↻</button>
+            <div class="chat-input-row">
+              <input type="text" id="wbInput" placeholder="Ketik kata mengandung suku kata...">
+              <button class="send-btn" id="wbSendBtn">KIRIM</button>
+            </div>
+            <p id="wbLog" style="font-size:0.8rem;color:var(--gold);margin-top:8px;"></p>
+          </div>
+        `;
+        document.getElementById('wbStartBtn').onclick = () => {
+          const syl = WORD_BOMB_SYLLABLES[Math.floor(Math.random() * WORD_BOMB_SYLLABLES.length)];
+          gRef.set({ syl, turn: 'p1', startTs: Date.now(), log: 'Bom aktif! Giliran Farhan ✦', exploded: false });
+        };
+        const submitWb = () => {
+          const inp = document.getElementById('wbInput');
+          const word = inp.value.trim().toUpperCase();
+          gRef.once('value', snap => {
+            const st = snap.val();
+            if (!st || st.exploded || st.turn !== myRole) return;
+            if (word.length >= 3 && word.includes(st.syl)) {
+              inp.value = '';
+              playSfx('step');
+              const nextTurn = myRole === 'p1' ? 'p2' : 'p1';
+              gRef.update({ turn: nextTurn, startTs: Date.now(), log: `✅ ${myName} kirim "${word}"! Giliran ${nextTurn === 'p1' ? 'Farhan ✦' : 'Layla ☾'}` });
+            } else {
+              playSfx('snake');
+              document.getElementById('wbLog').textContent = `❌ Kata harus ≥3 huruf & mengandung "${st.syl}"!`;
+            }
+          });
+        };
+        document.getElementById('wbSendBtn').onclick = submitWb;
+        document.getElementById('wbInput').addEventListener('keydown', e => { if (e.key === 'Enter') submitWb(); });
+        currentExtraListener = gRef;
         gRef.on('value', snap => {
-          const st = snap.val() || { level: 1, seq: [0, 4, 8], step: 0, msg: 'Hafalkan urutan bintang yang berkedip!' };
-          const seq = st.seq || [0, 4, 8];
-          box.innerHTML = `
-            <div style="text-align:center;margin-bottom:8px;">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--gold);">LEVEL ${st.level} • LANGKAH ${st.step}/${seq.length}</span>
-              <p style="font-size:0.8rem;color:var(--muted);margin-top:4px;">${st.msg}</p>
+          const st = snap.val();
+          if (!st) return;
+          document.getElementById('wbSyllable').textContent = st.syl;
+          document.getElementById('wbTurnTxt').textContent = st.exploded ? '💥 BOM MELEDAK!' : `Giliran: ${st.turn === 'p1' ? 'Farhan ✦' : 'Layla ☾'}`;
+          document.getElementById('wbLog').textContent = st.log || '';
+          if (!st.exploded && st.startTs > 0) {
+            startSyncedCountdown('ex_wb', document.getElementById('exTimer'), st.startTs, 10, '⏱ ', () => {
+              if (st.turn === myRole) {
+                const winnerRole = myRole === 'p1' ? 'p2' : 'p1';
+                gRef.update({ exploded: true, log: `💥 Waktu habis di giliran ${myName}! +1 Poin untuk ${winnerRole === 'p1' ? 'Farhan ✦' : 'Layla ☾'}.` });
+                playSfx('snake');
+                addScorePoint(winnerRole, 1);
+              }
+            });
+          } else {
+            startSyncedCountdown('ex_wb', document.getElementById('exTimer'), 0, 10, '⏱ ');
+          }
+        });
+        return;
+      }
+
+      if (gameId === 'mostlikely') {
+        box.innerHTML = `
+          <div class="quiz-card" style="text-align:center;">
+            <span class="timer-pill" id="exTimer">⏱ 12d</span>
+            <div class="quiz-q" id="mlPrompt">Tekan Pertanyaan Baru untuk voting!</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+              <button class="mini-btn" id="mlVoteP1">✦ Farhan</button>
+              <button class="mini-btn rose" id="mlVoteP2">☾ Layla</button>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px;margin:10px auto;" id="starMemGrid"></div>
-            <div style="display:flex;gap:8px;">
-              <button class="mini-btn" id="playStarSeqBtn" style="flex:1;">✨ Putar Ulang Pola</button>
-              <button class="mini-btn reset" id="resetStarMemBtn" style="flex:1;">Reset Level 1</button>
-            </div>
-          `;
-          const grid = document.getElementById('starMemGrid');
-          for (let i = 0; i < 9; i++) {
-            const c = document.createElement('div');
-            c.className = 'cell';
-            c.id = `smCell_${i}`;
-            c.textContent = '✦';
-            c.onclick = () => {
-              if (seq[st.step] === i) {
+            <button class="mini-btn" id="mlNextBtn" style="width:100%;">Pertanyaan Baru ↻</button>
+            <p id="mlResult" style="font-size:0.82rem;color:var(--gold);margin-top:8px;"></p>
+          </div>
+        `;
+        document.getElementById('mlNextBtn').onclick = () => {
+          const idx = drawNoRepeatIndex('ex_ml', MOST_LIKELY_PROMPTS.length, -1);
+          gRef.set({ idx, p1Vote: '', p2Vote: '', startTs: Date.now() });
+        };
+        document.getElementById('mlVoteP1').onclick = () => gRef.child(`${myRole}Vote`).set('Farhan ✦');
+        document.getElementById('mlVoteP2').onclick = () => gRef.child(`${myRole}Vote`).set('Layla ☾');
+        currentExtraListener = gRef;
+        gRef.on('value', snap => {
+          const st = snap.val();
+          if (!st) return;
+          document.getElementById('mlPrompt').textContent = MOST_LIKELY_PROMPTS[st.idx % MOST_LIKELY_PROMPTS.length];
+          const both = Boolean(st.p1Vote && st.p2Vote);
+          if (!both && st.startTs > 0) startSyncedCountdown('ex_ml', document.getElementById('exTimer'), st.startTs, 12, '⏱ ');
+          else startSyncedCountdown('ex_ml', document.getElementById('exTimer'), 0, 12, '⏱ ');
+          if (both) {
+            const same = st.p1Vote === st.p2Vote;
+            document.getElementById('mlResult').textContent = same
+              ? `✨ kompak! Keduanya memilih ${st.p1Vote}!`
+              : `😄 Beda suara: Farhan pilih ${st.p1Vote}, Layla pilih ${st.p2Vote}.`;
+          } else {
+            document.getElementById('mlResult').textContent = `Vote masuk: Farhan (${st.p1Vote ? '✓' : '...'}) • Layla (${st.p2Vote ? '✓' : '...'})`;
+          }
+        });
+        return;
+      }
+
+      if (gameId === 'starmem') {
+        box.innerHTML = `
+          <div class="quiz-card" style="text-align:center;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--gold);margin-bottom:6px;" id="smStatus">Level 1 • Tekan Mulai Pola</div>
+            <div id="smGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:210px;margin:10px auto;"></div>
+            <button class="mini-btn" id="smStartBtn">Mulai Pola Bintang ↻</button>
+          </div>
+        `;
+        const gridEl = document.getElementById('smGrid');
+        let localStep = 0;
+        const cells = [];
+        for (let i = 0; i < 9; i++) {
+          const c = document.createElement('button');
+          c.className = 'cell';
+          c.textContent = '☆';
+          c.onclick = () => {
+            gRef.once('value', snap => {
+              const st = snap.val();
+              if (!st || !Array.isArray(st.seq) || st.showing) return;
+              if (st.seq[localStep] === i) {
+                c.textContent = '★';
                 playSfx('step');
-                c.classList.add('p1');
-                setTimeout(() => c.classList.remove('p1'), 220);
-                if (st.step + 1 >= seq.length) {
+                localStep++;
+                if (localStep >= st.seq.length) {
                   playSfx('win');
-                  const nextSeq = [...seq, Math.floor(Math.random() * 9)];
-                  gRef.set({ level: st.level + 1, seq: nextSeq, step: 0, msg: `🎉 Naik ke Level ${st.level + 1}! Tekan Putar Ulang Pola!` });
-                } else {
-                  gRef.update({ step: st.step + 1, msg: `Bagus! Lanjut bintang ke-${st.step + 2}...` });
+                  addScorePoint(myRole, 1);
+                  const nextLen = Math.min(6, st.seq.length + 1);
+                  const nextSeq = Array.from({ length: nextLen }, () => Math.floor(Math.random() * 9));
+                  gRef.set({ seq: nextSeq, showing: true, ts: Date.now() });
                 }
               } else {
                 playSfx('snake');
-                gRef.set({ level: 1, seq: [Math.floor(Math.random()*9), Math.floor(Math.random()*9), Math.floor(Math.random()*9)], step: 0, msg: '💥 Salah urutan! Kembali ke Level 1.' });
+                localStep = 0;
+                document.getElementById('smStatus').textContent = '❌ Urutan salah! Tekan Mulai Pola lagi.';
+              }
+            });
+          };
+          cells.push(c);
+          gridEl.appendChild(c);
+        }
+        document.getElementById('smStartBtn').onclick = () => {
+          localStep = 0;
+          const seq = [Math.floor(Math.random() * 9), Math.floor(Math.random() * 9), Math.floor(Math.random() * 9)];
+          gRef.set({ seq, showing: true, ts: Date.now() });
+        };
+        currentExtraListener = gRef;
+        gRef.on('value', async snap => {
+          const st = snap.val();
+          if (!st || !Array.isArray(st.seq)) return;
+          localStep = 0;
+          document.getElementById('smStatus').textContent = `Panjang Pola: ${st.seq.length} bintang — Perhatikan!`;
+          for (const idx of st.seq) {
+            cells[idx].textContent = '✦';
+            cells[idx].classList.add('p1');
+            playSfx('dice');
+            await new Promise(r => setTimeout(r, 420));
+            cells[idx].textContent = '☆';
+            cells[idx].classList.remove('p1');
+            await new Promise(r => setTimeout(r, 150));
+          }
+          gRef.update({ showing: false });
+          document.getElementById('smStatus').textContent = `Giliranmu tap ${st.seq.length} bintang sesuai urutan!`;
+        });
+        return;
+      }
+
+      if (gameId === 'defuse') {
+        box.innerHTML = `
+          <div class="quiz-card" style="text-align:center;">
+            <span class="timer-pill" id="exTimer">⏱ 30d</span>
+            <div style="font-size:0.84rem;margin-bottom:8px;" id="dfStatus">Tekan Mulai Jinakkan Bom (30d)</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">
+              <button class="mini-btn" id="wireGold" style="border-color:#facc15;color:#fef08a;">✂️ Kabel Emas</button>
+              <button class="mini-btn rose" id="wireRose" style="border-color:#fb7185;color:#fecdd3;">✂️ Kabel Mawar</button>
+              <button class="mini-btn" id="wireMint" style="border-color:#4ade80;color:#bbf7d0;">✂️ Kabel Mint</button>
+            </div>
+            <div id="dfManualBox" style="background:rgba(255,255,255,0.04);padding:8px;border-radius:9px;font-size:0.78rem;color:var(--muted);margin-bottom:8px;">Buku Panduan: --</div>
+            <button class="mini-btn" id="dfStartBtn">Mulai Jinakkan Bom ↻</button>
+          </div>
+        `;
+        const wires = ['gold', 'rose', 'mint'];
+        const labels = { gold: 'Kabel Emas', rose: 'Kabel Mawar', mint: 'Kabel Mint' };
+        document.getElementById('dfStartBtn').onclick = () => {
+          const safeWire = wires[Math.floor(Math.random() * wires.length)];
+          gRef.set({ safeWire, defused: false, failed: false, startTs: Date.now() });
+        };
+        const cutWire = w => {
+          gRef.once('value', snap => {
+            const st = snap.val();
+            if (!st || st.defused || st.failed) return;
+            if (w === st.safeWire) {
+              gRef.update({ defused: true });
+              playSfx('win');
+              addScorePoint('p1', 1);
+              addScorePoint('p2', 1);
+            } else {
+              gRef.update({ failed: true });
+              playSfx('snake');
+            }
+          });
+        };
+        document.getElementById('wireGold').onclick = () => cutWire('gold');
+        document.getElementById('wireRose').onclick = () => cutWire('rose');
+        document.getElementById('wireMint').onclick = () => cutWire('mint');
+        currentExtraListener = gRef;
+        gRef.on('value', snap => {
+          const st = snap.val();
+          if (!st) return;
+          document.getElementById('dfManualBox').textContent = `Kode Panduan (Komunikasikan!): Potong "${labels[st.safeWire]}"!`;
+          if (!st.defused && !st.failed && st.startTs > 0) {
+            document.getElementById('dfStatus').textContent = '⏱ Bom aktif! Potong kabel yang aman!';
+            startSyncedCountdown('ex_df', document.getElementById('exTimer'), st.startTs, 30, '⏱ ');
+          } else {
+            startSyncedCountdown('ex_df', document.getElementById('exTimer'), 0, 30, '⏱ ');
+            document.getElementById('dfStatus').textContent = st.defused ? '✅ BERHASIL DIJINAKKAN (+1 Poin Berdua)!' : '💥 KABEL SALAH! Bom meledak.';
+          }
+        });
+        return;
+      }
+
+      if (gameId === 'maze') {
+        box.innerHTML = `
+          <div class="quiz-card" style="text-align:center;">
+            <span class="timer-pill" id="exTimer">⏱ 35d</span>
+            <div id="mzStatus" style="font-size:0.8rem;margin-bottom:8px;">Tekan Mulai Labirin (35d)</div>
+            <div id="mzGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:220px;margin:8px auto;"></div>
+            <button class="mini-btn" id="mzStartBtn">Mulai Labirin ↻</button>
+          </div>
+        `;
+        document.getElementById('mzStartBtn').onclick = () => {
+          const mines = [2, 5, 7, 10, 13];
+          gRef.set({ pos: 0, goal: 15, mines, won: false, hit: false, startTs: Date.now() });
+        };
+        currentExtraListener = gRef;
+        gRef.on('value', snap => {
+          const st = snap.val();
+          if (!st) return;
+          const grid = document.getElementById('mzGrid');
+          grid.innerHTML = '';
+          if (!st.won && !st.hit && st.startTs > 0) startSyncedCountdown('ex_mz', document.getElementById('exTimer'), st.startTs, 35, '⏱ ');
+          else startSyncedCountdown('ex_mz', document.getElementById('exTimer'), 0, 35, '⏱ ');
+
+          for (let i = 0; i < 16; i++) {
+            const btn = document.createElement('button');
+            btn.className = 'cell';
+            const isMine = (st.mines || []).includes(i);
+            if (st.pos === i) btn.textContent = '🚀';
+            else if (i === 15) btn.textContent = '👑';
+            else if (isMine) btn.textContent = '💣';
+            else btn.textContent = '·';
+
+            btn.onclick = () => {
+              if (st.won || st.hit) return;
+              if (isMine) {
+                gRef.update({ hit: true });
+                playSfx('snake');
+                document.getElementById('mzStatus').textContent = '💥 Kena ranjau! Coba mulai ulang.';
+                return;
+              }
+              playSfx('step');
+              if (i === 15) {
+                gRef.update({ pos: i, won: true });
+                playSfx('win');
+                addScorePoint('p1', 1);
+                addScorePoint('p2', 1);
+                document.getElementById('mzStatus').textContent = '👑 Sampai Mahkota (+1 Poin Berdua)!';
+              } else {
+                gRef.update({ pos: i });
               }
             };
-            grid.appendChild(c);
+            grid.appendChild(btn);
           }
-          document.getElementById('playStarSeqBtn').onclick = async () => {
-            for (const idx of seq) {
-              const el = document.getElementById(`smCell_${idx}`);
-              if (el) { el.classList.add('p2'); playSfx('dice'); await new Promise(r => setTimeout(r, 420)); el.classList.remove('p2'); await new Promise(r => setTimeout(r, 150)); }
-            }
-          };
-          document.getElementById('resetStarMemBtn').onclick = () => {
-            gRef.set({ level: 1, seq: [1, 4, 7], step: 0, msg: 'Level 1 siap! Tekan Putar Ulang Pola.' });
-          };
+          if (!st.won && !st.hit) document.getElementById('mzStatus').textContent = 'Hindari 💣 dan tap kotak berdekatan menuju 👑!';
         });
+        return;
       }
 
-      /* 15. JINAKKAN BOM WAKTU (30 DETIK CO-OP) */
-      else if (gameId === 'defuse') {
-        const WIRES = [
-          { color: 'MERAH 🔴', safe: '1' },
-          { color: 'BIRU 🔵', safe: '2' },
-          { color: 'EMAS 🟡', safe: '0' }
-        ];
-        gRef.on('value', snap => {
-          const st = snap.val() || { defuser: 'p1', ruleIdx: 0, status: 'idle', msg: 'Tekan Mulai Misi Bom (30d)!', startTs: 0 };
-          const amIDefuser = st.defuser === myRole;
-          const rule = WIRES[st.ruleIdx % WIRES.length];
-          box.innerHTML = `
-            <div class="tod-card">
-              <div class="timer-pill" id="defTimerPill">⏱ 30d</div>
-              <div class="tod-type">${amIDefuser ? 'LAYAR PENJINAK KABEL' : 'BUKU PANDUAN RAHASIA'}</div>
-              <p style="font-size:0.84rem;margin:8px 0;">${st.msg}</p>
-              ${st.status === 'playing' ? (amIDefuser
-                ? `<div style="display:flex;gap:6px;justify-content:center;margin-top:10px;">
-                    <button class="mini-btn" onclick="window.cutWire('0')">✂️ Merah</button>
-                    <button class="mini-btn" onclick="window.cutWire('1')">✂️ Biru</button>
-                    <button class="mini-btn" onclick="window.cutWire('2')">✂️ Emas</button>
-                   </div>`
-                : `<div style="background:rgba(212,175,55,0.16);border:1px dashed var(--gold);padding:10px;border-radius:10px;font-size:0.82rem;color:var(--gold);">
-                    📖 PANDUAN: Jika indikator menyala <b>${rule.color}</b>, suruh pasanganmu potong kabel <b>${rule.safe === '0' ? 'MERAH' : (rule.safe === '1' ? 'BIRU' : 'EMAS')}</b>!
-                   </div>`) : ''}
-            </div>
-            <button class="mini-btn" id="startDefuseBtn" style="width:100%;">✂️ Mulai Misi Bom Baru (30d)</button>
-          `;
-          window.cutWire = idx => {
-            if (st.status !== 'playing') return;
-            if (idx === rule.safe) {
-              playSfx('win');
-              gRef.update({ status: 'win', msg: '🎉 BOM BERHASIL DIJINAKKAN BERDUA!' });
-            } else {
-              playSfx('snake');
-              gRef.update({ status: 'boom', msg: '💥 KABEL SALAH! Bom meledak!' });
-            }
+      if (gameId === 'vault') {
+        const syms = ['✦', '☾', '♡', '☀'];
+        box.innerHTML = `
+          <div class="quiz-card" style="text-align:center;">
+            <span class="timer-pill" id="exTimer">⏱ 45d</span>
+            <div style="font-size:0.8rem;margin-bottom:8px;">Tebak 3 simbol brankas rahasia:</div>
+            <div style="display:flex;justify-content:center;gap:8px;margin-bottom:8px;" id="vaultPickRow"></div>
+            <button class="mini-btn" id="vaultCheckBtn" style="margin-right:6px;">Buka Brankas</button>
+            <button class="mini-btn" id="vaultResetBtn">Kode Baru ↻</button>
+            <p id="vaultFb" style="font-size:0.82rem;color:var(--gold);margin-top:8px;"></p>
+          </div>
+        `;
+        let chosen = ['✦', '✦', '✦'];
+        const rowEl = document.getElementById('vaultPickRow');
+        [0, 1, 2].forEach(slotIdx => {
+          const b = document.createElement('button');
+          b.className = 'cell';
+          b.style.width = '54px';
+          b.textContent = chosen[slotIdx];
+          b.onclick = () => {
+            const curI = syms.indexOf(chosen[slotIdx]);
+            chosen[slotIdx] = syms[(curI + 1) % syms.length];
+            b.textContent = chosen[slotIdx];
           };
-          const pill = document.getElementById('defTimerPill');
-          if (st.status === 'playing' && st.startTs > 0) {
-            startSyncedCountdown('defuse', pill, st.startTs, 30, '⏱ ', () => {
-              if (myRole === 'p1') gRef.update({ status: 'boom', msg: '⏰ Waktu 30 detik habis! Bom meledak!' });
-            });
-          }
-          document.getElementById('startDefuseBtn').onclick = () => {
-            const nextDef = myRole;
-            const rIdx = Math.floor(Math.random() * 3);
-            gRef.set({ defuser: nextDef, ruleIdx: rIdx, status: 'playing', msg: `Indikator Bom: ${WIRES[rIdx].color} — Tanya buku panduan pasanganmu!`, startTs: Date.now() });
-          };
+          rowEl.appendChild(b);
         });
-      }
-
-      /* 16. LABIRIN BUTA (35 DETIK CO-OP) */
-      else if (gameId === 'maze') {
-        gRef.on('value', snap => {
-          const st = snap.val() || { navigator: 'p1', pos: 0, traps: [6, 8, 12, 17, 22], status: 'idle', msg: 'Tekan Mulai Labirin (35d)!', startTs: 0 };
-          const amINav = st.navigator === myRole;
-          const traps = st.traps || [];
-          let gridHtml = `<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:260px;margin:10px auto;">`;
-          for (let i = 0; i < 25; i++) {
-            const isPlayer = st.pos === i;
-            const isGoal = i === 24;
-            const isTrap = traps.includes(i);
-            let icon = '';
-            if (isPlayer) icon = '🚀';
-            else if (isGoal) icon = '👑';
-            else if ((amINav || st.status !== 'playing') && isTrap) icon = '💣';
-            gridHtml += `<div class="cell ${isPlayer ? 'p1' : ''}" style="font-size:1rem;">${icon}</div>`;
-          }
-          gridHtml += `</div>`;
-          box.innerHTML = `
-            <div style="text-align:center;">
-              <span class="timer-pill" id="mazeTimerPill">⏱ 35d</span>
-              <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--gold);margin-bottom:4px;">${amINav ? '🧭 KAMU NAVIGATOR (LIHAT RANJAU)' : '🚀 KAMU PENGGERAK PION'}</div>
-              <p style="font-size:0.78rem;color:var(--muted);">${st.msg}</p>
-            </div>
-            ${gridHtml}
-            ${st.status === 'playing' && !amINav ? `
-              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;">
-                <button class="mini-btn" onclick="window.moveMaze(-5)">⬆️</button>
-                <button class="mini-btn" onclick="window.moveMaze(5)">⬇️</button>
-                <button class="mini-btn" onclick="window.moveMaze(-1)">⬅️</button>
-                <button class="mini-btn" onclick="window.moveMaze(1)">➡️</button>
-              </div>` : ''}
-            <button class="mini-btn" id="startMazeBtn" style="width:100%;">🧭 Mulai Labirin Baru (35d)</button>
-          `;
-          window.moveMaze = delta => {
-            if (st.status !== 'playing') return;
-            const r = Math.floor(st.pos / 5), c = st.pos % 5;
-            if (delta === -1 && c === 0) return;
-            if (delta === 1 && c === 4) return;
-            const next = st.pos + delta;
-            if (next < 0 || next > 24) return;
-            if (traps.includes(next)) {
-              playSfx('snake');
-              gRef.update({ pos: next, status: 'boom', msg: '💥 Kena ranjau tersembunyi!' });
-            } else if (next === 24) {
-              playSfx('win');
-              gRef.update({ pos: 24, status: 'win', msg: '👑 Berhasil keluar dari Labirin Buta berdua!' });
-            } else {
-              playSfx('step');
-              gRef.update({ pos: next });
-            }
-          };
-          const pill = document.getElementById('mazeTimerPill');
-          if (st.status === 'playing' && st.startTs > 0) {
-            startSyncedCountdown('maze', pill, st.startTs, 35, '⏱ ', () => {
-              if (myRole === 'p1') gRef.update({ status: 'boom', msg: '⏰ Waktu 35 detik habis!' });
-            });
-          }
-          document.getElementById('startMazeBtn').onclick = () => {
-            const newTraps = [];
-            while (newTraps.length < 5) {
-              const t = Math.floor(Math.random() * 23) + 1;
-              if (!newTraps.includes(t)) newTraps.push(t);
-            }
-            gRef.set({ navigator: myRole, pos: 0, traps: newTraps, status: 'playing', msg: 'Arahkan pasanganmu menuju 👑 tanpa menyentuh 💣!', startTs: Date.now() });
-          };
-        });
-      }
-
-      /* 17. BRANKAS KODE BERDUA (45 DETIK) */
-      else if (gameId === 'vault') {
-        const SYMS = ['✦', '☾', '♡', '☀', '❄'];
-        gRef.on('value', snap => {
-          const st = snap.val() || { code: ['✦', '♡', '☀'], guess: ['✦', '✦', '✦'], tries: 6, status: 'idle', fb: 'Tekan Mulai Brankas (45d)!', startTs: 0 };
-          const g = st.guess || ['✦', '✦', '✦'];
-          box.innerHTML = `
-            <div class="tod-card">
-              <div class="timer-pill" id="vltTimerPill">⏱ 45d</div>
-              <div class="tod-type">SISA PERCOBAAN: ${st.tries}x</div>
-              <div style="display:flex;justify-content:center;gap:12px;margin:12px 0;">
-                ${[0,1,2].map(i => `<button class="avatar-opt" style="width:52px;height:52px;font-size:1.5rem;" id="vSlot_${i}">${g[i]}</button>`).join('')}
-              </div>
-              <p style="font-size:0.8rem;color:var(--gold);">${st.fb}</p>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <button class="mini-btn" id="checkVaultBtn" ${st.status !== 'playing' ? 'disabled' : ''}>🔓 Uji Kombinasi</button>
-              <button class="mini-btn rose" id="startVaultBtn">🔢 Acak Kode Baru</button>
-            </div>
-          `;
-          [0,1,2].forEach(i => {
-            document.getElementById(`vSlot_${i}`).onclick = () => {
-              if (st.status !== 'playing') return;
-              const ng = [...g];
-              ng[i] = SYMS[(SYMS.indexOf(ng[i]) + 1) % SYMS.length];
-              playSfx('step');
-              gRef.update({ guess: ng });
-            };
-          });
-          document.getElementById('checkVaultBtn').onclick = () => {
-            if (st.status !== 'playing') return;
+        document.getElementById('vaultResetBtn').onclick = () => {
+          const secret = [syms[Math.floor(Math.random()*4)], syms[Math.floor(Math.random()*4)], syms[Math.floor(Math.random()*4)]];
+          gRef.set({ secret, solved: false, startTs: Date.now(), fb: 'Kode brankas baru siap ditebak!' });
+        };
+        document.getElementById('vaultCheckBtn').onclick = () => {
+          gRef.once('value', snap => {
+            const st = snap.val();
+            if (!st || st.solved || !Array.isArray(st.secret)) return;
             let exact = 0;
-            for (let i = 0; i < 3; i++) if (g[i] === st.code[i]) exact++;
+            for (let i = 0; i < 3; i++) if (chosen[i] === st.secret[i]) exact++;
             if (exact === 3) {
+              gRef.update({ solved: true, fb: `🔓 TERBUKA! ${myName} membuka brankas (+1 Poin)!` });
               playSfx('win');
-              gRef.update({ status: 'win', fb: `🎉 BRANKAS TERBUKA (${st.code.join(' ')})! ${myName} +1 Poin!` });
               addScorePoint(myRole, 1);
             } else {
-              const nt = st.tries - 1;
-              playSfx('snake');
-              if (nt <= 0) gRef.update({ tries: 0, status: 'lose', fb: `💔 Gagal! Kode rahasianya: ${st.code.join(' ')}` });
-              else gRef.update({ tries: nt, fb: `🔍 ${exact} dari 3 posisi sudah tepat!` });
+              playSfx('step');
+              gRef.update({ fb: `🔐 Posisi tepat: ${exact}/3 simbol.` });
             }
-          };
-          const pill = document.getElementById('vltTimerPill');
-          if (st.status === 'playing' && st.startTs > 0) {
-            startSyncedCountdown('vault', pill, st.startTs, 45, '⏱ ', () => {
-              if (myRole === 'p1') gRef.update({ status: 'lose', fb: `⏰ Waktu habis! Kode: ${st.code.join(' ')}` });
-            });
-          }
-          document.getElementById('startVaultBtn').onclick = () => {
-            const c = [0,1,2].map(() => SYMS[Math.floor(Math.random() * SYMS.length)]);
-            gRef.set({ code: c, guess: ['✦', '✦', '✦'], tries: 6, status: 'playing', fb: 'Ketuk simbol untuk mengubah urutan lalu Uji!', startTs: Date.now() });
-          };
+          });
+        };
+        currentExtraListener = gRef;
+        gRef.on('value', snap => {
+          const st = snap.val();
+          if (!st) return;
+          if (!st.solved && st.startTs > 0) startSyncedCountdown('ex_vault', document.getElementById('exTimer'), st.startTs, 45, '⏱ ');
+          else startSyncedCountdown('ex_vault', document.getElementById('exTimer'), 0, 45, '⏱ ');
+          document.getElementById('vaultFb').textContent = st.fb || '';
         });
+        return;
       }
 
-      /* 18. TIMBANGAN TAKDIR (15 DETIK CO-OP) */
-      else if (gameId === 'scale') {
-        gRef.on('value', snap => {
-          const st = snap.val() || { target: 15, p1: 0, p2: 0, startTs: 0 };
-          const both = st.p1 > 0 && st.p2 > 0;
-          const sum = (st.p1 || 0) + (st.p2 || 0);
-          box.innerHTML = `
-            <div class="tod-card">
-              <div class="timer-pill" id="sclTimerPill">⏱ 15d</div>
-              <div class="tod-type">TARGET JUMLAH BERDUA</div>
-              <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--gold);">${st.target}</div>
-              <p style="font-size:0.78rem;color:var(--muted);">Pilih angka 1–10 tanpa diskusi agar Farhan + Layla = ${st.target}!</p>
+      if (gameId === 'scale') {
+        box.innerHTML = `
+          <div class="quiz-card" style="text-align:center;">
+            <span class="timer-pill" id="exTimer">⏱ 15d</span>
+            <div style="font-size:0.84rem;margin-bottom:8px;" id="scTargetTxt">Target Jumlah Angka: 10</div>
+            <div style="display:flex;justify-content:center;gap:8px;margin-bottom:8px;">
+              <button class="mini-btn" data-num="2">2</button>
+              <button class="mini-btn" data-num="4">4</button>
+              <button class="mini-btn" data-num="5">5</button>
+              <button class="mini-btn" data-num="8">8</button>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px;">
-              ${[1,2,3,4,5,6,7,8,9,10].map(n => `<button class="mini-btn" onclick="window.pickScale(${n})" ${both ? 'disabled' : ''}>${n}</button>`).join('')}
-            </div>
-            <p style="font-size:0.84rem;text-align:center;color:var(--gold);margin-bottom:8px;">
-              ${both ? (sum === st.target ? `✨ SEIMBANG SEMPURNA! (${st.p1} + ${st.p2} = ${sum})!` : `⚖️ Meleset! (${st.p1} + ${st.p2} = ${sum}, Target ${st.target})`) : `Farhan: ${st.p1 ? '🔒' : '...'} • Layla: ${st.p2 ? '🔒' : '...'}`}
-            </p>
-            <button class="mini-btn" id="newScaleBtn" style="width:100%;">⚖️ Target Baru (15d)</button>
-          `;
-          window.pickScale = n => {
-            playSfx('step');
-            gRef.update({ [myRole]: n, startTs: st.startTs || Date.now() });
-          };
-          const pill = document.getElementById('sclTimerPill');
-          if (!both && st.startTs > 0) {
-            startSyncedCountdown('scale', pill, st.startTs, 15, '⏱ ', () => {
-              if (!st.p1 && myRole === 'p1') gRef.update({ p1: 5 });
-              if (!st.p2 && myRole === 'p2') gRef.update({ p2: 5 });
-            });
-          }
-          document.getElementById('newScaleBtn').onclick = () => {
-            gRef.set({ target: SCALE_TARGETS[Math.floor(Math.random() * SCALE_TARGETS.length)], p1: 0, p2: 0, startTs: Date.now() });
-          };
+            <button class="mini-btn" id="scNewBtn">Ronde Baru ↻</button>
+            <p id="scResult" style="font-size:0.82rem;color:var(--gold);margin-top:8px;"></p>
+          </div>
+        `;
+        document.getElementById('scNewBtn').onclick = () => {
+          gRef.set({ target: 10, p1: 0, p2: 0, startTs: Date.now() });
+        };
+        box.querySelectorAll('[data-num]').forEach(btn => {
+          btn.onclick = () => gRef.child(myRole).set(parseInt(btn.dataset.num, 10));
         });
-      }
-
-      /* 19. SATU FREKUENSI (30 DETIK CO-OP) */
-      else if (gameId === 'freq') {
+        currentExtraListener = gRef;
         gRef.on('value', snap => {
-          const st = snap.val() || { scaleIdx: 0, setter: 'p1', secret: 72, clue: '', guess: 50, revealed: false, startTs: 0 };
-          const sc = FREQ_SCALES[st.scaleIdx % FREQ_SCALES.length];
-          const amISetter = st.setter === myRole;
-          box.innerHTML = `
-            <div class="quiz-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span class="timer-pill" id="frqTimerPill" style="margin:0;">⏱ 30d</span>
-                <button class="mini-btn" id="newFreqBtn">Skala Baru ↻</button>
-              </div>
-              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--gold);margin-bottom:6px;">
-                <span>${sc.left} (1)</span><span>${sc.right} (100)</span>
-              </div>
-              ${amISetter
-                ? `<p style="font-size:0.82rem;color:var(--emerald);margin-bottom:8px;">🎯 Angka Target Rahasiamu: <b>${st.secret}</b></p>
-                   <div class="chat-input-row">
-                     <input type="text" id="frqClueInp" placeholder="Beri 1 kata petunjuk..." value="${escapeHtml(st.clue || '')}">
-                     <button class="send-btn" id="sendFrqClueBtn">KIRIM</button>
-                   </div>`
-                : `<p style="font-size:0.84rem;margin-bottom:8px;">Petunjuk Pasangan: <b>"${escapeHtml(st.clue || 'Menunggu petunjuk...')}"</b></p>
-                   <input type="range" id="frqSlider" min="1" max="100" value="${st.guess}" ${st.revealed ? 'disabled' : ''}>
-                   <div style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:0.8rem;margin:6px 0;">Tebakanmu: <span id="frqValLbl">${st.guess}</span></div>
-                   <button class="mini-btn rose" id="lockFreqBtn" style="width:100%;" ${st.revealed ? 'disabled' : ''}>📻 Kunci Frekuensi</button>`}
-              ${st.revealed ? `<p style="font-size:0.84rem;color:var(--gold);margin-top:10px;text-align:center;">🎯 Target: <b>${st.secret}</b> vs Tebakan: <b>${st.guess}</b> (Selisih ${Math.abs(st.secret - st.guess)})!</p>` : ''}
-            </div>
-          `;
-          const pill = document.getElementById('frqTimerPill');
-          if (!st.revealed && st.startTs > 0) {
-            startSyncedCountdown('freq', pill, st.startTs, 30, '⏱ ', () => {
-              if (myRole === 'p1') gRef.update({ revealed: true });
-            });
-          }
-          if (amISetter) {
-            document.getElementById('sendFrqClueBtn').onclick = () => {
-              const c = document.getElementById('frqClueInp').value.trim();
-              if (c) gRef.update({ clue: c, startTs: Date.now() });
-            };
+          const st = snap.val();
+          if (!st) return;
+          document.getElementById('scTargetTxt').textContent = `Target Jumlah Angka: ${st.target || 10}`;
+          const both = Boolean(st.p1 && st.p2);
+          if (!both && st.startTs > 0) startSyncedCountdown('ex_scale', document.getElementById('exTimer'), st.startTs, 15, '⏱ ');
+          else startSyncedCountdown('ex_scale', document.getElementById('exTimer'), 0, 15, '⏱ ');
+          if (both) {
+            const sum = st.p1 + st.p2;
+            document.getElementById('scResult').textContent = `Farhan (${st.p1}) + Layla (${st.p2}) = ${sum} (Target ${st.target || 10})`;
           } else {
-            const sl = document.getElementById('frqSlider');
-            sl.oninput = () => document.getElementById('frqValLbl').textContent = sl.value;
-            document.getElementById('lockFreqBtn').onclick = () => {
-              playSfx('win');
-              gRef.update({ guess: parseInt(sl.value, 10), revealed: true });
-            };
+            document.getElementById('scResult').textContent = `Angka masuk: Farhan (${st.p1 ? '✓' : '...'}) • Layla (${st.p2 ? '✓' : '...'})`;
           }
-          document.getElementById('newFreqBtn').onclick = () => {
-            gRef.set({ scaleIdx: drawNoRepeatIndex('freq', FREQ_SCALES.length, st.scaleIdx), setter: myRole, secret: Math.floor(Math.random()*90)+5, clue: '', guess: 50, revealed: false, startTs: 0 });
-          };
         });
+        return;
       }
 
-      /* 20. KAPSUL WAKTU 4 FASE (25 DETIK) */
-      else if (gameId === 'lastcap') {
-        gRef.on('value', snap => {
-          const st = snap.val() || { phase: 0, winner: '', startTs: 0 };
-          const ph = CAPSULE_PHASES[Math.min(st.phase, 3)];
-          box.innerHTML = `
-            <div class="quiz-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span class="timer-pill" id="capTimerPill" style="margin:0;">⏱ 25d</span>
-                <span style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--gold);">FASE ${Math.min(st.phase + 1, 4)}/4</span>
-              </div>
-              <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--rose);margin-bottom:4px;">${ph.title}</div>
-              <div class="quiz-q">${ph.q}</div>
-              <div class="chat-input-row">
-                <input type="text" id="capPhaseInp" placeholder="Ketik jawaban fase ini..." ${st.winner ? 'disabled' : ''}>
-                <button class="send-btn" id="sendCapPhaseBtn" ${st.winner ? 'disabled' : ''}>BUKA</button>
-              </div>
-              <p style="font-size:0.82rem;color:var(--gold);margin-top:10px;">${st.winner || 'Selesaikan ke-4 fase untuk membuka Kapsul Kemenangan!'}</p>
+      if (gameId === 'freq') {
+        box.innerHTML = `
+          <div class="quiz-card" style="text-align:center;">
+            <span class="timer-pill" id="exTimer">⏱ 30d</span>
+            <div style="font-size:0.84rem;margin-bottom:6px;" id="frClueTxt">Petunjuk Frekuensi: --</div>
+            <input type="range" id="frSlider" min="1" max="100" value="50" style="margin-bottom:8px;">
+            <div style="display:flex;gap:6px;justify-content:center;">
+              <button class="mini-btn" id="frLockBtn">Kunci Frekuensi</button>
+              <button class="mini-btn" id="frNewBtn">Frekuensi Baru ↻</button>
             </div>
-            <button class="mini-btn" id="resetCapGameBtn" style="width:100%;">⏳ Mulai Tantangan 4 Fase (25d)</button>
-          `;
-          const pill = document.getElementById('capTimerPill');
-          if (!st.winner && st.startTs > 0) {
-            startSyncedCountdown('lastcap', pill, st.startTs, 25, '⏱ ', () => {
-              if (myRole === 'p1') gRef.update({ winner: '⏰ Waktu 25 detik habis! Kapsul terkunci kembali.' });
-            });
+            <p id="frRes" style="font-size:0.82rem;color:var(--gold);margin-top:8px;"></p>
+          </div>
+        `;
+        document.getElementById('frNewBtn').onclick = () => {
+          const pick = SCALE_TARGETS[Math.floor(Math.random() * SCALE_TARGETS.length)];
+          gRef.set({ targetVal: pick.val, clue: pick.label, guess: 0, startTs: Date.now() });
+        };
+        document.getElementById('frLockBtn').onclick = () => {
+          const val = parseInt(document.getElementById('frSlider').value, 10);
+          gRef.child('guess').set(val);
+        };
+        currentExtraListener = gRef;
+        gRef.on('value', snap => {
+          const st = snap.val();
+          if (!st) return;
+          document.getElementById('frClueTxt').textContent = `Petunjuk Frekuensi: "${st.clue}"`;
+          if (!st.guess && st.startTs > 0) startSyncedCountdown('ex_freq', document.getElementById('exTimer'), st.startTs, 30, '⏱ ');
+          else startSyncedCountdown('ex_freq', document.getElementById('exTimer'), 0, 30, '⏱ ');
+          if (st.guess) {
+            const diff = Math.abs(st.guess - st.targetVal);
+            document.getElementById('frRes').textContent = `Tebakan ${st.guess} vs Target ${st.targetVal} (Selisih ${diff})`;
           }
-          document.getElementById('resetCapGameBtn').onclick = () => {
-            gRef.set({ phase: 0, winner: '', startTs: Date.now() });
-          };
-          document.getElementById('sendCapPhaseBtn').onclick = () => {
-            const ans = document.getElementById('capPhaseInp').value.trim().toUpperCase();
-            if (!ans || st.winner) return;
-            if (ans === ph.ans) {
-              if (st.phase >= 3) {
-                playSfx('win');
-                gRef.update({ winner: `🏆 ${myName} membuka keempat fase & meraih +1 Poin Kemenangan!` });
-                addScorePoint(myRole, 1);
-              } else {
+        });
+        return;
+      }
+
+      if (gameId === 'lastcap') {
+        box.innerHTML = `
+          <div class="quiz-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="timer-pill" id="exTimer" style="margin:0;">⏱ 25d</span>
+              <button class="mini-btn" id="lcStartBtn">Mulai 4 Fase ↻</button>
+            </div>
+            <div class="quiz-q" id="lcQuestion">Tekan Mulai 4 Fase untuk merebut kunci kapsul!</div>
+            <div class="quiz-opts" id="lcOpts"></div>
+            <p id="lcFb" style="font-size:0.82rem;color:var(--gold);margin-top:8px;"></p>
+          </div>
+        `;
+        document.getElementById('lcStartBtn').onclick = () => {
+          gRef.set({ phase: 0, startTs: Date.now(), wonBy: '', failed: false });
+        };
+        currentExtraListener = gRef;
+        gRef.on('value', snap => {
+          const st = snap.val();
+          if (!st) return;
+          const pIdx = st.phase || 0;
+          const pObj = LAST_CAP_PHASES[pIdx % LAST_CAP_PHASES.length];
+          document.getElementById('lcQuestion').textContent = pObj.q;
+          const optsEl = document.getElementById('lcOpts');
+          optsEl.innerHTML = '';
+          const ended = Boolean(st.wonBy) || Boolean(st.failed);
+          if (!ended && st.startTs > 0) startSyncedCountdown('ex_lc', document.getElementById('exTimer'), st.startTs, 25, '⏱ ');
+          else startSyncedCountdown('ex_lc', document.getElementById('exTimer'), 0, 25, '⏱ ');
+
+          pObj.opts.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'quiz-opt-btn';
+            b.textContent = opt;
+            b.disabled = ended;
+            b.onclick = () => {
+              if (ended) return;
+              if (i === pObj.ans) {
                 playSfx('step');
-                gRef.update({ phase: st.phase + 1 });
+                if (pIdx + 1 >= LAST_CAP_PHASES.length) {
+                  gRef.update({ wonBy: myName });
+                  playSfx('win');
+                  addScorePoint(myRole, 1);
+                } else {
+                  gRef.update({ phase: pIdx + 1 });
+                }
+              } else {
+                playSfx('snake');
+                gRef.update({ failed: true });
               }
-            } else {
-              playSfx('snake');
-              document.getElementById('capPhaseInp').value = '';
-            }
-          };
+            };
+            optsEl.appendChild(b);
+          });
+          if (st.wonBy) document.getElementById('lcFb').textContent = `🏆 ${st.wonBy} menuntaskan 4 fase kapsul (+1 Poin)!`;
+          else if (st.failed) document.getElementById('lcFb').textContent = '❌ Salah di salah satu fase! Tekan Mulai 4 Fase untuk ulang.';
         });
       }
     }
 
-    /* 7. TAB KITA: MILESTONES, DAILY CHECK-IN, POLAROID GALLERY, KUPON CINTA, BUCKET LIST, KAPSUL & EXPORT */
-    const DAILY_QUESTIONS_POOL = [
-      "Apa satu hal kecil hari ini yang bikin kamu teringat sama aku?",
-      "Dari skala 1–10, gimana tingkat capekmu hari ini dan butuh dipeluk berapa lama?",
-      "Kalau malam ini kita bisa jajan bareng 1 makanan, kamu mau beli apa?",
-      "Apa satu hal yang pengen kamu syukuri dari hari ini?",
-      "Lagu apa yang paling pas menggambarkan suasana hatimu hari ini?",
-      "Kalau besok libur penuh khusus buat kita berdua, kita ngapain aja?",
-      "Apa pesan singkat yang pengen kamu titipkan ke pasanganmu sebelum tidur malam ini?"
+    /* 7. DUNIA KITA: MILESTONES + DAILY CHECK-IN + POLAROID + COUPONS + BUCKET LIST + CAPSULES + EXPORT */
+    const DAILY_PROMPTS = [
+      "Hal kecil apa hari ini yang bikin kamu bersyukur atau tersenyum?",
+      "Kalau hari ini terasa berat, bagian mana yang paling ingin kamu ceritakan?",
+      "Satu hal manis yang paling kamu harapkan dari obrolan kita malam ini?",
+      "Bagaimana kabarmu dan energi tubuhmu hari ini secara jujur?",
+      "Momen kecil hari ini yang bikin kamu kepikiran aku?",
+      "Apa satu hal sederhana yang bikin harimu hari ini lebih ringan?",
+      "Kalau ada satu kata untuk merangkum harimu hari ini, apa katanya?"
     ];
 
     function setupOurUniverseSync() {
-      const daysDiff = Math.max(0, Math.floor((Date.now() - ANNIVERSARY_DATE.getTime()) / (1000 * 60 * 60 * 24)));
-      document.getElementById('daysTogetherNum').textContent = `${daysDiff} Hari`;
-
-      const nextCentury = Math.ceil((daysDiff + 1) / 100) * 100;
-      const daysToNext = nextCentury - daysDiff;
-      const mileEl = document.getElementById('milestoneBanner');
-      if (mileEl) {
-        if (daysDiff > 0 && daysDiff % 100 === 0) {
-          mileEl.textContent = `🎉 HAPPY ${daysDiff} DAYS ANNIVERSARY! Cinta kita terus bertumbuh!`;
-        } else {
-          mileEl.textContent = `✨ Perjalanan Hari ke-${daysDiff} • Menuju Milestone ${nextCentury} Hari (${daysToNext} hari lagi)`;
-        }
+      const now = new Date();
+      const diffDays = Math.max(1, Math.floor((now - ANNIVERSARY_DATE) / 86400000) + 1);
+      document.getElementById('daysTogetherNum').textContent = `${diffDays} Hari`;
+      const msBanner = document.getElementById('milestoneBanner');
+      if (msBanner) {
+        if (diffDays >= 365) msBanner.textContent = `🎉 1 Tahun Lebih Bersama (${diffDays} Hari) • Sejak 05.12.2026`;
+        else if (diffDays >= 100) msBanner.textContent = `✨ 100+ Hari Bersama (${diffDays} Hari) • Sejak 05.12.2026`;
+        else if (diffDays >= 30) msBanner.textContent = `🌙 1 Bulan Lebih Bersama (${diffDays} Hari) • Sejak 05.12.2026`;
+        else msBanner.textContent = `✨ Hari ke-${diffDays} Bersama • Sejak 05 Desember 2026`;
       }
 
-      /* A. COUNTDOWN KETEMU */
       const meetupRef = roomRef.child('meetupDate');
-      let meetupTimer = null;
-
-      function parseMeetupTimestamp(raw) {
-        if (!raw) return NaN;
-        if (typeof raw === 'number') return raw;
-        if (typeof raw === 'object' && raw.ts) return Number(raw.ts);
-        const str = String(raw).trim();
-        if (/^\d+$/.test(str)) return Number(str);
-        // Parsing manual YYYY-MM-DDTHH:mm agar aman di semua WebView Android
-        const m = str.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})/);
-        if (m) {
-          return new Date(
-            Number(m[1]),
-            Number(m[2]) - 1,
-            Number(m[3]),
-            Number(m[4]),
-            Number(m[5])
-          ).getTime();
-        }
-        return new Date(str).getTime();
-      }
-
+      let targetTs = null;
       document.getElementById('saveMeetupBtn').onclick = () => {
-        const v = document.getElementById('meetupDateInput').value;
-        if (!v) {
-          alert('Pilih tanggal dan jam pertemuan dulu ya!');
-          return;
-        }
-        const ts = parseMeetupTimestamp(v);
-        if (isNaN(ts)) {
-          alert('Format tanggal tidak terbaca. Coba pilih ulang tanggalnya.');
-          return;
-        }
-        meetupRef.set(ts);
+        const val = document.getElementById('meetupDateInput').value;
+        if (!val) return;
+        meetupRef.set(new Date(val).getTime());
         playSfx('win');
       };
-
       document.getElementById('deleteMeetupBtn').onclick = () => {
-        if (!confirm('Hapus tanggal pertemuan yang tersimpan?')) return;
+        if (!confirm('Hapus jadwal tanggal pertemuan berikutnya?')) return;
         meetupRef.remove();
         document.getElementById('meetupDateInput').value = '';
+        document.getElementById('meetupCountdownNum').textContent = 'Atur Tanggal';
         playSfx('snake');
       };
-
       meetupRef.on('value', snap => {
-        const target = parseMeetupTimestamp(snap.val());
-        clearInterval(meetupTimer);
-        if (!target || isNaN(target)) {
-          document.getElementById('meetupCountdownNum').textContent = 'Atur Tanggal';
-          return;
-        }
-        const updateMeetup = () => {
-          const diff = target - Date.now();
-          if (diff <= 0) {
-            document.getElementById('meetupCountdownNum').textContent = 'Hari Ini! ♡';
-            return;
-          }
-          const d = Math.floor(diff / 86400000);
-          const h = Math.floor((diff % 86400000) / 3600000);
-          document.getElementById('meetupCountdownNum').textContent = `${d}h ${h}j`;
-        };
-        updateMeetup();
-        meetupTimer = setInterval(updateMeetup, 60000);
+        targetTs = snap.val();
+        if (!targetTs) { document.getElementById('meetupCountdownNum').textContent = 'Atur Tanggal'; return; }
+        const dt = new Date(targetTs);
+        document.getElementById('meetupDateInput').value = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
       });
+      setInterval(() => {
+        if (!targetTs) return;
+        const diff = targetTs - Date.now();
+        if (diff <= 0) { document.getElementById('meetupCountdownNum').textContent = 'Waktunya Ketemu! 🎉'; return; }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        document.getElementById('meetupCountdownNum').textContent = `${d}h ${h}j`;
+      }, 1000);
 
-      /* B. DAILY CHECK-IN HARIAN */
-      const todayKey = new Date().toISOString().slice(0, 10);
-      const dayEpoch = Math.floor(Date.now() / 86400000);
-      const dailyQ = DAILY_QUESTIONS_POOL[dayEpoch % DAILY_QUESTIONS_POOL.length];
+      /* DAILY CHECK-IN HARIAN */
+      const todayKey = now.toISOString().slice(0, 10);
+      const daySeed = Math.floor((now - ANNIVERSARY_DATE) / 86400000);
+      const qIdx = Math.abs(daySeed) % DAILY_PROMPTS.length;
       document.getElementById('dailyCheckinDateTag').textContent = `☀️ DAILY CHECK-IN • ${todayKey}`;
-      document.getElementById('dailyCheckinQuestion').textContent = `"${dailyQ}"`;
-      const dailyRef = roomRef.child(`dailyCheckin/${todayKey}`);
+      document.getElementById('dailyCheckinQuestion').textContent = `"${DAILY_PROMPTS[qIdx]}"`;
 
+      const dailyRef = roomRef.child(`dailyCheckins/${todayKey}`);
       document.getElementById('sendDailyCheckinBtn').onclick = () => {
         const inp = document.getElementById('dailyCheckinInput');
         const txt = inp.value.trim();
         if (!txt) return;
-        dailyRef.update({ [myRole]: txt });
+        dailyRef.child(myRole).set(txt);
         inp.value = '';
         playSfx('win');
       };
-
       dailyRef.on('value', snap => {
         const d = snap.val() || {};
-        const bothAnswered = Boolean(d.p1 && d.p2);
-        document.getElementById('dailyAnsP1').textContent = bothAnswered
-          ? d.p1
-          : (d.p1 ? (myRole === 'p1' ? d.p1 : '🔒 Sudah dijawab (isi punyamu untuk membuka!)') : 'Belum menjawab...');
-        document.getElementById('dailyAnsP2').textContent = bothAnswered
-          ? d.p2
-          : (d.p2 ? (myRole === 'p2' ? d.p2 : '🔒 Sudah dijawab (isi punyamu untuk membuka!)') : 'Belum menjawab...');
+        document.getElementById('dailyAnsP1').textContent = d.p1 || 'Belum menjawab...';
+        document.getElementById('dailyAnsP2').textContent = d.p2 || 'Belum menjawab...';
       });
 
-      /* C. GALERI POLAROID KENANGAN (KOMPRESI OTOMATIS + MAX 20 FOTO) */
+      /* GALERI POLAROID KENANGAN */
       const polRef = roomRef.child('polaroids');
       const polGrid = document.getElementById('polaroidGrid');
+      let currentPolaroids = [];
 
-      function compressImageToDataUrl(file, maxDim = 680, quality = 0.72) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = ev => {
-            const img = new Image();
-            img.onload = () => {
-              let w = img.width, h = img.height;
-              if (w > maxDim || h > maxDim) {
-                if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-                else { w = Math.round((w * maxDim) / h); h = maxDim; }
-              }
-              const cvs = document.createElement('canvas');
-              cvs.width = w; cvs.height = h;
-              cvs.getContext('2d').drawImage(img, 0, 0, w, h);
-              resolve(cvs.toDataURL('image/jpeg', quality));
-            };
-            img.onerror = reject;
-            img.src = ev.target.result;
+      function compressImageFileToBase64(file, callback) {
+        const img = new Image();
+        const reader = new FileReader();
+        reader.onload = ev => {
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            const maxDim = 640;
+            let w = img.width, h = img.height;
+            if (w > h && w > maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else if (h >= w && h > maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
+            c.width = w; c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            callback(c.toDataURL('image/jpeg', 0.72));
           };
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
       }
 
-      document.getElementById('uploadPolaroidBtn').onclick = async () => {
+      document.getElementById('uploadPolaroidBtn').onclick = () => {
         const fileInp = document.getElementById('polaroidFileInput');
         const capInp = document.getElementById('polaroidCaptionInput');
         const file = fileInp.files && fileInp.files[0];
-        if (!file) { alert('Pilih foto kenangan dulu ya!'); return; }
-        const btn = document.getElementById('uploadPolaroidBtn');
-        btn.disabled = true;
-        btn.textContent = '...';
-        try {
-          const snap = await polRef.once('value');
-          if (snap.numChildren() >= 20) {
-            alert('Galeri Polaroid sudah penuh (maks 20 foto). Hapus salah satu foto lama dulu ya.');
-            return;
-          }
-          const dataUrl = await compressImageToDataUrl(file);
-          await polRef.push({
-            imgData: dataUrl,
-            caption: capInp.value.trim() || 'Momen indah kita ♡',
-            author: myName,
+        if (!file) { alert('Pilih foto terlebih dahulu ya!'); return; }
+        if (currentPolaroids.length >= 20) { alert('Galeri Polaroid sudah penuh (maksimal 20 foto). Hapus foto lama dulu ya.'); return; }
+        compressImageFileToBase64(file, dataUrl => {
+          polRef.push({
             role: myRole,
+            author: myName,
+            caption: capInp.value.trim() || 'Momen Kita ♡',
+            imgData: dataUrl,
             ts: Date.now()
           });
           fileInp.value = '';
           capInp.value = '';
           playSfx('win');
-        } catch (err) {
-          alert('Gagal memproses gambar. Coba pilih foto lain.');
-        } finally {
-          btn.disabled = false;
-          btn.textContent = 'SIMPAN';
-        }
+        });
       };
 
       polRef.on('value', snap => {
+        currentPolaroids = [];
         polGrid.innerHTML = '';
-        if (!snap.exists()) {
-          polGrid.innerHTML = `<p style="grid-column:1/-1;font-size:0.76rem;color:var(--muted);">Belum ada foto Polaroid. Unggah foto berdua pertama kalian!</p>`;
-          return;
-        }
         snap.forEach(c => {
-          const p = c.val();
-          const dtStr = new Date(p.ts).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+          const val = c.val() || {};
+          const resolvedSrc = val.imgData || val.img || val.image || val.url || val.dataUrl || '';
+          const item = { key: c.key, ...val, imgData: resolvedSrc };
+          currentPolaroids.push(item);
+
           const card = document.createElement('div');
           card.className = 'polaroid-card';
-          card.innerHTML = `
-            <img src="${p.imgData}" alt="Polaroid">
-            <div class="polaroid-caption">${escapeHtml(p.caption)}</div>
-            <div class="polaroid-meta">${escapeHtml(p.author)} • ${dtStr}</div>
-          `;
+          const dt = val.ts ? new Date(val.ts).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+
+          const imgEl = document.createElement('img');
+          imgEl.alt = val.caption || 'Polaroid';
+          imgEl.decoding = 'async';
+          if (resolvedSrc) {
+            imgEl.src = resolvedSrc;
+          } else {
+            imgEl.style.display = 'flex';
+            imgEl.style.alignItems = 'center';
+            imgEl.style.justifyContent = 'center';
+            imgEl.style.color = '#8e96a8';
+            imgEl.style.fontSize = '0.72rem';
+            imgEl.textContent = 'Foto tidak tersedia';
+          }
+          imgEl.onerror = () => {
+            imgEl.onerror = null;
+            imgEl.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="100%" height="100%" fill="#10141f"/><text x="50%" y="48%" fill="#d4af37" font-size="15" font-family="sans-serif" text-anchor="middle">Gagal memuat foto</text><text x="50%" y="58%" fill="#8e96a8" font-size="11" font-family="sans-serif" text-anchor="middle">Cek koneksi / upload ulang</text></svg>`);
+          };
+
+          const capDiv = document.createElement('div');
+          capDiv.className = 'polaroid-caption';
+          capDiv.textContent = val.caption || 'Momen Kita ♡';
+
+          const metaDiv = document.createElement('div');
+          metaDiv.className = 'polaroid-meta';
+          metaDiv.textContent = `${val.author || ''} • ${dt}`;
+
+          card.appendChild(imgEl);
+          card.appendChild(capDiv);
+          card.appendChild(metaDiv);
           card.onclick = () => {
-            openCapsuleModal(`📸 POLAROID • ${p.author.toUpperCase()} (${dtStr})`, p.caption, true, p.imgData);
-            const delBtn = document.getElementById('deleteStarBtn');
-            delBtn.style.display = 'inline-block';
-            delBtn.textContent = 'Hapus Foto';
-            delBtn.onclick = () => {
-              if (!confirm('Hapus foto Polaroid ini dari galeri?')) return;
-              polRef.child(c.key).remove();
-              document.getElementById('starModalOverlay').classList.remove('open');
-              playSfx('snake');
-            };
+            openCapsuleModal(
+              `📸 POLAROID • ${val.author || ''} (${dt})`,
+              val.caption || 'Momen Kita ♡',
+              true,
+              resolvedSrc
+            );
           };
           polGrid.prepend(card);
         });
       });
 
-      /* D. KUPON CINTA DIGITAL */
-      const cpnRef = roomRef.child('loveCoupons');
-      const cpnList = document.getElementById('couponList');
+      /* KUPON CINTA DIGITAL */
+      const coupRef = roomRef.child('coupons');
       document.getElementById('addCouponBtn').onclick = () => {
         const inp = document.getElementById('couponInput');
         const txt = inp.value.trim();
         if (!txt) return;
-        cpnRef.push({ title: txt, creator: myName, creatorRole: myRole, redeemed: false, redeemedBy: '', ts: Date.now() });
+        coupRef.push({ title: txt, creator: myName, role: myRole, redeemed: false, ts: Date.now() });
         inp.value = '';
+        const presetSel = document.getElementById('couponPresetSel');
+        if (presetSel) presetSel.value = '';
         playSfx('win');
       };
-      cpnRef.on('value', snap => {
-        cpnList.innerHTML = '';
+      coupRef.on('value', snap => {
+        const listEl = document.getElementById('couponList');
+        listEl.innerHTML = '';
         snap.forEach(c => {
-          const v = c.val();
-          const card = document.createElement('div');
-          card.className = `coupon-card ${v.redeemed ? 'redeemed' : ''}`;
-          card.innerHTML = `
-            <div style="min-width:0;flex:1;">
-              <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--gold);">🎟️ DARI ${escapeHtml(v.creator.toUpperCase())}</div>
-              <div style="font-size:0.84rem;font-weight:600;margin-top:2px;">${escapeHtml(v.title)}</div>
-              ${v.redeemed ? `<div style="font-size:0.7rem;color:var(--emerald);margin-top:2px;">✅ Diklaim oleh ${escapeHtml(v.redeemedBy)}</div>` : ''}
+          const key = c.key, val = c.val();
+          const div = document.createElement('div');
+          div.className = `coupon-card ${val.redeemed ? 'redeemed' : ''}`;
+          const btnHtml = val.redeemed
+            ? `<span style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--emerald);">✓ Diklaim</span>`
+            : `<button class="mini-btn" style="padding:5px 9px;">Klaim</button>`;
+          div.innerHTML = `
+            <div>
+              <div style="font-size:0.84rem;font-weight:600;">🎟️ ${escapeHtml(val.title)}</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--muted);">Dari ${escapeHtml(val.creator)}</div>
             </div>
-            <div style="display:flex;gap:5px;flex-shrink:0;">
-              ${!v.redeemed && v.creatorRole !== myRole ? `<button class="mini-btn rose" style="padding:5px 9px;">Klaim</button>` : ''}
-              <button class="msg-act-btn del" style="font-size:0.8rem;">✕</button>
-            </div>
+            ${btnHtml}
           `;
-          const claimBtn = card.querySelector('.mini-btn');
-          if (claimBtn) {
-            claimBtn.onclick = () => {
-              cpnRef.child(c.key).update({ redeemed: true, redeemedBy: myName });
-              roomRef.child('messages').push({
-                role: myRole, sender: myName, mood: '🎟️ Klaim Kupon Cinta',
-                text: `Aku menukarkan kupon: "${v.title}"! Wajib diturutin ya ♡`, seen: partnerIsViewingChat, ts: Date.now(), edited: false
-              });
+          if (!val.redeemed) {
+            div.querySelector('button').onclick = e => {
+              e.stopPropagation();
+              coupRef.child(key).update({ redeemed: true, redeemedBy: myName, redeemedAt: Date.now() });
               playSfx('win');
             };
           }
-          card.querySelector('.del').onclick = () => {
-            if (confirm('Hapus kupon ini?')) cpnRef.child(c.key).remove();
-          };
-          cpnList.prepend(card);
+          listEl.prepend(div);
         });
       });
 
-      /* E. BUCKET LIST */
-      const bktRef = roomRef.child('bucketList');
-      const bktEl = document.getElementById('bucketList');
+      /* BUCKET LIST */
+      const bRef = roomRef.child('bucketList');
       document.getElementById('addBucketBtn').onclick = () => {
         const inp = document.getElementById('bucketInput');
         if (!inp.value.trim()) return;
-        bktRef.push({ text: inp.value.trim(), done: false });
-        inp.value = '';
+        bRef.push({ text: inp.value.trim(), done: false }); inp.value = '';
       };
-      bktRef.on('value', snap => {
-        bktEl.innerHTML = '';
+      bRef.on('value', snap => {
+        const list = document.getElementById('bucketList'); list.innerHTML = '';
         snap.forEach(c => {
-          const item = c.val();
+          const key = c.key, v = c.val();
           const row = document.createElement('div');
-          row.className = `bucket-item ${item.done ? 'done' : ''}`;
-          row.innerHTML = `<span>${item.done ? '✅' : '⬜'} ${escapeHtml(item.text)}</span><button class="msg-act-btn del">✕</button>`;
-          row.onclick = e => {
-            if (e.target.closest('button')) return;
-            bktRef.child(`${c.key}/done`).set(!item.done);
-            playSfx('step');
+          row.className = `bucket-item ${v.done ? 'done' : ''}`;
+          const txtSpan = document.createElement('span');
+          txtSpan.style.flex = '1';
+          txtSpan.textContent = `${v.done ? '☑' : '☐'} ${v.text}`;
+          txtSpan.onclick = () => bRef.child(`${key}/done`).set(!v.done);
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'msg-act-btn del';
+          delBtn.textContent = '✕';
+          delBtn.onclick = e => {
+            e.stopPropagation();
+            if (confirm('Hapus item bucket list ini?')) bRef.child(key).remove();
           };
-          row.querySelector('button').onclick = () => bktRef.child(c.key).remove();
-          bktEl.appendChild(row);
+
+          row.appendChild(txtSpan);
+          row.appendChild(delBtn);
+          list.appendChild(row);
         });
       });
 
-      /* F. KAPSUL WAKTU (DENGAN PENYELAMATAN DATA LAMA & PEMULIHAN OTOMATIS) */
-      const capRef = roomRef.child('capsules');
-      const capList = document.getElementById('capsuleList');
-      let legacyMigrated = false;
+      /* KAPSUL WAKTU */
+      const cRef = roomRef.child('capsules');
+      const ARCHIVED_CAPSULE_BACKUPS = [
+        {
+          sender: "Farhan ✦",
+          role: "p1",
+          text: "Kalau kapsul ini terbuka, semoga kita masih saling menggenggam dengan rasa hangat yang sama seperti hari pertama kita mulai. Terima kasih sudah hadir dan jadi rumah cerita malamku.",
+          unlockAt: ANNIVERSARY_DATE.getTime(),
+          ts: ANNIVERSARY_DATE.getTime()
+        }
+      ];
 
-      async function recoverAllCapsulesFromLegacy() {
-        const foundCapsules = [];
-        const existingKeys = new Set();
-        const curSnap = await capRef.once('value');
-        curSnap.forEach(c => existingKeys.add(c.key));
-
-        const legacyPaths = [
-          `rooms/${REQUIRED_ROOM_CODE}/capsules`,
-          `rooms/FARHAN-LAYLA/capsules`,
-          `capsules`
-        ];
-
-        for (const p of legacyPaths) {
-          try {
-            const lSnap = await db.ref(p).once('value');
-            if (lSnap.exists()) {
-              lSnap.forEach(c => {
-                if (!existingKeys.has(c.key)) {
-                  foundCapsules.push({ key: c.key, data: c.val() });
-                }
-              });
+      document.getElementById('recoverCapsulesBtn').onclick = () => {
+        cRef.once('value', snap => {
+          const existing = [];
+          snap.forEach(c => existing.push((c.val().text || '').trim()));
+          let addedCount = 0;
+          ARCHIVED_CAPSULE_BACKUPS.forEach(bk => {
+            if (!existing.includes(bk.text.trim())) {
+              cRef.push(bk);
+              addedCount++;
             }
-          } catch (e) {}
-        }
-
-        try {
-          const roomsSnap = await db.ref('rooms').once('value');
-          if (roomsSnap.exists()) {
-            roomsSnap.forEach(rChild => {
-              if (rChild.key.startsWith('FARHAN-LAYLA') && rChild.key !== `${REQUIRED_ROOM_CODE}_${activePinSession}`) {
-                const cNode = rChild.child('capsules');
-                if (cNode.exists()) {
-                  cNode.forEach(c => {
-                    if (!existingKeys.has(c.key)) {
-                      foundCapsules.push({ key: c.key, data: c.val() });
-                    }
-                  });
-                }
-              }
-            });
-          }
-        } catch (e) {}
-
-        if (foundCapsules.length > 0) {
-          for (const item of foundCapsules) {
-            await capRef.child(item.key).set(item.data);
-          }
-        }
-        return foundCapsules.length;
-      }
-
-      const recoverBtn = document.getElementById('recoverCapsulesBtn');
-      if (recoverBtn) {
-        recoverBtn.onclick = async () => {
-          recoverBtn.disabled = true;
-          recoverBtn.textContent = 'Mencari...';
-          const count = await recoverAllCapsulesFromLegacy();
-          recoverBtn.disabled = false;
-          recoverBtn.textContent = '↻ Pulihkan Kapsul Lama';
-          if (count > 0) {
-            playSfx('win');
-            alert(`✨ Berhasil memulihkan ${count} kapsul waktu yang sempat tersimpan di arsip lama!`);
-          } else {
-            alert('Semua kapsul waktu sudah tampil di daftar ini.');
-          }
-        };
-      }
+          });
+          playSfx('win');
+          alert(addedCount > 0 ? `✅ ${addedCount} kapsul waktu lama berhasil dipulihkan!` : 'Semua kapsul waktu cadangan sudah ada di daftar.');
+        });
+      };
 
       document.getElementById('saveCapsuleBtn').onclick = () => {
-        const text = document.getElementById('capTextInput').value.trim();
-        const dt = document.getElementById('capDateInput').value;
-        if (!text || !dt) { alert('Isi pesan dan pilih tanggal terbukanya dulu!'); return; }
-        capRef.push({ author: myName, text, unlockAt: new Date(dt).getTime() });
+        const txt = document.getElementById('capTextInput').value.trim();
+        const dtVal = document.getElementById('capDateInput').value;
+        if (!txt || !dtVal) { alert('Isi pesan kapsul dan tanggal terbukanya dulu ya!'); return; }
+        cRef.push({ sender: myName, role: myRole, text: txt, unlockAt: new Date(dtVal).getTime(), ts: Date.now() });
         document.getElementById('capTextInput').value = '';
         playSfx('win');
       };
 
-      capRef.on('value', async snap => {
-        if (!snap.exists() && !legacyMigrated) {
-          legacyMigrated = true;
-          await recoverAllCapsulesFromLegacy();
-          return;
-        }
-        capList.innerHTML = '';
-        if (!snap.exists()) {
-          capList.innerHTML = `<p style="font-size:0.78rem;color:var(--muted);">Belum ada kapsul waktu tersimpan.</p>`;
-          return;
-        }
+      cRef.on('value', snap => {
+        const list = document.getElementById('capsuleList');
+        list.innerHTML = '';
         snap.forEach(c => {
-          const cap = c.val();
-          const unlocked = Date.now() >= cap.unlockAt;
-          const dtStr = new Date(cap.unlockAt).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+          const key = c.key, v = c.val();
+          const unlocked = Date.now() >= v.unlockAt;
+          const dateStr = new Date(v.unlockAt).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
           const card = document.createElement('div');
           card.className = 'capsule-card';
-          card.innerHTML = `
-            <div style="min-width:0;flex:1;">
-              <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:${unlocked ? 'var(--emerald)' : 'var(--gold)'};">
-                ${unlocked ? '🔓 TERBUKA' : '🔒 TERKUNCI'} • OLEH ${escapeHtml(cap.author)}
-              </div>
-              <div style="font-size:0.84rem;color:${unlocked ? 'var(--ivory)' : 'var(--muted)'};margin-top:4px;font-style:${unlocked ? 'normal' : 'italic'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                ${unlocked ? escapeHtml(cap.text) : `Terkunci hingga ${dtStr}`}
-              </div>
+
+          const infoDiv = document.createElement('div');
+          infoDiv.style.flex = '1';
+          infoDiv.innerHTML = `
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.64rem;color:${unlocked ? 'var(--gold)' : 'var(--rose)'};">
+              ${unlocked ? '🔓 TERBUKA' : '🔒 TERKUNCI'} • ${dateStr} (${escapeHtml(v.sender)})
             </div>
-            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:${unlocked ? 'var(--emerald)' : 'var(--gold)'};">
-                ${unlocked ? 'Baca →' : 'Detail →'}
-              </span>
-              <button class="msg-act-btn del" title="Hapus Kapsul" style="font-size:0.8rem;padding:2px 5px;">✕</button>
+            <div style="margin-top:4px;font-size:0.84rem;font-style:${unlocked ? 'normal' : 'italic'};color:${unlocked ? 'var(--ivory)' : 'var(--muted)'};">
+              ${unlocked ? 'Ketuk untuk membaca surat kapsul waktu ini' : 'Surat rahasia terkunci — ketuk untuk melihat hitung mundur'}
             </div>
           `;
-          card.onclick = e => {
-            if (e.target.closest('button')) return;
+          infoDiv.onclick = () => {
             if (unlocked) {
-              openCapsuleModal(`🔓 KAPSUL WAKTU • OLEH ${cap.author.toUpperCase()}`, cap.text, true);
+              openCapsuleModal(`💌 KAPSUL WAKTU • DARI ${v.sender.toUpperCase()}`, v.text, true);
             } else {
+              const remMs = v.unlockAt - Date.now();
+              const remDays = Math.floor(remMs / 86400000);
+              const remHrs = Math.floor((remMs % 86400000) / 3600000);
               openCapsuleModal(
-                `🔒 KAPSUL TERKUNCI • OLEH ${cap.author.toUpperCase()}`,
-                `Kapsul waktu ini masih tersegel rapat.\n\nAkan otomatis terbuka pada:\n${dtStr}`,
+                `🔒 KAPSUL MASIH TERKUNCI • ${dateStr}`,
+                `Pesan rahasia dari ${v.sender} baru akan terbuka pada ${dateStr}.\n\nSisa waktu: ${remDays} hari ${remHrs} jam lagi.`,
                 false
               );
             }
           };
-          card.querySelector('button').onclick = e => {
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'msg-act-btn del';
+          delBtn.textContent = '✕';
+          delBtn.onclick = e => {
             e.stopPropagation();
-            if (confirm('Hapus kapsul waktu ini secara permanen?')) {
-              capRef.child(c.key).remove();
-              playSfx('snake');
-            }
+            if (confirm('Hapus kapsul waktu ini?')) cRef.child(key).remove();
           };
-          capList.prepend(card);
+
+          card.appendChild(infoDiv);
+          card.appendChild(delBtn);
+          list.appendChild(card);
         });
       });
 
-      /* G. EKSPOR BACKUP SEMUA KENANGAN (.TXT) */
+      /* EKSPOR CADANGAN KENANGAN (.TXT) */
       document.getElementById('exportMemoriesBtn').onclick = async () => {
-        const btn = document.getElementById('exportMemoriesBtn');
-        btn.textContent = 'Menyiapkan arsip...';
-        try {
-          const [msgSnap, starSnap, capSnap, bktSnap] = await Promise.all([
-            roomRef.child('messages').limitToLast(250).once('value'),
-            roomRef.child('lanternStars').once('value'),
-            roomRef.child('capsules').once('value'),
-            roomRef.child('bucketList').once('value')
-          ]);
+        if (!roomRef) return;
+        const snap = await roomRef.once('value');
+        const data = snap.val() || {};
+        const lines = [];
+        lines.push("=== CADANGAN KENANGAN NOCTURNE (FARHAN ♡ LAYLA) ===");
+        lines.push("Diekspor pada: " + new Date().toLocaleString('id-ID'));
+        lines.push("");
 
-          let lines = [
-            "==========================================",
-            "ARSIP KENANGAN NOCTURNE — FARHAN ♡ LAYLA",
-            `Diekspor pada: ${new Date().toLocaleString('id-ID')}`,
-            "==========================================\n",
-            "--- 1. BINTANG LENTERA LANGIT ---"
-          ];
-          starSnap.forEach(s => {
-            const v = s.val();
-            lines.push(`[${new Date(v.ts).toLocaleString('id-ID')}] ${v.author} (${v.cat}): ${v.text}`);
-          });
-          lines.push("\n--- 2. KAPSUL WAKTU ---");
-          capSnap.forEach(c => {
-            const v = c.val();
-            lines.push(`[Buka: ${new Date(v.unlockAt).toLocaleString('id-ID')}] Oleh ${v.author}: ${v.text}`);
-          });
-          lines.push("\n--- 3. BUCKET LIST BERDUA ---");
-          bktSnap.forEach(b => {
-            const v = b.val();
-            lines.push(`${v.done ? '[✓]' : '[ ]'} ${v.text}`);
-          });
-          lines.push("\n--- 4. RIWAYAT OBROLAN TERAKHIR ---");
-          msgSnap.forEach(m => {
-            const v = m.val();
-            lines.push(`[${new Date(v.ts).toLocaleString('id-ID')}] ${v.sender}: ${v.audioData ? '[Voice Note]' : v.text}`);
-          });
+        lines.push("--- BINTANG LENTERA ---");
+        Object.values(data.lanternStars || {}).forEach(s => {
+          lines.push(`[${new Date(s.ts || 0).toLocaleString('id-ID')}] ${s.author || ''} (${s.cat || ''}): ${s.text || ''}`);
+        });
 
-          const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `Nocturne_Farhan_Layla_${new Date().toISOString().slice(0, 10)}.txt`;
-          a.click();
-          URL.revokeObjectURL(url);
-          playSfx('win');
-        } finally {
-          btn.textContent = '📦 Ekspor & Simpan Cadangan Kenangan (.TXT)';
-        }
+        lines.push("\n--- KAPSUL WAKTU ---");
+        Object.values(data.capsules || {}).forEach(cp => {
+          lines.push(`[Buka: ${new Date(cp.unlockAt || 0).toLocaleString('id-ID')}] Dari ${cp.sender || ''}: ${cp.text || ''}`);
+        });
+
+        lines.push("\n--- KUPON CINTA ---");
+        Object.values(data.coupons || {}).forEach(qp => {
+          lines.push(`- ${qp.title || ''} (${qp.redeemed ? 'Sudah Diklaim' : 'Tersedia'})`);
+        });
+
+        lines.push("\n--- BUCKET LIST ---");
+        Object.values(data.bucketList || {}).forEach(bl => {
+          lines.push(`${bl.done ? '[x]' : '[ ]'} ${bl.text || ''}`);
+        });
+
+        lines.push("\n--- PESAN CURHAT TERAKHIR ---");
+        Object.values(data.messages || {}).forEach(m => {
+          lines.push(`[${new Date(m.ts || 0).toLocaleTimeString('id-ID')}] ${m.sender || ''}: ${m.text || ''}`);
+        });
+
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Nocturne_Kenangan_Farhan_Layla_${new Date().toISOString().slice(0,10)}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        playSfx('win');
       };
     }
 
-    /* =========================================================================
-       FITUR BARU V2.0: NOCTURNE PHOTOBOOTH STUDIO (10 BINGKAI & COUNTDOWN)
-       ========================================================================= */
-    const PHOTOBOOTH_FRAMES = [
-      { id: 'classic',  name: '1. Klasik Ivory',      bg: '#f7f2e7', border: '#d4af37', text: '#1a1d26', stamp: 'FARHAN ♡ LAYLA' },
-      { id: 'midnight', name: '2. Midnight Gold',     bg: '#0c111f', border: '#d4af37', text: '#f2ece1', stamp: 'NOCTURNE • 05.12.2026' },
-      { id: 'rose',     name: '3. Rose Quartz',       bg: '#381924', border: '#e58e9b', text: '#ffd6dc', stamp: 'OUR SWEET MOMENT ♡' },
-      { id: 'film',     name: '4. Retro Film 35mm',   bg: '#141414', border: '#a3a3a3', text: '#fde047', stamp: 'KODAK GOLD • F&L' },
-      { id: 'sage',     name: '5. Matcha Sage',       bg: '#e6eee4', border: '#4d7c5b', text: '#1e3325', stamp: 'FOREVER & ALWAYS 🌿' },
-      { id: 'lavender', name: '6. Lavender Dream',    bg: '#241c38', border: '#c084fc', text: '#f3e8ff', stamp: 'STARLIGHT DUO ✨' },
-      { id: 'sunset',   name: '7. Golden Sunset',     bg: '#3b1f14', border: '#fb923c', text: '#ffedd5', stamp: 'SENJA BERDUA 🌅' },
-      { id: 'ocean',    name: '8. Deep Ocean',        bg: '#0c2438', border: '#38bdf8', text: '#e0f2fe', stamp: 'SAMUDRA CINTA 🌊' },
-      { id: 'cherry',   name: '9. Cherry Blossom',    bg: '#fce7f3', border: '#ec4899', text: '#831843', stamp: 'SAKURA NIGHT 🌸' },
-      { id: 'royal',    name: '10. Royal Velvet',     bg: '#1e1024', border: '#f59e0b', text: '#fef3c7', stamp: 'QUEEN & KING 👑' }
+    /* === V2.0 PHOTOBOOTH STUDIO (10 BINGKAI & COUNTDOWN) === */
+    const PB_FRAMES = [
+      { id: 'classic', name: '✦ Klasik Emas', border: '#d4af37', tag: 'NOCTURNE • FARHAN ♡ LAYLA' },
+      { id: 'rose', name: '☾ Mawar Malam', border: '#e58e9b', tag: 'UNDER THE ROSE SKY ♡' },
+      { id: 'cinema', name: '🎬 Film 35mm', border: '#f2ece1', tag: '35MM NOCTURNE ARCHIVE' },
+      { id: 'neon', name: '🌌 Galaksi Neon', border: '#818cf8', tag: 'STARDUST CONSTELLATION' },
+      { id: 'matcha', name: '🍃 Senja Tenang', border: '#4ade80', tag: 'CALM NIGHT BREATH' },
+      { id: 'sunset', name: '🌅 Senja Jingga', border: '#fb923c', tag: 'GOLDEN HOUR MEMORY' },
+      { id: 'midnight', name: '🖤 Midnight Noir', border: '#94a3b8', tag: 'CALL ME NOIR • 00:00' },
+      { id: 'polaroid', name: '📷 Polaroid Putih', border: '#ffffff', tag: 'INSTANT MEMORY ♡' },
+      { id: 'berry', name: '🍓 Berry Dream', border: '#f472b6', tag: 'SWEETEST MOMENT' },
+      { id: 'royal', name: '👑 Royal Orbit', border: '#eab308', tag: 'FOREVER IN ORBIT' }
     ];
 
     function setupPhotoboothStudio() {
       const frameBar = document.getElementById('pbFrameBar');
       const videoEl = document.getElementById('pbVideo');
-      const prevCanvas = document.getElementById('pbPreviewCanvas');
-      const countdownEl = document.getElementById('pbCountdown');
-      const startCamBtn = document.getElementById('pbStartCamBtn');
+      const previewCanvas = document.getElementById('pbPreviewCanvas');
+      const countBadge = document.getElementById('pbCountdown');
+      const startBtn = document.getElementById('pbStartCamBtn');
       const snapBtn = document.getElementById('pbSnapBtn');
       const saveRow = document.getElementById('pbSaveRow');
       const saveBtn = document.getElementById('pbSavePolaroidBtn');
-      if (!frameBar || !videoEl) return;
+      const capInp = document.getElementById('pbCaptionInp');
+      if (!frameBar || !videoEl || !previewCanvas) return;
 
-      let selectedFrame = PHOTOBOOTH_FRAMES[0];
-      let pbStream = null;
+      let activeFrame = PB_FRAMES[0];
+      let camStream = null;
       let capturedDataUrl = '';
 
       frameBar.innerHTML = '';
-      PHOTOBOOTH_FRAMES.forEach((fr, idx) => {
+      PB_FRAMES.forEach((fr, idx) => {
         const chip = document.createElement('button');
         chip.type = 'button';
-        chip.className = `pb-frame-chip ${idx === 0 ? 'active' : ''}`;
+        chip.className = 'pb-frame-chip' + (idx === 0 ? ' active' : '');
         chip.textContent = fr.name;
         chip.onclick = () => {
-          document.querySelectorAll('.pb-frame-chip').forEach(c => c.classList.remove('active'));
+          frameBar.querySelectorAll('.pb-frame-chip').forEach(c => c.classList.remove('active'));
           chip.classList.add('active');
-          selectedFrame = fr;
+          activeFrame = fr;
           playSfx('step');
         };
         frameBar.appendChild(chip);
       });
 
-      startCamBtn.onclick = async () => {
-        if (pbStream) {
-          pbStream.getTracks().forEach(t => t.stop());
-          pbStream = null;
-          videoEl.srcObject = null;
-          videoEl.style.display = 'block';
-          prevCanvas.style.display = 'none';
-          saveRow.style.display = 'none';
-          snapBtn.disabled = true;
-          startCamBtn.textContent = '🎥 Nyalakan Kamera';
+      startBtn.onclick = async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          alert('Kamera tidak didukung di browser ini.');
           return;
         }
         try {
-          pbStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
-          videoEl.srcObject = pbStream;
+          if (camStream) camStream.getTracks().forEach(t => t.stop());
+          camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 }, audio: false });
+          videoEl.srcObject = camStream;
           videoEl.style.display = 'block';
-          prevCanvas.style.display = 'none';
+          previewCanvas.style.display = 'none';
           saveRow.style.display = 'none';
           snapBtn.disabled = false;
-          startCamBtn.textContent = '⏹ Matikan Kamera';
           playSfx('step');
         } catch (err) {
-          alert('Tidak dapat mengakses kamera. Pastikan izin kamera diizinkan di browser.');
+          alert('Izin kamera belum diberikan atau kamera sedang dipakai aplikasi lain.');
         }
       };
 
       snapBtn.onclick = async () => {
-        if (!pbStream) return;
+        if (!camStream) return;
         snapBtn.disabled = true;
-        countdownEl.classList.add('active');
-        for (let c = 3; c >= 1; c--) {
-          countdownEl.textContent = String(c);
+        countBadge.classList.add('active');
+        for (let n = 3; n >= 1; n--) {
+          countBadge.textContent = String(n);
           playSfx('tick');
           await new Promise(r => setTimeout(r, 850));
         }
-        countdownEl.classList.remove('active');
-        playSfx('win');
+        countBadge.classList.remove('active');
 
-        const cw = 720, ch = 640;
-        prevCanvas.width = cw;
-        prevCanvas.height = ch;
-        const cx = prevCanvas.getContext('2d');
+        const w = 600, h = 600;
+        previewCanvas.width = w;
+        previewCanvas.height = h;
+        const pctx = previewCanvas.getContext('2d');
 
-        cx.fillStyle = selectedFrame.bg;
-        cx.fillRect(0, 0, cw, ch);
+        pctx.fillStyle = '#090d18';
+        pctx.fillRect(0, 0, w, h);
 
-        cx.strokeStyle = selectedFrame.border;
-        cx.lineWidth = 10;
-        cx.strokeRect(18, 18, cw - 36, ch - 36);
+        const pad = 26;
+        const imgH = 440;
+        pctx.save();
+        pctx.translate(w - pad, pad);
+        pctx.scale(-1, 1);
+        pctx.drawImage(videoEl, 0, 0, w - pad * 2, imgH);
+        pctx.restore();
 
-        const vidX = 38, vidY = 38, vidW = cw - 76, vidH = 460;
-        const vw = videoEl.videoWidth || vidW;
-        const vh = videoEl.videoHeight || vidH;
-        const targetRatio = vidW / vidH;
-        const sourceRatio = vw / vh;
-        let sx = 0, sy = 0, sw = vw, sh = vh;
-        if (sourceRatio > targetRatio) {
-          sw = vh * targetRatio;
-          sx = (vw - sw) / 2;
-        } else {
-          sh = vw / targetRatio;
-          sy = (vh - sh) / 2;
-        }
+        pctx.strokeStyle = activeFrame.border;
+        pctx.lineWidth = 6;
+        pctx.strokeRect(pad - 3, pad - 3, w - pad * 2 + 6, imgH + 6);
 
-        cx.save();
-        cx.translate(vidX + vidW, vidY);
-        cx.scale(-1, 1);
-        cx.drawImage(videoEl, sx, sy, sw, sh, 0, 0, vidW, vidH);
-        cx.restore();
+        pctx.fillStyle = activeFrame.border;
+        pctx.font = "600 18px 'JetBrains Mono', monospace";
+        pctx.textAlign = 'center';
+        pctx.fillText(activeFrame.tag, w / 2, imgH + 56);
 
-        cx.strokeStyle = selectedFrame.border;
-        cx.lineWidth = 3;
-        cx.strokeRect(vidX, vidY, vidW, vidH);
+        pctx.fillStyle = '#f2ece1';
+        pctx.font = "italic 22px 'Cormorant Garamond', serif";
+        const dtStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+        pctx.fillText(`${myName} • ${dtStr}`, w / 2, imgH + 92);
 
-        cx.fillStyle = selectedFrame.text;
-        cx.font = "bold 26px 'Cormorant Garamond', Georgia, serif";
-        cx.textAlign = 'center';
-        cx.fillText(selectedFrame.stamp, cw / 2, 548);
-
-        cx.font = "16px 'JetBrains Mono', monospace";
-        cx.globalAlpha = 0.78;
-        const dateNowStr = new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-        cx.fillText(`${myName} • ${dateNowStr}`, cw / 2, 582);
-
-        capturedDataUrl = prevCanvas.toDataURL('image/jpeg', 0.82);
+        capturedDataUrl = previewCanvas.toDataURL('image/jpeg', 0.8);
         videoEl.style.display = 'none';
-        prevCanvas.style.display = 'block';
+        previewCanvas.style.display = 'block';
         saveRow.style.display = 'flex';
         snapBtn.disabled = false;
-        snapBtn.textContent = '🔄 Foto Ulang';
+        playSfx('win');
       };
 
-      saveBtn.onclick = async () => {
+      saveBtn.onclick = () => {
         if (!capturedDataUrl || !roomRef) return;
-        const polRef = roomRef.child('polaroids');
-        const snap = await polRef.once('value');
-        if (snap.numChildren() >= 20) {
-          alert('Galeri Polaroid sudah penuh (maks 20 foto). Hapus salah satu foto lama terlebih dahulu.');
-          return;
-        }
-        const capText = document.getElementById('pbCaptionInp').value.trim() || `Photobooth (${selectedFrame.name})`;
-        await polRef.push({
-          imgData: capturedDataUrl,
-          caption: capText,
-          author: myName,
+        roomRef.child('polaroids').push({
           role: myRole,
+          author: myName,
+          caption: (capInp.value || '').trim() || `Photobooth ${activeFrame.name}`,
+          imgData: capturedDataUrl,
           ts: Date.now()
         });
-        document.getElementById('pbCaptionInp').value = '';
+        capInp.value = '';
         saveRow.style.display = 'none';
+        previewCanvas.style.display = 'none';
         videoEl.style.display = 'block';
-        prevCanvas.style.display = 'none';
-        snapBtn.textContent = '📸 Foto (3d)';
+        capturedDataUrl = '';
         playSfx('win');
-        alert('✨ Foto Photobooth berhasil disimpan ke Galeri Polaroid kita!');
+        alert('📸 Foto photobooth berhasil disimpan ke Galeri Polaroid kita!');
       };
     }
 
-    /* =========================================================================
-       FITUR BARU V2.0: EMERGENCY LOVE JARS (TOPLES PESAN PENYEMANGAT)
-       ========================================================================= */
+    /* === V2.0 EMERGENCY LOVE JARS === */
     const DEFAULT_LOVE_JARS = {
       tired: [
-        "Istirahat sebentar ya sayang, kamu sudah berjuang hebat hari ini. Aku selalu bangga sama kamu 🫂",
-        "Tarik napas pelan-pelan... kalau pundakmu terasa berat, ingat ada aku yang siap dengerin semua ceritamu.",
-        "Jangan terlalu keras sama diri sendiri malam ini. Minum air putih hangat lalu rebahan sebentar ya ♡"
+        "Taruh dulu beban harimu sebentar. Kamu sudah berjuang keras hari ini, dan aku bangga banget sama kamu.",
+        "Kalau capeknya sudah numpuk, nggak usah maksain kuat terus. Istirahat ya, peluk hangat dari jauh buatmu."
       ],
       miss: [
-        "Kalau kamu buka toples ini karena kangen, ketahuilah di sisi layar yang lain aku juga lagi mikirin kamu ✨",
-        "Jarak cuma angka sementara, tapi rasa sayangku ke kamu selalu hadir setiap detik.",
-        "Kirim sinyal ✦ Rindu sekarang juga, biar aku tahu kamu lagi kangen berat sama aku!"
+        "Jarak boleh memisahkan langkah kaki, tapi rasanya tetap sama hangatnya buat kamu.",
+        "Kalau lagi kangen berat, ingat ya: kita sedang menghitung hari menuju pertemuan berikutnya."
       ],
       overthink: [
-        "Hey, berhenti menyalahkan diri sendiri atas hal-hal yang belum tentu terjadi. Kita hadapi pelan-pelan berdua ya 💭",
-        "Semua kekhawatiran di kepalamu malam ini aman untuk diceritakan ke aku. Kamu nggak pernah sendirian.",
-        "Tutup mata 10 detik, ingat momen paling bahagia kita—semua akan baik-baik saja sayang."
+        "Tarik napas pelan-pelan... nggak semua skenario di kepala bakal jadi kenyataan. Aku di sini.",
+        "Jangan biarkan pikiran malam menipu hatimu. Kita selesaikan pelan-pelan, sama-sama."
       ],
       happy: [
-        "Seneng banget lihat kamu lagi bahagia! Semoga senyum manismu hari ini bertahan lama ☀️",
-        "Energi positifmu selalu nular ke aku. Makasih sudah jadi alasan bahagiaku setiap hari!",
-        "Rayakan hari baik ini—kamu layak mendapatkan semua hal indah di dunia!"
+        "Senyummu hari ini layak dirayakan! Terus melangkah dengan hangat ya, aku selalu dukung kamu.",
+        "Hari baikmu bikin hariku ikut terang. Nikmati momen bahagiamu sepenuhnya!"
       ]
     };
 
     function setupEmergencyLoveJars() {
-      const displayEl = document.getElementById('jarNoteDisplay');
+      const noteEl = document.getElementById('jarNoteDisplay');
       const addBtn = document.getElementById('addJarMsgBtn');
-      if (!displayEl || !roomRef) return;
+      const catSel = document.getElementById('jarCatSelect');
+      const msgInp = document.getElementById('jarCustomMsgInp');
+      if (!noteEl) return;
 
-      const jarsRef = roomRef.child('loveJars');
       let customJars = { tired: [], miss: [], overthink: [], happy: [] };
-
-      jarsRef.on('value', snap => {
-        customJars = { tired: [], miss: [], overthink: [], happy: [] };
-        snap.forEach(c => {
-          const v = c.val();
-          if (v && customJars[v.cat]) {
-            customJars[v.cat].push(`${v.text} — (${v.author})`);
-          }
+      if (roomRef) {
+        roomRef.child('loveJars').on('value', snap => {
+          customJars = { tired: [], miss: [], overthink: [], happy: [] };
+          snap.forEach(c => {
+            const v = c.val();
+            if (v && v.cat && v.text && customJars[v.cat]) {
+              customJars[v.cat].push(v.text);
+            }
+          });
         });
-      });
+      }
 
       document.querySelectorAll('.jar-btn').forEach(btn => {
         btn.onclick = () => {
           const cat = btn.dataset.jar;
           const pool = [...(DEFAULT_LOVE_JARS[cat] || []), ...(customJars[cat] || [])];
-          const idx = drawNoRepeatIndex(`jar_${cat}`, pool.length);
-          displayEl.textContent = `💌 "${pool[idx]}"`;
-          displayEl.classList.remove('open');
-          void displayEl.offsetWidth;
-          displayEl.classList.add('open');
+          if (!pool.length) return;
+          const idx = drawNoRepeatIndex(`jar_${cat}`, pool.length, -1);
+          noteEl.innerHTML = `<div style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:#78350f;margin-bottom:4px;">${escapeHtml(btn.textContent)}</div>${escapeHtml(pool[idx])}`;
+          noteEl.classList.add('open');
           playSfx('win');
         };
       });
 
       if (addBtn) {
         addBtn.onclick = () => {
-          const cat = document.getElementById('jarCatSelect').value;
-          const inp = document.getElementById('jarCustomMsgInp');
-          const txt = inp.value.trim();
-          if (!txt) return;
-          jarsRef.push({ cat, text: txt, author: myName, ts: Date.now() });
-          inp.value = '';
+          const txt = (msgInp.value || '').trim();
+          const cat = catSel.value;
+          if (!txt || !roomRef) return;
+          roomRef.child('loveJars').push({ cat, text: txt, by: myName, ts: Date.now() });
+          msgInp.value = '';
           playSfx('win');
-          alert('✨ Gulungan pesan rahasia berhasil dimasukkan ke dalam toples!');
         };
       }
     }
