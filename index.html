@@ -4513,6 +4513,8 @@
       document.getElementById('colorRoseBtn').onclick = () => { penColor = '#e58e9b'; };
       document.getElementById('clearCanvasBtn').onclick = () => {
         pendingStrokePoints = [];
+        if (strokeFlushTimer) { clearTimeout(strokeFlushTimer); strokeFlushTimer = null; }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
         drawRef.child('strokes').remove();
       };
 
@@ -4552,20 +4554,30 @@
         return { x: ((t.clientX - rect.left) / rect.width) * canvas.width, y: ((t.clientY - rect.top) / rect.height) * canvas.height };
       }
 
-      canvas.addEventListener('pointerdown', e => {
+      const onDrawPointerDown = e => {
         if (dState.solved) return;
         drawing = true;
         const p = getPos(e);
         lastX = p.x; lastY = p.y;
+        ctx.strokeStyle = penColor || '#d4af37';
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
         pendingStrokePoints = [{ x1: p.x, y1: p.y, x2: p.x, y2: p.y, color: penColor, breakLine: true }];
         flushStrokeBatch();
-      });
+      };
 
-      canvas.addEventListener('pointermove', e => {
+      const onDrawPointerMove = e => {
         if (!drawing || dState.solved) return;
         const p = getPos(e);
         const dist = Math.hypot(p.x - lastX, p.y - lastY);
         playDrawStrokeSfx(dist / 6);
+        ctx.strokeStyle = penColor || '#d4af37';
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
         pendingStrokePoints.push({ x1: lastX, y1: lastY, x2: p.x, y2: p.y, color: penColor, breakLine: false });
         lastX = p.x; lastY = p.y;
         if (pendingStrokePoints.length >= 4) {
@@ -4576,9 +4588,9 @@
             flushStrokeBatch();
           }, 45);
         }
-      });
+      };
 
-      window.addEventListener('pointerup', () => {
+      const onDrawPointerUp = () => {
         if (!drawing) return;
         drawing = false;
         if (strokeFlushTimer) {
@@ -4586,7 +4598,17 @@
           strokeFlushTimer = null;
         }
         flushStrokeBatch();
-      });
+      };
+
+      if (window.__nocturneDrawHandlers) {
+        canvas.removeEventListener('pointerdown', window.__nocturneDrawHandlers.down);
+        canvas.removeEventListener('pointermove', window.__nocturneDrawHandlers.move);
+        window.removeEventListener('pointerup', window.__nocturneDrawHandlers.up);
+      }
+      window.__nocturneDrawHandlers = { down: onDrawPointerDown, move: onDrawPointerMove, up: onDrawPointerUp };
+      canvas.addEventListener('pointerdown', onDrawPointerDown);
+      canvas.addEventListener('pointermove', onDrawPointerMove);
+      window.addEventListener('pointerup', onDrawPointerUp);
 
       function renderStrokes(strokesObj) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -4664,7 +4686,7 @@
           const rem = Math.max(0, 5 - nextWrong);
           if (nextWrong >= 5) {
             const drawerRole = dState.drawer || (myRole === 'p1' ? 'p2' : 'p1');
-            drawRef.update({ wrongCount: nextWrong, solved: true, statusText: `❌ 5x salah! Jawabannya "${dState.word}" (+1 Poin untuk penggambarr).` });
+            drawRef.update({ wrongCount: nextWrong, solved: true, statusText: `❌ 5x salah! Jawabannya "${dState.word}" (+1 Poin untuk penggambar).` });
             addScorePoint(drawerRole, 1);
           } else {
             drawRef.update({ wrongCount: nextWrong, statusText: `❌ "${g}" belum tepat! Sisa kesempatan: ${rem}x.` });
