@@ -1392,6 +1392,85 @@
       display: none;
     }
     .nav-item.has-unread .nav-badge { display: block; }
+    /* === 3D POINT-CLOUD BOUQUET MODAL (APRESIASI RAPOT LAYLA) === */
+#bouquetOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: radial-gradient(circle at 50% 42%, #1d1428 0%, #06080e 78%);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+#bouquetOverlay.open {
+  display: flex;
+  animation: fadeUp 0.4s ease;
+}
+#bouquetCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+#bouquetCanvas:active {
+  cursor: grabbing;
+}
+.bouquet-topbar {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+  pointer-events: none;
+}
+.bouquet-topbar button {
+  pointer-events: auto;
+}
+.bouquet-caption {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+  width: min(440px, 92%);
+  background: linear-gradient(160deg, rgba(13, 17, 27, 0.84), rgba(22, 16, 32, 0.78));
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 16px;
+  padding: 14px 16px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65);
+}
+.bouquet-caption h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: var(--ivory);
+  text-shadow: 0 0 18px rgba(229, 142, 155, 0.55);
+  margin-bottom: 6px;
+}
+.bouquet-caption .literary-note {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: #f6ede2;
+  margin-bottom: 6px;
+}
+.bouquet-caption .hint-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  opacity: 0.88;
+}
+
   </style>
 </head>
 <body>
@@ -1409,6 +1488,7 @@
       <button class="pill-btn" id="openWhatsNewBtn" title="Info Pembaruan v2.0 & Tutorial">✨ v2.0</button>
       <button class="pill-btn" id="installPwaBtn" style="display:none;border-color:var(--emerald);color:#bbf7d0;">📲 Install</button>
       <button class="pill-btn" id="toggleSkyBtn" style="display:none;">🌌 Langit</button>
+      <button class="pill-btn" id="openBouquetBtn" style="display:none;border-color:var(--rose-soft);color:#ffd6dc;">🌸 Buket</button>
       <button class="pill-btn" id="toggleAudioBtn">♫ Musik</button>
       <button class="pill-btn rindu-btn" id="sendRinduBtn" style="display:none;">✦ Rindu</button>
       <button class="pill-btn" id="logoutBtn" style="display:none;align-items:center;gap:5px;border-color:rgba(244,63,94,0.35);color:var(--rose);" title="Keluar dari Ruang"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg><span>Keluar</span></button>
@@ -2068,6 +2148,20 @@
     <button class="nav-item" data-target="panelGames">🎮 20 Games<span class="nav-badge"></span></button>
     <button class="nav-item" data-target="panelCapsules">✨ Kita<span class="nav-badge"></span></button>
   </nav>
+  <!-- MODAL 3D POINT-CLOUD BOUQUET -->
+<div id="bouquetOverlay">
+  <div class="bouquet-topbar">
+    <span class="step-tag" style="margin:0;">🌸 APRESIASI UNTUK LAYLA</span>
+    <button type="button" class="pill-btn" id="closeBouquetBtn" style="border-color:var(--rose-soft);color:#ffd6dc;">✕ Tutup</button>
+  </div>
+  <canvas id="bouquetCanvas"></canvas>
+  <div class="bouquet-caption">
+    <h3>Untuk Layla, Penjaga Cahaya Kecil ☾</h3>
+    <p class="literary-note">Satu musim telah purna di ujung tintamu—menitipkan makna di setiap lembar yang kini kau bagikan. Bila lelah tak sempat kau suarakan, biarkan buket ini menjadi tanda: bahwa hatimu yang luas itu juga layak dirayakan dan dipeluk tenang.</p>
+    <div class="hint-mono">✦ GESER LAYAR UNTUK MEMUTAR BUKET 3D ✦</div>
+  </div>
+</div>
+
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
@@ -2783,6 +2877,7 @@
       document.getElementById('bottomNav').classList.add('visible');
       document.getElementById('toggleSkyBtn').style.display = 'inline-block';
       document.getElementById('sendRinduBtn').style.display = 'inline-block';
+      document.getElementById('openBouquetBtn').style.display = 'inline-block';
       document.getElementById('logoutBtn').style.display = 'inline-block';
     }
 
@@ -6299,6 +6394,265 @@ const unlocked = hasValidDate ? nowMs >= unlockMs : false;
         };
       }
     }
+    /* === 3D POINT-CLOUD BOUQUET + SOUND EFFECTS (APRESIASI RAPOT LAYLA) === */
+(function initBouquet3D() {
+  const overlay = document.getElementById('bouquetOverlay');
+  const openBtn = document.getElementById('openBouquetBtn');
+  const closeBtn = document.getElementById('closeBouquetBtn');
+  const canvas = document.getElementById('bouquetCanvas');
+  if (!overlay || !canvas || !openBtn || !closeBtn) return;
+  const ctx = canvas.getContext('2d');
+
+  let rafId = null;
+  let rotY = 0;
+  let rotX = 0.28;
+  let isDragging = false;
+  let lastX = 0, lastY = 0;
+  let points = [];
+  let butterflies = [];
+  let lastSwishAt = 0;
+
+  // Sound Effect Khusus: Arpeggio Lonceng Hangat saat Buket Mekar
+  function playBouquetBloomSfx() {
+    try {
+      initAudio(true);
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      // Nada mayor-7 hangat (C5 - E5 - G5 - B5 - D6 - E6)
+      const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.51];
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+        const t = now + i * 0.11;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.11, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.85);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.88);
+      });
+    } catch (_) {}
+  }
+
+  // Sound Effect Lembut: Desir Kelopak saat Buket Diputar
+  function playPetalSwishSfx() {
+    const nowMs = performance.now();
+    if (nowMs - lastSwishAt < 180) return;
+    lastSwishAt = nowMs;
+    try {
+      initAudio(true);
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const dur = 0.07;
+      const bufSize = Math.floor(audioCtx.sampleRate * dur);
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufSize) * Math.PI);
+      }
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const flt = audioCtx.createBiquadFilter();
+      flt.type = 'bandpass';
+      flt.frequency.value = 1850;
+      flt.Q.value = 1.6;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.025, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(flt).connect(g).connect(audioCtx.destination);
+      src.start(now);
+      src.stop(now + dur + 0.01);
+    } catch (_) {}
+  }
+
+  function addPoint(x, y, z, color, size = 1.6) {
+    points.push({ x, y, z, color, size });
+  }
+
+  function buildPaper() {
+    for (let i = 0; i < 650; i++) {
+      const t = Math.random();
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 0.14 + t * 0.92 + Math.sin(angle * 5) * 0.06 * t;
+      const y = -1.35 + t * 1.45;
+      const x = Math.cos(angle) * radius;
+      const z = Math.sin(angle) * radius;
+      const shade = Math.sin(angle * 2) > 0 ? '#2a2233' : '#d4af37';
+      addPoint(x, y, z, Math.random() < 0.18 ? shade : (t > 0.85 ? '#f2ece1' : '#3d2f45'), 1.5);
+    }
+    for (let i = 0; i < 120; i++) {
+      const angle = (i / 120) * Math.PI * 2;
+      const r = 0.42;
+      addPoint(Math.cos(angle) * r, -0.68 + Math.sin(angle * 2) * 0.04, Math.sin(angle) * r, '#d4af37', 2.0);
+    }
+  }
+
+  function buildRose(cx, cy, cz, scale, c1, c2) {
+    for (let i = 0; i < 240; i++) {
+      const u = i / 240;
+      const theta = u * Math.PI * 10;
+      const r = scale * Math.sqrt(u) * (0.75 + 0.25 * Math.sin(theta * 3));
+      const y = cy + scale * (0.4 - u * 0.55) + Math.sin(theta * 5) * 0.04 * scale;
+      addPoint(cx + Math.cos(theta) * r, y, cz + Math.sin(theta) * r, u < 0.4 ? c1 : c2, 1.9);
+    }
+  }
+
+  function buildLily(cx, cy, cz, scale) {
+    for (let p = 0; p < 6; p++) {
+      const baseAngle = (p / 6) * Math.PI * 2;
+      for (let i = 0; i < 55; i++) {
+        const t = i / 55;
+        const spread = (Math.random() - 0.5) * 0.22 * (1 - t * 0.5);
+        const r = t * scale;
+        const lift = Math.sin(t * Math.PI) * 0.35 * scale - t * t * 0.2 * scale;
+        const ang = baseAngle + spread;
+        const color = t < 0.3 ? '#fff0f3' : (t < 0.7 ? '#ff8fab' : '#fb6f92');
+        addPoint(cx + Math.cos(ang) * r, cy + lift, cz + Math.sin(ang) * r, color, 1.7);
+      }
+    }
+    for (let s = 0; s < 24; s++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = Math.random() * 0.14 * scale;
+      addPoint(cx + Math.cos(a) * r, cy + 0.18 * scale + Math.random() * 0.12, cz + Math.sin(a) * r, '#ffd166', 1.8);
+    }
+  }
+
+  function buildBlueCluster(cx, cy, cz, count) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      const r = Math.random() * 0.28;
+      const x = cx + r * Math.sin(phi) * Math.cos(a);
+      const y = cy + r * Math.cos(phi);
+      const z = cz + r * Math.sin(phi) * Math.sin(a);
+      addPoint(x, y, z, Math.random() < 0.5 ? '#72efdd' : '#5390d9', 1.7);
+    }
+  }
+
+  function buildFoliage() {
+    for (let i = 0; i < 260; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 0.2 + Math.random() * 0.8;
+      const y = 0.05 + Math.random() * 0.45;
+      addPoint(Math.cos(a) * r, y, Math.sin(a) * r, Math.random() < 0.5 ? '#2d6a4f' : '#52b788', 1.5);
+    }
+  }
+
+  function buildBouquet() {
+    points = [];
+    buildPaper();
+    buildFoliage();
+    buildLily(0, 0.72, 0.05, 0.62);
+    buildRose(-0.48, 0.48, 0.25, 0.36, '#ff4d6d', '#c9184a');
+    buildRose(0.46, 0.52, -0.22, 0.34, '#ff758f', '#e58e9b');
+    buildRose(0.18, 0.55, 0.48, 0.32, '#ff8fa3', '#ffb3c1');
+    buildRose(-0.22, 0.50, -0.45, 0.33, '#ff4d6d', '#ff8fab');
+    buildBlueCluster(-0.55, 0.62, -0.2, 70);
+    buildBlueCluster(0.55, 0.42, 0.35, 70);
+    buildBlueCluster(0.05, 0.35, -0.58, 60);
+
+    butterflies = Array.from({ length: 4 }, (_, idx) => ({
+      angle: (idx / 4) * Math.PI * 2,
+      radius: 1.05 + Math.random() * 0.45,
+      height: 0.45 + Math.random() * 0.65,
+      speed: 0.012 + Math.random() * 0.008,
+      flapOffset: Math.random() * Math.PI * 2,
+      color: idx % 2 === 0 ? '#ffd6dc' : '#90e0ef'
+    }));
+  }
+
+  function resize() {
+    canvas.width = window.innerWidth * window.devicePixelRatio;
+    canvas.height = window.innerHeight * window.devicePixelRatio;
+    ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+  }
+
+  function project(x, y, z) {
+    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+    const x1 = x * cosY - z * sinY;
+    const z1 = x * sinY + z * cosY;
+    const y1 = y * cosX - z1 * sinX;
+    const z2 = y * sinX + z1 * cosX;
+
+    const fov = 360;
+    const dist = 4.4 + z2;
+    const scale = fov / Math.max(0.8, dist);
+    return {
+      sx: window.innerWidth / 2 + x1 * scale,
+      sy: window.innerHeight / 2 - y1 * scale - 24,
+      scale,
+      depth: z2
+    };
+  }
+
+  function render() {
+    if (!overlay.classList.contains('open')) { rafId = null; return; }
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    if (!isDragging) rotY += 0.007;
+    const t = Date.now() * 0.006;
+
+    const projected = points.map(p => ({ ...project(p.x, p.y, p.z), color: p.color, size: p.size }));
+
+    butterflies.forEach(b => {
+      b.angle += b.speed;
+      const bx = Math.cos(b.angle) * b.radius;
+      const bz = Math.sin(b.angle) * b.radius;
+      const by = b.height + Math.sin(t + b.flapOffset) * 0.14;
+      const flap = Math.abs(Math.sin(t * 3.2 + b.flapOffset));
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < 8; i++) {
+          const wx = bx + side * (0.04 + i * 0.018) * flap;
+          const wy = by + Math.sin(i * 0.6) * 0.06;
+          projected.push({ ...project(wx, wy, bz), color: b.color, size: 2.3 });
+        }
+      }
+    });
+
+    projected.sort((a, b) => b.depth - a.depth);
+    for (let i = 0; i < projected.length; i++) {
+      const pt = projected[i];
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.arc(pt.sx, pt.sy, Math.max(0.8, pt.size * (pt.scale / 115)), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    rafId = requestAnimationFrame(render);
+  }
+
+  function startDrag(cx, cy) { isDragging = true; lastX = cx; lastY = cy; }
+  function moveDrag(cx, cy) {
+    if (!isDragging) return;
+    rotY += (cx - lastX) * 0.01;
+    rotX = Math.max(-0.5, Math.min(0.95, rotX + (cy - lastY) * 0.008));
+    lastX = cx; lastY = cy;
+    playPetalSwishSfx();
+  }
+  function endDrag() { isDragging = false; }
+
+  canvas.addEventListener('pointerdown', e => startDrag(e.clientX, e.clientY));
+  window.addEventListener('pointermove', e => moveDrag(e.clientX, e.clientY));
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('resize', resize);
+
+  openBtn.addEventListener('click', () => {
+    resize();
+    if (points.length === 0) buildBouquet();
+    overlay.classList.add('open');
+    playBouquetBloomSfx();
+    if (!rafId) render();
+  });
+
+  closeBtn.addEventListener('click', () => {
+    overlay.classList.remove('open');
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+  });
+})();
   </script>
 </body>
 </html>
