@@ -1,5 +1,5 @@
-const CACHE_NAME = 'nocturne-fnl-v5';
-const RUNTIME_CACHE = 'nocturne-fnl-runtime-v5';
+const CACHE_NAME = 'nocturne-fnl-v6';
+const RUNTIME_CACHE = 'nocturne-fnl-runtime-v6';
 
 const CORE_ASSETS = [
   './',
